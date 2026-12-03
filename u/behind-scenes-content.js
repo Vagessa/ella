@@ -33,7 +33,7 @@ window.BEHIND_SCENES={
               "plain": true,
               "fullWidth": true,
               "title": "",
-              "text": "1. open this site in Safari\n2. tap the ••• button at the bottom, then tap Share\n3. scroll down and tap Add to Home Screen (tap View More if you can't see it)\n4. tap Add, and Caprielle will be on your home screen :3",
+              "text": "1. open this site in Safari\n2. tap the [menu] button at the bottom next to the url, then tap Share\n3. scroll down and tap Add to Home Screen (tap View More if you can't see it)\n4. tap Add, as a web app and Caprielle will be on your home screen :3",
               "boldWords": [
                 "Safari",
                 "Share",

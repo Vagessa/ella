@@ -1,0 +1,13 @@
+{
+  "name": "Dear Ella",
+  "short_name": "Dear Ella",
+  "description": "A gift for Ella, from Vanessa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7f4",
+  "theme_color": "#fff7f4",
+  "icons": [
+    { "src": "icons/caprielle-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

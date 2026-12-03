@@ -150,3 +150,6 @@
 /* Extra info: a gap between points, key words in bold pink */
 .sketchbook-extra-list li+li{margin-top:.75em}
 .sketchbook-extra-list strong{color:#c0407a;font-weight:800}
+/* the three-lines Safari button drawn inside the home-screen steps */
+.sketchbook-menu-icon{display:inline-grid;place-items:center;width:1.55em;height:1.35em;margin:0 .1em;vertical-align:-.3em;border-radius:6px;background:#f1e6ec;color:#5a4552}
+.sketchbook-menu-icon svg{width:1em;height:1em}

@@ -16,7 +16,7 @@
  }
  function voice(key){
   if(voices.has(key))return voices.get(key);
-  const audio=Comfort.audio.track(new Audio(new URL(key+'.mp3'+(key==='bgm-main'?'?v=128k':key==='bgm-dress-up'?'?v=128k':''),base).href));
+  const audio=Comfort.audio.track(new Audio(new URL(key+'.mp3'+(key==='bgm-main'?'?v=song2':key==='bgm-dress-up'?'?v=128k':''),base).href));
   audio.loop=true;audio.preload='metadata';audio.volume=0;audio.dataset.musicTrack=key;
   audio.addEventListener('loadedmetadata',()=>{const time=Number(positions[key]);if(time>0&&Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=time%audio.duration;},{once:true});
   voices.set(key,audio);return audio;
