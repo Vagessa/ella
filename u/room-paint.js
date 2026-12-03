@@ -4,7 +4,7 @@
 (() => {
  'use strict';
  const P = () => window.ROOM_PAINT || {};
- let W = 1200, H = 900; const KEY = 'comfort.room-paint.v1', MAX_STEPS = 60;
+ let W = 1200, H = 900; const KEY = 'comfort.room-paint.v2', MAX_STEPS = 60;
  const SIZES = [7, 16, 34];
  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
  const okSrc = s => /^[a-z0-9_./-]+\.(png|webp|jpg|jpeg|gif)$/i.test(s || '') ? s : '';
@@ -23,13 +23,13 @@
  // dock icon: dark tile with a colourful brush stroke
  const ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="rptic" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5b7cff"/><stop offset=".35" stop-color="#c86dd7"/><stop offset=".65" stop-color="#ff5f8f"/><stop offset="1" stop-color="#ffc24d"/></linearGradient></defs><path d="M11 35c3-1 5-4 8-9s6-11 10.5-13.5S38 11 37 15s-6 8-11 11-8 6.5-9.5 10" fill="none" stroke="url(#rptic)" stroke-width="5.5" stroke-linecap="round"/><circle cx="11.5" cy="36" r="3.2" fill="#5b7cff"/></svg>';
 
- let host = null, root, canvas, ctx, base, bctx, layer, prompt, toastEl;
+ let host = null, root, canvas, ctx, base, bctx, layer, art, prompt, toastEl;
  let tool = 'brush', color = '', size = 1, steps = [], live = null, stickers = [], selected = null, saveTimer = 0, toastTimer = 0;
 
  /* ---------- drawing ---------- */
  function paintStroke(c, s) {
   const pts = s.pts; if (!pts.length) return;
-  c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = s.color; c.fillStyle = s.color;
+  c.save(); c.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over'; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = s.color; c.fillStyle = s.color;
   if (pts.length === 1) { c.beginPath(); c.arc(pts[0][0], pts[0][1], s.w * pts[0][2] / 2, 0, Math.PI * 2); c.fill(); c.restore(); return; }
   for (let i = 1; i < pts.length; i++) segment(c, s, i);
   c.restore();
@@ -38,13 +38,13 @@
  function segment(c, s, i) {
   const p = s.pts, a = p[i - 2] || p[i - 1], b = p[i - 1], d = p[i];
   const m1 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], m2 = [(b[0] + d[0]) / 2, (b[1] + d[1]) / 2];
-  c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = s.color;
+  c.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over'; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = s.color;
   c.lineWidth = Math.max(1, s.w * (b[2] + d[2]) / 2);
   c.beginPath(); c.moveTo(i < 2 ? b[0] : m1[0], i < 2 ? b[1] : m1[1]); c.quadraticCurveTo(b[0], b[1], m2[0], m2[1]); c.stroke();
  }
- function white(c) { c.save(); c.globalCompositeOperation = 'source-over'; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.restore(); }
+ function white(c) { c.save(); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H); c.restore(); }   // clears the ink (the page itself is white underneath)
  function redraw() {
-  white(ctx); ctx.drawImage(base, 0, 0);
+  white(ctx); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(base, 0, 0);
   for (const s of steps) { if (s.clear) white(ctx); else paintStroke(ctx, s); }
  }
  function pushStep(s) {
@@ -63,7 +63,7 @@
   if (tool === 'stickers' || tool === 'challenge') setTool('brush');
   e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch {}
   const brush = tool === 'eraser';
-  live = { id: e.pointerId, color: brush ? '#ffffff' : color, w: SIZES[size] * (brush ? 2 : 1), pts: [point(e)] };
+  live = { id: e.pointerId, color: brush ? '#000000' : color, erase: brush || undefined, w: SIZES[size] * (brush ? 2 : 1), pts: [point(e)] };
   paintStroke(ctx, live);
  }
  function onMove(e) {
@@ -86,6 +86,7 @@
   const st = Object.assign({ src, name: name || '', x: .5 + (Math.random() - .5) * .16, y: .5 + (Math.random() - .5) * .16, w: .26, r: 0 }, at || {});
   const el = document.createElement('div'); el.className = 'rpt-sticker'; el.tabIndex = 0; el.setAttribute('role', 'img'); el.setAttribute('aria-label', st.name || 'sticker');
   el.innerHTML = '<img alt="" draggable="false" src="' + esc(st.src) + '"><button type="button" class="rpt-s-del" aria-label="Remove sticker">' + I.x + '</button><button type="button" class="rpt-s-turn" aria-label="Resize or turn sticker">' + I.turn + '</button>';
+  st.vis = document.createElement('img'); st.vis.alt = ''; st.vis.draggable = false; st.vis.src = st.src; art.append(st.vis);
   st.el = el; stickers.push(st); layer.append(el); place(st);
   const img = el.querySelector('img'); img.onerror = () => { removeSticker(st); };
   // new tall stickers (the full-body ones) start at about half the canvas height
@@ -95,9 +96,9 @@
   el.addEventListener('keydown', e => { if (e.key === 'Delete' || e.key === 'Backspace') { removeSticker(st); queueSave(); } });
   return st;
  }
- function place(st) { st.el.style.left = st.x * 100 + '%'; st.el.style.top = st.y * 100 + '%'; st.el.style.width = st.w * 100 + '%'; st.el.style.transform = 'translate(-50%,-50%) rotate(' + st.r + 'deg)'; }
- function removeSticker(st) { st.el.remove(); stickers = stickers.filter(s => s !== st); if (selected === st) selected = null; }
- function select(st) { if (selected) selected.el.classList.remove('is-selected'); selected = st; if (st) { st.el.classList.add('is-selected'); layer.append(st.el); stickers = stickers.filter(s => s !== st).concat(st); } }
+ function place(st) { for (const n of [st.el, st.vis]) { if (!n) continue; n.style.left = st.x * 100 + '%'; n.style.top = st.y * 100 + '%'; n.style.width = st.w * 100 + '%'; n.style.transform = 'translate(-50%,-50%) rotate(' + st.r + 'deg)'; } }
+ function removeSticker(st) { st.el.remove(); st.vis?.remove(); stickers = stickers.filter(s => s !== st); if (selected === st) selected = null; }
+ function select(st) { if (selected) selected.el.classList.remove('is-selected'); selected = st; if (st) { st.el.classList.add('is-selected'); layer.append(st.el); if (st.vis) art.append(st.vis); stickers = stickers.filter(s => s !== st).concat(st); } }
  function grab(e, st, mode) {
   if (e.target.closest('.rpt-s-del') || e.button > 0) return;
   e.preventDefault(); e.stopPropagation(); select(st);
@@ -105,7 +106,7 @@
   const cx = () => r.left + st.x * r.width, cy = () => r.top + st.y * r.height;
   const start = { x: e.clientX, y: e.clientY, sx: st.x, sy: st.y, w: st.w, r: st.r, d: Math.hypot(e.clientX - cx(), e.clientY - cy()), a: Math.atan2(e.clientY - cy(), e.clientX - cx()) };
   const move = ev => {
-   if (ev.pointerId !== e.pointerId) return;
+   if (ev.pointerId !== e.pointerId || pinchUsed) return;
    if (mode === 'move') { st.x = Math.max(0, Math.min(1, start.sx + (ev.clientX - start.x) / r.width)); st.y = Math.max(0, Math.min(1, start.sy + (ev.clientY - start.y) / r.height)); }
    else { const d = Math.hypot(ev.clientX - cx(), ev.clientY - cy()), a = Math.atan2(ev.clientY - cy(), ev.clientX - cx()); st.w = Math.max(.06, Math.min(1.2, start.w * d / Math.max(8, start.d))); st.r = start.r + (a - start.a) * 180 / Math.PI; }
    place(st);
@@ -114,15 +115,51 @@
   el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
  }
 
+ /* two-finger pinch on a selected sticker: resize, turn and move it (iPhone / iPad) */
+ const touches = new Map(); let pinch = null, pinchUsed = false;
+ function setupPinch(stage) {
+  const two = () => [...touches.values()].slice(0, 2);
+  const geo = ([p, q]) => ({ d: Math.max(10, Math.hypot(q.x - p.x, q.y - p.y)), a: Math.atan2(q.y - p.y, q.x - p.x), mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2 });
+  stage.addEventListener('pointerdown', e => {
+   if (e.pointerType !== 'touch') return;
+   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+   if (touches.size === 2 && selected && !live) {
+    e.preventDefault(); e.stopPropagation();   // the second finger doesn't draw or grab anything
+    const st = selected, g = geo(two());
+    pinch = { st, g, w: st.w, r: st.r, x: st.x, y: st.y, rect: layer.getBoundingClientRect() }; pinchUsed = true;
+   }
+  }, true);
+  stage.addEventListener('pointermove', e => {
+   if (!touches.has(e.pointerId)) return;
+   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+   if (!pinch || touches.size < 2) return;
+   e.preventDefault(); e.stopPropagation();
+   const g = geo(two()), p = pinch, st = p.st;
+   st.w = Math.max(.06, Math.min(1.2, p.w * g.d / p.g.d));
+   st.r = p.r + (g.a - p.g.a) * 180 / Math.PI;
+   st.x = Math.max(0, Math.min(1, p.x + (g.mx - p.g.mx) / p.rect.width));
+   st.y = Math.max(0, Math.min(1, p.y + (g.my - p.g.my) / p.rect.height));
+   place(st);
+  }, true);
+  const lift = e => {
+   if (!touches.delete(e.pointerId)) return;
+   if (pinch) { pinch = null; queueSave(); }
+   if (!touches.size) pinchUsed = false;
+  };
+  stage.addEventListener('pointerup', lift, true); stage.addEventListener('pointercancel', lift, true);
+  stage.addEventListener('gesturestart', e => e.preventDefault());   // Safari: don't zoom the page instead
+ }
+
  /* ---------- saving ---------- */
  function flatten() {
   const out = document.createElement('canvas'); out.width = W; out.height = H; const c = out.getContext('2d');
-  c.drawImage(canvas, 0, 0);
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
   for (const st of stickers) {
    const img = st.el.querySelector('img'); if (!img.complete || !img.naturalWidth) continue;
    const w = st.w * W, h = w * img.naturalHeight / img.naturalWidth;
    c.save(); c.translate(st.x * W, st.y * H); c.rotate(st.r * Math.PI / 180); c.drawImage(img, -w / 2, -h / 2, w, h); c.restore();
   }
+  c.drawImage(canvas, 0, 0);
   return out;
  }
  function dataToFile(url, name) {
@@ -177,8 +214,9 @@
   root.querySelectorAll('.rpt-tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
   const panel = t === 'eraser' ? 'draw' : t === 'brush' ? 'draw' : t;
   root.querySelectorAll('.rpt-panel').forEach(p => p.hidden = p.dataset.panel !== panel);
-  root.querySelector('.rpt-colors').hidden = t === 'eraser';
+  root.querySelector('.rpt-colors').style.visibility = t === 'eraser' ? 'hidden' : '';   // keep its space so the canvas doesn't jump
   root.classList.toggle('is-erasing', t === 'eraser');
+  root.classList.toggle('is-sticker-mode', t === 'stickers'); if (t !== 'stickers') select(null);
   if (t === 'stickers') loadStickerTray();
   if (t === 'challenge' && !prompt.textContent) newChallenge();
  }
@@ -221,7 +259,7 @@
     '<button type="button" class="rpt-act" data-act="clear" aria-label="Clear the page" title="Clear">' + I.trash + '</button>' +
     '<button type="button" class="rpt-act rpt-save" data-act="save" aria-label="Save picture" title="Save">' + I.save + '</button>' +
    '</div>' +
-   '<div class="rpt-stagewrap"><div class="rpt-stage" style="--ar:' + W / H + '"><canvas width="' + W + '" height="' + H + '" aria-label="Drawing canvas"></canvas><div class="rpt-layer"></div>' +
+   '<div class="rpt-stagewrap"><div class="rpt-stage" style="--ar:' + W / H + '"><div class="rpt-art" aria-hidden="true"></div><canvas width="' + W + '" height="' + H + '" aria-label="Drawing canvas"></canvas><div class="rpt-layer"></div>' +
     '<p class="rpt-prompt" hidden><span></span><button type="button" aria-label="Hide challenge">' + I.x + '</button></p><p class="rpt-toast" role="status" hidden></p></div></div>' +
    '<div class="rpt-tray">' +
     '<div class="rpt-panel" data-panel="draw"><div class="rpt-sizes">' + SIZES.map((s, i) => '<button type="button" class="rpt-size" data-size="' + i + '" aria-label="' + ['Thin', 'Medium', 'Thick'][i] + ' brush"><i style="--d:' + (5 + i * 5) + 'px"></i></button>').join('') + '</div>' +
@@ -232,10 +270,11 @@
    '</div></div>';
   root = el.querySelector('.rpt'); canvas = root.querySelector('canvas'); ctx = canvas.getContext('2d');
   base = document.createElement('canvas'); base.width = W; base.height = H; bctx = base.getContext('2d');
-  layer = root.querySelector('.rpt-layer'); prompt = root.querySelector('.rpt-prompt'); toastEl = root.querySelector('.rpt-toast');
+  layer = root.querySelector('.rpt-layer'); art = root.querySelector('.rpt-art'); setupPinch(root.querySelector('.rpt-stage')); prompt = root.querySelector('.rpt-prompt'); toastEl = root.querySelector('.rpt-toast');
 
   canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp);
+  addEventListener('pointerup', onUp, true); addEventListener('pointercancel', onUp, true);   // a stroke always ends, wherever the finger lifts
   layer.addEventListener('pointerdown', e => { if (e.target === layer) select(null); });
   root.querySelectorAll('.rpt-tool').forEach(b => b.onclick = () => setTool(b.dataset.tool));
   root.querySelectorAll('.rpt-size').forEach(b => b.onclick = () => { size = +b.dataset.size; root.querySelectorAll('.rpt-size').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });

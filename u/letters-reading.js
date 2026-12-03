@@ -27,5 +27,6 @@
  }
  new MutationObserver(tidy).observe(body,{childList:true});
  // open at the top of the letter (the bottom button's autofocus was scrolling it down)
- new MutationObserver(()=>{if(modal.open)requestAnimationFrame(()=>{modal.scrollTop=0;});}).observe(modal,{attributes:true,attributeFilter:['open']});
+ // (focus now starts on the X at the top; the resets below also catch iPhone Safari scrolling a moment later)
+ new MutationObserver(()=>{if(!modal.open)return;const top=()=>{modal.scrollTop=0;};top();requestAnimationFrame(top);setTimeout(top,80);setTimeout(top,250);}).observe(modal,{attributes:true,attributeFilter:['open']});
 })();

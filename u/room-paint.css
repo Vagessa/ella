@@ -85,3 +85,12 @@
  .rpt-color{width:22px;height:22px}
 }
 @media(prefers-reduced-motion:reduce){.rpt-prompt.is-new{animation:none}}
+/* stickers: the picture sits under the ink; the see-through handle copy on top is only touchable in the Stickers tab */
+.rpt-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rpt-art img{position:absolute;display:block;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.rpt-stage canvas{z-index:1}
+.rpt-layer{z-index:2}
+.rpt-sticker img{opacity:0}
+.rpt:not(.is-sticker-mode) .rpt-sticker{pointer-events:none}
+.rpt:not(.is-sticker-mode) .rpt-sticker.is-selected{outline:none}
+.rpt:not(.is-sticker-mode) .rpt-sticker button{display:none}
