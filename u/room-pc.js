@@ -267,6 +267,9 @@
   zoom(true).then(() => { pc.close(); pc.querySelector('.rpc-monitor').classList.remove('is-zooming'); closing = false; });
  }
 
+ // leaving the app / locking the phone: stop the song preview and the TikTok so nothing keeps playing (or using battery) in the background
+ document.addEventListener('visibilitychange', () => { if (document.hidden && pc) { stopAll(); pauseTok(); document.body.classList.remove('is-listening'); } });
+
  /* ---------- the bookshelf ---------- */
  let shelf = null;
  function buildShelf() {
