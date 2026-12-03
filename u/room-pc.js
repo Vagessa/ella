@@ -95,7 +95,8 @@
   pc.querySelectorAll('.rpc-icon').forEach(b => b.onclick = () => { const w = pc.querySelector('.rpc-window[data-win="' + b.dataset.app + '"]'); if (w && !w.hidden) closeApp(w); else openApp(b.dataset.app); });
   pc.querySelectorAll('.rpc-close-win').forEach(b => b.onclick = () => closeApp(b.closest('.rpc-window')));
   pc.querySelector('.rpc-off').onclick = () => closePC();
-  pc.addEventListener('click', e => { if (e.target === pc) closePC(); });
+  // tapping outside the monitor closes the PC, but not right after an app closed: the screen shrinks back under the finger
+  pc.addEventListener('click', e => { if (e.target === pc && Date.now() > (pc.calmUntil || 0)) closePC(); });
   pc.addEventListener('cancel', e => { e.preventDefault(); closePC(); });
   pc.addEventListener('close', () => { stopAll(); pauseTok(); document.body.classList.remove('is-listening'); clearInterval(clockTimer); });
  }
@@ -121,7 +122,7 @@
    const el = document.createElement('article'); el.className = 'rpc-clip';
    const src = safeSrc(c.src), poster = safeSrc(c.poster);
    if (src) el.dataset.src = src;
-   el.innerHTML = (src ? (poster ? '<img class="rpc-poster" src="' + esc(poster) + '" alt="" loading="lazy">' : '') : '<div class="rpc-clip-ph" style="background:' + ART[i % ART.length] + '"><span>video coming soon</span></div>') +
+   el.innerHTML = (src ? (poster ? '<img class="rpc-tok-bg" src="' + esc(poster) + '" alt="" aria-hidden="true" loading="lazy"><img class="rpc-poster" src="' + esc(poster) + '" alt="" loading="lazy">' : '') : '<div class="rpc-clip-ph" style="background:' + ART[i % ART.length] + '"><span>video coming soon</span></div>') +
     '<div class="rpc-clip-side"><button type="button" class="rpc-like" aria-pressed="false" aria-label="Like">' + LOGO.heart + '<small>' + esc(c.likes || '0') + '</small></button><span>' + LOGO.chat + '<small>' + esc(c.comments || '') + '</small></span><span>' + LOGO.share + '<small>share</small></span></div>' +
     '<div class="rpc-clip-text"><strong>@' + esc(c.user || 'vanessa') + '</strong>' + (c.caption ? '<p>' + em(c.caption) + '</p>' : '') + '</div>';
    const like = el.querySelector('.rpc-like'), count = like.querySelector('small'), base = c.likes || '0';
@@ -196,7 +197,7 @@
   if (name === 'paint') { window.RoomPaint?.mount(pc.querySelector('.rpc-paint')); pc.querySelector('.rpt')?.focus({ preventScroll: true }); }
   if (name === 'tiktok') { const feed = pc.querySelector('.rpc-feed'); feed.querySelectorAll('.rpc-clip').forEach(c => { tokObserver.unobserve(c); tokObserver.observe(c); }); }
  }
- function closeApp(w) { if (w.dataset.win === 'paint') window.RoomPaint?.leave(); if (w.dataset.win === 'music') stopAll(); if (w.dataset.win === 'tiktok') { pauseTok(); document.body.classList.remove('is-listening'); } w.hidden = true; setActive(null); }
+ function closeApp(w) { pc.calmUntil = Date.now() + 600; if (w.dataset.win === 'paint') window.RoomPaint?.leave(); if (w.dataset.win === 'music') stopAll(); if (w.dataset.win === 'tiktok') { pauseTok(); document.body.classList.remove('is-listening'); } w.hidden = true; setActive(null); }
  function stopAll() {
   audio.pause(); playingRow = null;
   pc?.querySelectorAll('.rpc-song.is-playing').forEach(r => { r.classList.remove('is-playing', 'is-live'); const pl = r.querySelector('.rpc-player'); if (pl) pl.hidden = true; const b = r.querySelector('.rpc-play'); if (b) b.innerHTML = ICON.play; });
@@ -257,7 +258,7 @@
   tick(); clearInterval(clockTimer); clockTimer = setInterval(tick, 20000);
   pc.showModal(); sfx('room.pc-on');
   zoom(false);
-  pc.querySelector('.rpc-icon')?.focus({ preventScroll: true });
+  pc.tabIndex = -1; pc.focus({ preventScroll: true });   // focus the PC itself, not the first app (that made Vanessa.fm look lifted)
  }
  let closing = false;
  function closePC() {

@@ -224,3 +224,11 @@ img.rpc-cover{object-fit:cover;display:block}
 .rpc-tok>.rpc-sound[hidden]{display:none}
 .rpc-bigheart{z-index:5}
 .rpc-fics .rpc-ext{display:inline-block;width:.85em;height:.85em;margin-left:.3em;vertical-align:-.06em;opacity:.8}
+/* TikTok opens full screen like Paint (menu bar + dock hide; the red button closes the app). Videos sit in a 9:16 column. */
+.rpc-screen:has(.rpc-window[data-win=tiktok]:not([hidden])) :is(.rpc-menubar,.rpc-dock){display:none}
+.rpc-screen:has(.rpc-window[data-win=tiktok]:not([hidden])){height:min(640px,calc(100svh - 40px))}
+.rpc-pc .rpc-window[data-win=tiktok]{inset:0;left:0;right:0;width:auto;translate:none;border-radius:0;box-shadow:none}
+/* every video shows whole (no zoom/crop); a soft blurred copy of its picture fills the rest of the frame instead of black bars */
+.rpc-clip .rpc-poster,.rpc-clip .rpc-tok-video{object-fit:contain}
+.rpc-clip .rpc-tok-bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(18px) brightness(.55) saturate(1.1);z-index:0;pointer-events:none}
+.rpc-clip .rpc-poster{z-index:0}
