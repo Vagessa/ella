@@ -80,7 +80,7 @@ function read(key,fallback){try{return JSON.parse(localStorage.getItem('comfort.
 function savedElla(){const saved=read('dress-outfits',{}),draft=read('dress-draft',null);return saved.ella||(draft?.character==='ella'?draft:null);}
 function showOutfit(){
  $('leave-game').textContent='Back to bubbles';$('status').textContent='Ella’s saved Dress-Up Studio outfit';
- const raw=savedElla();if(!raw){say(outfitCopy.missing,'curious');controls('','<a class="small-button" href="dress-up/" target="_blank" rel="noopener">Dress-Up Studio</a>'+button('Check again','refresh-outfit'));$('refresh-outfit').onclick=showOutfit;return;}
+ const raw=savedElla();if(!raw){say(outfitCopy.missing,'curious');controls('','<a class="small-button" href="dress-up/">Dress-Up Studio</a>'+button('Check again','refresh-outfit'));$('refresh-outfit').onclick=showOutfit;return;}
  const outfit={character:'ella',expression:'',bottomExtras:(raw.bottomExtras||[]).filter(id=>DRESS_CONTENT.bottoms.some(i=>i.id===id&&i.multi))};
  for(const cat of ['tops','bottoms','shoes','hats'])outfit[cat]=DRESS_CONTENT[cat].some(i=>i.id===raw[cat])?raw[cat]:'none';outfit.accessories=(Array.isArray(raw.accessories)?raw.accessories:[]).filter(id=>DRESS_CONTENT.accessories.some(i=>i.id===id));
  $('ella-outfit').innerHTML=StudioArt.svg(DressArt.character(outfit,DRESS_CONTENT),'10 0 60 110');clearTimeout(outfitHideTimer);$('ella-outfit').hidden=false;const available=$('scene').clientWidth,base=Math.min(innerWidth<=740||innerHeight<=700?240:360,available),shift=Math.max(0,Math.min(base*.32,(available-base)/2-6));$('scene').style.setProperty('--outfit-shift',shift+'px');$('scene').classList.add('has-outfit');requestAnimationFrame(()=>$('ella-outfit').classList.add('is-visible'));

@@ -125,3 +125,5 @@ html{scrollbar-gutter:stable;overflow-x:clip}body{overflow-x:clip}body:not(.home
  html:not(.caprielle-home-page)::-webkit-scrollbar-button{display:none}
 }
 @supports not selector(::-webkit-scrollbar){html:not(.caprielle-home-page){scrollbar-width:thin;scrollbar-color:#bd8ba5 #f8edf1}}
+/* quick double taps never zoom the page on iPhone (pinch zoom still works) */
+html,body{touch-action:manipulation}

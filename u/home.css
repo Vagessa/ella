@@ -84,6 +84,6 @@
 
 /* Short desktop windows (e.g. 1080p at 125% scaling): shrink Caprielle so the buttons and footer fit without scrolling */
 @media (min-width:821px) and (max-height:840px){
-.home #spriteFrame .interactive-container{height:max(360px,calc(100svh - 302px));min-height:max(360px,calc(100svh - 302px))}
+.home #spriteFrame .interactive-container{height:max(330px,calc(100svh - 302px));min-height:max(330px,calc(100svh - 302px))}
 .home #spriteFrame #mainSprite{width:min(360px,calc((100svh - 437px) / 1.183))!important}
 }

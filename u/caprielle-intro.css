@@ -1,6 +1,6 @@
 #introScene{position:fixed;inset:0;z-index:100000;isolation:isolate;display:grid;place-items:center;color:white;touch-action:manipulation}
 #introScene[hidden]{display:none}
-.intro-dimmer{position:absolute;inset:0;background:#17131f9c;opacity:0;transition:opacity .75s}
+.intro-dimmer{position:absolute;inset:0;background:#17131f9c;opacity:0;transition:opacity .5s}
 #introScene.entered .intro-dimmer{opacity:1}
 .intro-actor{position:absolute;left:50%;top:44%;width:min(580px,86vw,73svh);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 15px 15px #0002)}
 .intro-bob{animation:intro-bob 2.8s ease-in-out infinite}
@@ -51,7 +51,7 @@ body.intro-playing{overflow:hidden}body.intro-playing #mainSprite{visibility:hid
 .intro-begin[hidden]{display:none}.intro-begin:focus-visible{outline:1px solid #fff8;outline-offset:4px;border-radius:8px}
 #introScene.waiting{cursor:pointer}#introScene.waiting .intro-tools{cursor:default}
 #introScene.leaving .intro-caption,#introScene.leaving .intro-tools{opacity:0;transition:opacity .22s}
-#introScene.leaving .intro-dimmer{transition:opacity .7s}
+#introScene.leaving .intro-dimmer{transition:opacity .45s}
 @keyframes intro-begin-pulse{50%{opacity:.65;transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.intro-begin{animation:none}}
 
