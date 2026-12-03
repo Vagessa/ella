@@ -1,0 +1,107 @@
+.night-main{width:min(940px,100%);margin:0 auto;padding:15px 0 0}.night-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px}.night-heading h1{font:18px/1.8 var(--pixel);color:#6b5069;margin:0}.night-heading>a{font:11px/1.7 var(--sans);color:var(--muted);white-space:nowrap;padding:10px 14px;border:1px solid #ccb2c1;border-radius:22px;text-decoration:none}.novel{overflow:hidden;border:2px solid #9b829a;border-bottom-width:6px;border-radius:19px;background:#fffaf2;box-shadow:0 10px 0 #ad93a42b,0 18px 40px #6b4e6417}.novel-top{height:38px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#44374e;color:#edd8e7;font:600 10px/1.6 var(--sans);letter-spacing:1px}.novel-top>span:first-child{display:flex;align-items:center;gap:9px;white-space:nowrap}.novel-top i{width:6px;height:6px;display:inline-block;background:#e8b8cc;border-radius:50%;box-shadow:0 0 8px #e8b8cc99}.novel-top>span:last-child{font-size:8px;letter-spacing:1.2px;color:#bfa9bd}.novel-scene{height:300px;position:relative;background:#514156;overflow:hidden;isolation:isolate}.story-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;filter:brightness(.65) saturate(.65)}.scene-shade{position:absolute;inset:0;background:linear-gradient(90deg,#342c4b66,transparent 55%),linear-gradient(0deg,#43314566,transparent 50%)}.story-window-stars{position:absolute;top:25px;left:28px;color:#f0e2d0;opacity:.7;font:15px var(--sans);letter-spacing:20px}.story-portrait{position:absolute;right:5%;bottom:-7%;height:112%;width:46%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 8px #2c203b44);transition:opacity .2s;z-index:2}.story-notification{position:absolute;z-index:3;left:5%;top:25%;width:min(39%,270px);border:1px solid #d5c3d7;border-radius:15px;background:#fff7f0ed;box-shadow:0 10px 24px #25152f33;transform:rotate(-3deg);padding:17px 18px}.story-notification[hidden]{display:none}.story-notification>span{font:6px/1.7 var(--pixel);letter-spacing:.5px;color:#a27d9b}.story-notification p{font:600 13px/1.8 var(--sans);color:#69516a;white-space:pre-wrap;margin:12px 0 0}.scene-caption{position:absolute;bottom:13px;left:20px;font:500 10px/1.8 var(--sans);color:#e9d9e3;text-shadow:0 1px 4px #221a2c;max-width:48%;z-index:1}.novel-dialogue{padding:19px 26px 22px;min-height:205px;background:linear-gradient(#fffaf4,#f7ecf1);position:relative;border-top:2px solid #b6a0b4}.dialogue-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.dialogue-label>span:first-child{background:#765a77;color:#fff7ef;padding:7px 12px;border-radius:6px;font:8px/1.6 var(--pixel);min-width:80px;text-align:center}.dialogue-label .typing-dots{color:#bc9eb4;font:22px/1 var(--sans);letter-spacing:3px}.speaker-ella .dialogue-label>span:first-child{background:#7c9ba4}.speaker-narrator .dialogue-label>span:first-child{background:#a08c9b}.novel-dialogue>p{font:500 17px/1.85 var(--sans);letter-spacing:-.02em;color:#594251;margin:0 0 18px;min-height:63px;white-space:pre-wrap;overflow-wrap:anywhere}.story-next{display:block;margin-left:auto;padding:10px 0 7px 20px;border:0;background:none;color:#906a86;font:600 12px/1.7 var(--sans);cursor:pointer;min-height:36px}.story-next>span{font-size:17px;margin-left:10px}.story-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.story-choices:empty{display:none}.story-choice{border:1px solid #c8a9be;background:#fffcf8;border-bottom:3px solid #ccb0c2;border-radius:10px;padding:12px 15px;min-height:50px;font:600 12px/1.7 var(--sans);text-align:left;color:#775773;cursor:pointer;transition:background .15s,transform .15s}.story-choice:hover{background:#f2d9e7;transform:translateY(-1px)}.story-choice:focus-visible,.story-next:focus-visible,.night-button:focus-visible{outline:3px solid #9778a1;outline-offset:3px}.story-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:19px 0 0}.story-toolbar button{font:600 11px var(--sans);border:1px solid #d3bdcb;border-radius:20px;padding:9px 13px;min-height:37px;background:#fffbf6;color:#8a6e83;cursor:pointer}.story-toolbar button:disabled{opacity:.45;cursor:default}.story-toolbar button span{font-size:9px;margin-left:6px;color:#ae8da2}.story-toolbar>span{margin-left:auto;font:10px/1.8 var(--sans);color:#a58d9d}.story-fiction-note{font:10px/1.8 var(--sans);color:#aa92a1;margin:13px 0 0}.story-ending{border-top:1px solid #d8bdcc;padding:18px 0 0;margin-top:5px}.story-ending[hidden]{display:none}.story-ending #ending-tag{font:7px/1.9 var(--pixel);letter-spacing:.5px;color:#b0809c;margin:0 0 12px}.story-ending h2{font:700 24px/1.5 var(--sans);color:#72516c;letter-spacing:-.04em;margin:0 0 12px}.story-ending #ending-text{font:14px/1.9 var(--sans);white-space:pre-wrap;color:#806779;margin:0 0 20px}.night-button{border:1px solid #aa819d;border-radius:9px;padding:12px 16px;background:#ecd1df;box-shadow:0 3px 0 #bea0b3;color:#775670;font:8px/1.9 var(--pixel);cursor:pointer}.scene-blackout .novel-scene{background:#28212f;height:155px}.scene-blackout .story-background,.scene-blackout .story-portrait,.scene-blackout .story-window-stars,.scene-blackout .scene-caption{display:none}.scene-blackout .scene-shade:after{content:'SHE DIED';position:absolute;inset:0;display:grid;place-items:center;color:#d0a4b7;font:21px var(--pixel);letter-spacing:3px}.scene-blackout .story-ending #ending-tag{color:#a65c78}.scene-parking .story-portrait{filter:brightness(.75) drop-shadow(0 5px 9px #21182c99)}.story-line-in{animation:story-line-in .2s ease-out}@keyframes story-line-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}.endings-dialog{width:min(620px,calc(100vw - 28px));max-height:calc(100svh - 40px);box-sizing:border-box;border:2px solid #b594ad;background:#fff9f4;border-radius:19px;padding:25px;color:var(--ink)}.endings-dialog::backdrop{background:#3c2a4688;backdrop-filter:blur(5px)}.endings-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.endings-heading h2{font:11px/1.8 var(--pixel);margin:0}.endings-heading button{background:none;border:0;font:26px var(--sans);color:#99748d;cursor:pointer;min-width:36px;min-height:36px}.ending-gallery{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ending-card{border:1px solid #dbc5d1;border-radius:12px;padding:16px;background:#fbf0f4}.ending-card.locked{background:#f3eeed;border-style:dashed}.ending-card h3{font:700 14px/1.6 var(--sans);margin:8px 0;color:#8c667f}.ending-card>span{font:7px/1.9 var(--pixel);color:#b18fa6}.ending-card p{font:12px/1.85 var(--sans);white-space:pre-wrap;color:#957c8e;margin:8px 0}.ending-card.locked h3{color:#b8a2b0}.night-story-page .site-footer{margin-top:24px}
+@media(max-width:740px){.night-main{padding-top:10px}.night-heading{margin-bottom:12px}.night-heading h1{font-size:16px}.night-heading>a{font-size:10px;padding:8px 10px}.novel-scene{height:230px}.novel-top{padding:0 13px;height:33px;font-size:9px}.novel-top>span:last-child{font-size:6px;letter-spacing:.5px}.novel-dialogue{padding:15px 17px 18px;min-height:180px}.novel-dialogue>p{font-size:15px;line-height:1.8;min-height:55px;margin-bottom:14px}.story-choice{font-size:11px;padding:10px 12px;min-height:49px}.story-choices{gap:8px}.story-notification{padding:12px;left:4%;width:42%}.story-notification p{font-size:11px;line-height:1.8}.story-notification>span{font-size:5px}.story-portrait{width:52%;right:0}.story-toolbar{gap:6px;margin-top:15px}.story-toolbar button{font-size:10px;padding:8px 10px}.story-toolbar>span{width:100%;margin-left:0;font-size:9px}.scene-caption{left:13px;font-size:9px}.ending-gallery{grid-template-columns:1fr}.story-ending h2{font-size:22px}.story-ending #ending-text{font-size:13px}.dialogue-label{margin-bottom:11px}.dialogue-label>span:first-child{font-size:7px}.night-story-page .site-footer{margin-top:18px}}@media(max-width:400px){.novel-scene{height:195px}.night-heading h1{font-size:14px}.story-choices{grid-template-columns:1fr}.story-choice{min-height:44px}.novel-top>span:last-child{display:none}.story-notification p{font-size:10px}}@media(prefers-reduced-motion:reduce){.story-line-in{animation:none}.story-choice,.story-portrait{transition:none}}
+
+.story-next[hidden]{display:none}.story-portrait[hidden]{display:none}
+
+/* Scene height stays stable when replies appear. Player-triggered scrolling brings controls into view. */
+
+.scene-phone-post .novel-scene{background:#362340;height:330px}.scene-phone-post .story-background,.scene-defeat .story-background{object-fit:contain;object-position:center;filter:none}.scene-phone-post .novel-scene::before{content:"";position:absolute;inset:-30px;background:url("night-art/twitter-phone.webp") center/cover no-repeat;filter:blur(26px);opacity:.7}.scene-phone-post .scene-shade,.scene-phone-post .story-window-stars,.scene-defeat .scene-shade,.scene-defeat .story-window-stars{display:none}.scene-phone-post .scene-caption,.scene-defeat .scene-caption{max-width:100%;font-size:9px;background:#493248b8;padding:3px 8px;border-radius:5px}.scene-defeat .novel-scene{background:#302a3e}@media(max-width:740px){.scene-phone-post .novel-scene{height:260px}}
+
+.story-notification{width:fit-content;max-width:40%;padding:10px 13px;border-radius:12px;transform:rotate(-2deg)}.story-notification>span{font-size:5px;line-height:1.7;letter-spacing:.3px}.story-notification p{font-size:11px;line-height:1.65;margin-top:6px}@media(max-width:740px){.story-notification{width:fit-content;max-width:44%;padding:9px 11px}.story-notification p{font-size:10px;line-height:1.6;margin-top:5px}.story-notification>span{font-size:4.5px}}
+
+.reply-label{display:block;font:700 9px/1.8 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#ac7e9d;margin:0 0 9px}.reply-label[hidden]{display:none}
+
+/* Character adventure */
+.story-build{padding:10px 20px;border-top:1px solid #b6a0b4;background:#eee6f1;font:600 11px/1.8 var(--sans);color:#735c78;overflow-wrap:anywhere}.story-build[hidden],.story-ella[hidden]{display:none}.story-ella{position:absolute;left:9%;bottom:-2%;height:82%;width:30%;object-fit:contain;filter:drop-shadow(0 5px 8px #30253b44);z-index:2}.scene-quest-creation .story-background,.scene-quest-forest .story-background,.scene-quest-bridge .story-background,.scene-quest-tower .story-background{filter:brightness(.88) saturate(.85)}.scene-quest-creation .story-notification{top:10%;left:5%;max-width:45%}.scene-quest-forest .story-window-stars,.scene-quest-bridge .story-window-stars,.scene-quest-tower .story-window-stars,.scene-quest-creation .story-window-stars{display:none}.scene-quest-forest .scene-caption,.scene-quest-bridge .scene-caption,.scene-quest-tower .scene-caption{max-width:95%;z-index:3;background:#362c4780;padding:2px 8px;border-radius:5px}@media(max-width:740px){.story-build{font-size:10px;padding:9px 14px}.story-ella{left:4%;width:36%}}
+
+.scene-quest-market .story-background,.scene-quest-camp .story-background,.scene-quest-stairs .story-background{filter:brightness(.88) saturate(.85)}.scene-quest-market .story-window-stars,.scene-quest-camp .story-window-stars,.scene-quest-stairs .story-window-stars{display:none}.scene-quest-market .scene-caption,.scene-quest-camp .scene-caption,.scene-quest-stairs .scene-caption{max-width:95%;z-index:3;background:#362c4780;padding:2px 8px;border-radius:5px}
+
+.story-last-reply{font:500 11px/1.7 var(--sans)!important;min-height:0!important;color:#8d718d!important;border-left:2px solid #c2a5c0;padding:4px 10px;margin-bottom:14px!important}.story-last-reply[hidden],.story-cape[hidden]{display:none}.story-cape{position:absolute;right:5%;bottom:-7%;height:112%;width:46%;object-fit:contain;object-position:center bottom;z-index:1}.story-build{display:flex;flex-wrap:wrap;gap:7px 13px}.build-chip{display:inline-flex;align-items:center;gap:5px}.inventory-icon{width:25px;height:25px;object-fit:contain}.scene-quest-rooftops .story-background{filter:brightness(.88) saturate(.85)}.scene-quest-rooftops .story-window-stars{display:none}@media(max-width:740px){.story-cape{width:52%;right:0}.inventory-icon{width:22px;height:22px}}
+
+.story-prop{position:absolute;left:42%;bottom:7%;height:40%;width:17%;object-fit:contain;z-index:4;filter:drop-shadow(0 3px 5px #322a4644)}.story-prop[hidden]{display:none}
+
+/* New ending notification: visual only, no sound or interruption. */
+.ending-toast{position:fixed;z-index:4000;top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:16px 22px;border:2px solid #ad7d98;border-radius:14px;background:#fff6ee;color:#745267;box-shadow:0 5px 0 #d5bdca,0 12px 28px #49304626;pointer-events:none;visibility:hidden}.ending-toast[hidden]{display:none}.ending-toast-check{display:grid;place-items:center;flex-shrink:0;width:37px;height:37px;background:#e3eddf;border:1px solid #a5b69b;border-radius:50%;font:700 23px/1 var(--sans);color:#69805e}.ending-toast-label{display:block;font:8px/1.8 var(--pixel);color:#b06287}.ending-toast strong{display:block;margin-top:5px;font:700 17px/1.5 var(--sans);overflow-wrap:anywhere}.ending-toast-count{display:block;font:11px/1.6 var(--sans);color:#987a8c}.ending-toast-in{animation:ending-toast-arrive 6s both}@keyframes ending-toast-arrive{0%{opacity:0;visibility:visible;transform:translate(-50%,-18px) scale(.97)}10%,85%{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}100%{opacity:0;visibility:hidden;transform:translate(-50%,-8px)}}@media(prefers-reduced-motion:reduce){.ending-toast-in{animation-name:ending-toast-still}@keyframes ending-toast-still{0%,90%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}}
+
+/* Optional, removable Evil Vanessa duel. */
+.story-boss{position:absolute;right:5%;bottom:0;height:94%;width:43%;object-fit:contain;z-index:3;pointer-events:none}
+.battle-hud{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;background:#302a3d;color:#fff4f8;padding:16px 22px;border-top:1px solid #a37a9e}
+.battle-hud label{display:block;font:700 12px/1.7 var(--sans)}
+.battle-hud progress{width:100%;height:14px;accent-color:#d796b7}
+#battle-boss-hp{accent-color:#b5a5db}
+.battle-hud p{grid-column:1/-1;margin:0;font:12px/1.7 var(--sans)}
+#battle-intent{color:#ffe0a5;font-weight:700}
+.story-choice:disabled{opacity:.45;cursor:not-allowed}
+.scene-quest-battle .scene-caption{display:none}
+@media(max-width:600px){.battle-hud{padding:12px;gap:8px 12px}.story-boss{right:0;width:48%}.battle-hud label{font-size:11px}}
+
+@media(min-width:761px){
+ .scene-quest-battle{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr)}
+ .scene-quest-battle .novel-top{grid-column:1/-1}
+ .scene-quest-battle .novel-scene{grid-column:1;grid-row:2;height:320px}
+ .scene-quest-battle .battle-hud{grid-column:1;grid-row:3;grid-template-columns:1fr;padding:14px 16px;gap:8px}
+ .scene-quest-battle .story-build{grid-column:1;grid-row:4;align-content:start}
+ .scene-quest-battle .novel-dialogue{grid-column:2;grid-row:2/5;padding:17px;border-top:0;border-left:1px solid #b6a0b4}
+ .scene-quest-battle .novel-dialogue>p{font-size:14px;line-height:1.6;min-height:0;margin-bottom:13px}
+ .scene-quest-battle .story-choices{grid-template-columns:1fr;gap:7px}
+ .scene-quest-battle .story-choice{min-height:40px;font-size:12px;padding:10px 12px}
+}
+
+.story-choice[data-trait-choice]{border:2px solid var(--choice-accent);box-shadow:0 3px 0 color-mix(in srgb,var(--choice-accent) 40%,transparent)}
+.story-choice[data-trait-choice]:hover:not(:disabled){background:color-mix(in srgb,var(--choice-accent) 9%,#fffaf5);border-color:var(--choice-accent)}
+.story-choice[data-trait-choice]:focus-visible{outline:3px solid var(--choice-accent);outline-offset:3px}
+.story-build-panel{background:#eee5f1;border-top:1px solid #bca7c4;border-bottom:1px solid #bca7c4;color:#65506f}
+.story-build-panel summary{cursor:pointer;padding:13px 20px;font:600 12px/1.6 var(--sans)}
+.story-build-panel summary:focus-visible{outline:3px solid #9270b7;outline-offset:-3px}
+.story-build-panel .story-build{border:0;border-top:1px solid #d8cadf}
+@media(min-width:761px){.scene-quest-battle .story-build-panel{grid-column:1;grid-row:4;align-self:start}}
+
+#battle-resources{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}.battle-resource{display:inline-flex;gap:4px;align-items:center}.battle-resource img{width:18px;height:22px;object-fit:contain}
+
+/* Compact optional character drawer; distinct villain speaker badge. */
+.story-build-panel{background:transparent;border:0}
+.story-build-panel summary{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 16px);margin:4px 8px;padding:3px 8px;border:1px solid #cab5cc;border-radius:6px;font:600 10px/1.6 var(--sans);list-style:none}
+.story-build-panel summary::-webkit-details-marker{display:none}
+.story-build-panel summary:before{content:'▸';font-size:10px}
+.story-build-panel[open] summary:before{content:'▾'}
+.story-build-panel .story-build{font-size:10px;padding:7px 12px;gap:4px 10px}
+#story-speaker[data-speaker="Evil Vanessa"]{background:#9d355e;color:#fff2f6}
+
+.story-build-panel{background:#e9e1ef;border-top:1px solid #d8c9df;border-bottom:1px solid #d8c9df}.story-build-panel summary{border:0;border-radius:0;background:transparent;margin:2px 8px;padding:3px 4px}.story-build-panel .story-build{background:#e9e1ef}
+
+/* Compact phone notes: size follows the content instead of reserving scene width. */
+.story-notification{display:grid;width:max-content;min-width:0;max-width:min(44%,300px);height:auto;min-height:0;padding:8px 10px;gap:4px;box-sizing:border-box;border-radius:10px}.story-notification[hidden]{display:none}.story-notification>span{display:block;font-size:5px;line-height:1.5;letter-spacing:.25px}.story-notification p{margin:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:740px){.story-notification{width:max-content;max-width:45%;padding:7px 9px;gap:3px}.story-notification p{font-size:10px;line-height:1.4}.story-notification>span{font-size:4.5px}}
+
+/* Empty variants retain the lighting and scenery treatment of their originals. */
+.scene-quest-tower-empty .story-background,.scene-quest-path-empty .story-background{filter:brightness(.88) saturate(.85)}
+.scene-quest-tower-empty .story-window-stars,.scene-quest-path-empty .story-window-stars{display:none}
+
+/* Optional villain challenge: prominent without moving the choice hit area. */
+.story-choice.evil-battle-choice{background:#fbe5e9;border:2px solid #b93653;color:#8c1733;box-shadow:0 3px 0 #b9365333;animation:evil-choice-nudge 2.2s ease-in-out infinite}
+.story-choice.evil-battle-choice:hover,.story-choice.evil-battle-choice:focus-visible{background:#f7d2dc;animation:none}
+@keyframes evil-choice-nudge{0%,70%,100%{transform:translateX(0) rotate(0)}76%,88%{transform:translateX(-.5px) rotate(-.2deg)}82%,94%{transform:translateX(.5px) rotate(.2deg)}}
+@media(prefers-reduced-motion:reduce){.story-choice.evil-battle-choice{animation:none}}
+
+/* Frame the cat merchant and ground together, without changing the supplied art. */
+.scene-quest-market .novel-scene{height:auto;aspect-ratio:2.1}
+.scene-quest-market .story-background{inset:auto;left:-20%;top:-20%;width:120%;height:120%;object-position:center bottom}
+.scene-quest-market .story-portrait,.scene-quest-market .story-cape{right:-3%}
+.scene-quest-market .story-ella{left:8%;bottom:0;height:100%;width:36%}
+
+/* Wide establishing views preserve the painted path, gate, camp and market approach. */
+.scene-quest-forest .novel-scene,.scene-quest-camp .novel-scene,.scene-quest-path .novel-scene,.scene-quest-path-empty .novel-scene,.scene-quest-market-entrance .novel-scene{height:auto;aspect-ratio:7/4}
+.scene-quest-forest .story-background,.scene-quest-camp .story-background,.scene-quest-path .story-background,.scene-quest-path-empty .story-background,.scene-quest-market-entrance .story-background{object-position:center}
+.scene-quest-forest .story-ella,.scene-quest-camp .story-ella,.scene-quest-path .story-ella,.scene-quest-path-empty .story-ella,.scene-quest-market-entrance .story-ella{left:3%;bottom:-14%;height:105%;width:36%}
+.scene-quest-forest .story-ella{left:18%;bottom:18%;height:58%;width:24%}
+.scene-quest-market-entrance .story-ella{left:4%;bottom:-7%;height:92%;width:34%}
+.scene-quest-path .story-ella,.scene-quest-path-empty .story-ella{left:6%;bottom:0;height:74%;width:30%}
+.scene-quest-camp .story-ella{left:9%;bottom:0;height:74%;width:28%}
+
+/* Dialogue staging only: equal visible standing heights beside Evil Vanessa. */
+.scene-quest-battle:not(.is-fighting) .story-ella{left:4%;width:44%;height:97.62%;bottom:-4.35%;object-position:center bottom}
+.scene-quest-battle:not(.is-fighting):has(#story-ella[src*="ella-assassin"]) .story-ella{height:104.2%;bottom:-4.97%}
+.scene-quest-battle:not(.is-fighting):has(#story-ella[src*="ella-bard"]) .story-ella,.scene-quest-battle:not(.is-fighting):has(#story-ella[src*="ella-knight"]) .story-ella{height:101.27%;bottom:-4.21%}
+
+/* The supplied Twitter illustration is 1400 by 800: keep the scene at its own ratio. */
+.scene-phone-post .novel-scene{height:auto;aspect-ratio:7/4}.scene-phone-post .story-background{object-fit:cover}.scene-phone-post .novel-scene::before{display:none}

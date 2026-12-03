@@ -1,0 +1,76 @@
+/* Weather in Vanessa's Room window (pairs with room-weather.js). Delete both to undo.
+   The mask is the two glass panes, minus the window bar, the monitors and the plant on the sill.
+   Everything moves with transforms (smooth on phones), never by repainting backgrounds. */
+.rw-glass{position:absolute;z-index:1;pointer-events:none;overflow:hidden;
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 430' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0H287V316H120V370H42V430H0Z M304 0H600V316H304Z'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 430' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0H287V316H120V370H42V430H0Z M304 0H600V316H304Z'/%3E%3C/svg%3E");
+ -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;container-type:size}
+.rw-glass i{position:absolute;inset:0;display:block;opacity:0}
+
+/* ---------- sky tints ---------- */
+.rw-partly .rw-tint{opacity:1;background:linear-gradient(#a8b1c026,#a8b1c00d)}
+.rw-cloudy .rw-tint{opacity:1;background:linear-gradient(#7c879bb3,#8d97a866 70%,#8d97a840)}
+.rw-fog .rw-tint{opacity:1;background:linear-gradient(#eeedf38c,#f4f2f6d9)}
+.rw-rain .rw-tint,.rw-drizzle .rw-tint{opacity:1;background:linear-gradient(#6f7b9466,#7f8aa033)}
+.rw-storm .rw-tint{opacity:1;background:linear-gradient(#4b5469b3,#5d667c80)}
+.rw-snow .rw-tint{opacity:1;background:linear-gradient(#dfe3ec66,#e6e9f033)}
+
+/* ---------- clouds: soft blobs drifting across ---------- */
+.rw-partly .rw-a,.rw-cloudy .rw-a,.rw-cloudy .rw-b,.rw-storm .rw-b{opacity:1;inset:-10% auto 35% 0;width:200%;will-change:transform;animation:rw-clouds 70s linear infinite;background-size:50% 100%!important;background-repeat:repeat-x!important}
+.rw-partly .rw-a{background:
+ radial-gradient(9% 11% at 12% 30%,#fffffff2 60%,transparent 62%),radial-gradient(7% 9% at 17% 26%,#fffffff2 60%,transparent 62%),radial-gradient(10% 8% at 15% 36%,#fffffff0 60%,transparent 62%),
+ radial-gradient(8% 9% at 57% 55%,#fffffff0 60%,transparent 62%),radial-gradient(6% 7% at 61% 50%,#ffffffee 60%,transparent 62%),radial-gradient(9% 7% at 60% 60%,#fffffff0 60%,transparent 62%);
+ filter:blur(2px)}
+.rw-cloudy .rw-a{inset:-15% auto 20% 0;background:
+ radial-gradient(14% 16% at 10% 30%,#dfe2e9 60%,transparent 62%),radial-gradient(11% 13% at 18% 24%,#e7e9ee 60%,transparent 62%),radial-gradient(16% 12% at 16% 40%,#d3d7df 60%,transparent 62%),
+ radial-gradient(13% 15% at 42% 34%,#d9dce4 60%,transparent 62%),radial-gradient(10% 12% at 49% 26%,#e4e6eb 60%,transparent 62%),
+ radial-gradient(15% 15% at 72% 36%,#d6dae2 60%,transparent 62%),radial-gradient(11% 12% at 80% 28%,#e3e5ea 60%,transparent 62%),radial-gradient(16% 11% at 78% 44%,#cdd2db 60%,transparent 62%);
+ filter:blur(3px);opacity:.95}
+.rw-cloudy .rw-b,.rw-storm .rw-b{inset:-20% auto 30% 0;background:
+ radial-gradient(12% 13% at 28% 30%,#c4c9d3 60%,transparent 62%),radial-gradient(10% 10% at 34% 24%,#ccd0d9 60%,transparent 62%),
+ radial-gradient(13% 12% at 63% 26%,#c0c5cf 60%,transparent 62%),radial-gradient(10% 10% at 92% 30%,#c8ccd6 60%,transparent 62%);
+ filter:blur(4px);opacity:.8;animation-duration:110s;animation-direction:reverse}
+@keyframes rw-clouds{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* ---------- fog ---------- */
+.rw-fog .rw-a{opacity:.7;inset:-10% auto -10% 0;width:200%;background:radial-gradient(20% 30% at 15% 60%,#fffc 0,transparent 70%),radial-gradient(18% 26% at 40% 40%,#fffb 0,transparent 70%),radial-gradient(22% 30% at 65% 65%,#fffc 0,transparent 70%),radial-gradient(18% 26% at 90% 45%,#fffb 0,transparent 70%);will-change:transform;animation:rw-clouds 50s linear infinite;background-size:50% 100%;background-repeat:repeat-x}
+
+/* ---------- rain / drizzle / storm: a tiled sheet of streaks sliding along its own slant ---------- */
+.rw-glass:is(.rw-rain,.rw-drizzle,.rw-storm) .rw-fall{opacity:1;inset:auto;left:-40%;top:-60%;width:180%;height:220%;will-change:transform;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg stroke='white' stroke-linecap='round' stroke-width='1.3'%3E%3Cpath d='M8 4v22' stroke-opacity='.55'/%3E%3Cpath d='M30 40v16' stroke-opacity='.4'/%3E%3Cpath d='M52 10v26' stroke-opacity='.6'/%3E%3Cpath d='M74 58v18' stroke-opacity='.45'/%3E%3Cpath d='M18 74v24' stroke-opacity='.5'/%3E%3Cpath d='M44 88v14' stroke-opacity='.35'/%3E%3Cpath d='M64 98v20' stroke-opacity='.55'/%3E%3Cpath d='M84 20v12' stroke-opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:90px 120px;animation:rw-fall-a .42s linear infinite}
+.rw-glass:is(.rw-rain,.rw-drizzle,.rw-storm) .rw-b{background-size:54px 72px;opacity:.55;animation:rw-fall-b .6s linear infinite}
+@keyframes rw-fall-a{from{transform:rotate(14deg) translate3d(0,-120px,0)}to{transform:rotate(14deg) translate3d(0,0,0)}}
+@keyframes rw-fall-b{from{transform:rotate(11deg) translate3d(0,-72px,0)}to{transform:rotate(11deg) translate3d(0,0,0)}}
+.rw-drizzle .rw-a{opacity:.5;animation-duration:.7s}
+.rw-drizzle .rw-b{opacity:.25;animation-duration:1s}
+.rw-storm .rw-a{animation-duration:.3s}
+.rw-storm .rw-flash{opacity:0;background:#fff;animation:rw-flash 9s linear infinite}
+@keyframes rw-flash{0%,91%,100%{opacity:0}92%{opacity:.7}93%{opacity:.1}94%{opacity:.5}96%{opacity:0}}
+/* in a storm the clouds sit behind the rain */
+.rw-storm .rw-b{z-index:0}.rw-storm .rw-a{z-index:1}
+
+/* ---------- snow: dots drifting down, same smooth sliding ---------- */
+.rw-snow .rw-fall{opacity:1;left:-20%;top:-60%;width:140%;height:220%;inset:auto;will-change:transform;
+ background-image:radial-gradient(circle,#fff 0 1.7px,transparent 2.4px),radial-gradient(circle,#ffffffd0 0 1.1px,transparent 1.8px);
+ background-size:36px 36px,24px 24px;background-position:0 0,12px 9px;animation:rw-snow-a 6s linear infinite}
+.rw-snow .rw-b{background-size:58px 58px,58px 58px;background-position:0 0,29px 21px;opacity:.7;animation:rw-snow-b 9s linear infinite}
+@keyframes rw-snow-a{from{transform:translate3d(0,-72px,0)}50%{transform:translate3d(6px,-36px,0)}to{transform:translate3d(0,0,0)}}
+@keyframes rw-snow-b{from{transform:translate3d(0,-116px,0)}50%{transform:translate3d(-8px,-58px,0)}to{transform:translate3d(0,0,0)}}
+
+@media(prefers-reduced-motion:reduce){.rw-glass i{animation:none!important}}
+
+/* wait until the room picture has loaded */
+.world-room:has(.room-loading:not(.is-done)) .rw-glass{visibility:hidden}
+
+/* follow the room's time of day: clouds and haze dim at dusk and go dark grey at night */
+.world-room.dusk .rw-glass :is(.rw-a,.rw-b){filter:blur(3px) brightness(.72)}
+.world-room.night .rw-glass :is(.rw-a,.rw-b){filter:blur(3px) brightness(.38) saturate(.7)}
+.world-room.night .rw-glass.rw-partly .rw-a{opacity:.55}
+.world-room.night .rw-glass.rw-cloudy .rw-a{opacity:.7}
+.world-room.night .rw-glass:is(.rw-cloudy,.rw-storm) .rw-b{opacity:.6}
+.world-room.night .rw-glass.rw-fog .rw-a{opacity:.25}
+.world-room.night .rw-glass .rw-tint{filter:brightness(.45)}
+.world-room.night .rw-glass.rw-fog .rw-tint{opacity:.35}
+/* rain and snow stay light so they still show against the dark sky, just softer */
+.world-room.night .rw-glass:is(.rw-rain,.rw-drizzle,.rw-storm,.rw-snow) .rw-fall{filter:brightness(.85);opacity:.7}

@@ -1,0 +1,191 @@
+.dress-page *{box-sizing:border-box}
+.dress-page{margin:0;color:#25474e;font:14px/1.45 system-ui,sans-serif}
+.dress-page button{font:inherit;color:inherit;cursor:pointer}
+.dress-page button:focus-visible{outline:3px solid #267881;outline-offset:3px}
+.dress-page button svg{display:block;width:19px;height:19px;flex:none;margin:0}
+.dress-page button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.dress-page .dress-cas{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#dcecee,#a5cdd5 85%)}
+.dress-page .dress-play{--panel:256px;--rail:38px;position:relative;max-width:1160px;height:calc(100svh - 70px);min-height:460px;margin:auto}
+.dress-page .dress-stage{position:absolute;inset:0 auto 0 0;width:100%;padding:42px 0 90px;transition:width .3s ease}
+.dress-page .panel-open .dress-stage{width:calc(100% - var(--panel) - 112px)}
+.dress-page .dress-preview{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:100%;transform:scale(1.06);transform-origin:50% 85%;transition:transform .3s ease}
+.dress-page .panel-open .dress-preview{transform:scale(.98)}
+.dress-page .dress-preview>svg{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible}
+.dress-page #dress-characters{position:absolute;top:4px;left:20px;display:flex;gap:6px;z-index:3}
+.dress-page #dress-characters button{border:1px solid #fff9;border-radius:20px;background:#ffffff66;padding:7px 15px;font-size:12px}
+.dress-page #dress-characters button[aria-pressed=true]{background:white;box-shadow:0 2px 8px #3d6e7920}
+.dress-page .dress-room-footer{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;z-index:3;white-space:nowrap}
+.dress-page .icon-button,.dress-page .photo-button{height:38px;border:1px solid #ffffffaa;background:#f5ffffd9;border-radius:50%;padding:0;width:38px}
+.dress-page .photo-button{width:auto;padding:0 12px;border-radius:18px;font-size:11px}
+.dress-page .photo-button.group{background:#d1e8dc;border-color:#bad9cc}
+.dress-page .dress-categories{position:absolute;width:var(--rail);height:1px;top:47%;left:calc(50% + min(22vw,175px));z-index:5;transition:left .3s ease}
+.dress-page .panel-open .dress-categories{left:calc(100% - var(--panel) - 122px)}
+.dress-page .dress-categories button{position:absolute;left:0;top:0;transform:translate(var(--x),var(--y));width:var(--rail);height:var(--rail);padding:0;border:1px solid #ffffffbb;border-radius:50%;background:#effafbe6;box-shadow:0 2px 5px #486e7810}
+.dress-page .dress-categories button:nth-child(1){--x:0px;--y:-118px}
+.dress-page .dress-categories button:nth-child(2){--x:30px;--y:-68px}
+.dress-page .dress-categories button:nth-child(3){--x:42px;--y:-18px}
+.dress-page .dress-categories button:nth-child(4){--x:30px;--y:32px}
+.dress-page .dress-categories button:nth-child(5){--x:0px;--y:82px}
+.dress-page .dress-categories button[aria-pressed=true]{background:white;color:#318466;box-shadow:0 0 0 3px #9bceb5}
+.dress-page .dress-categories button span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);padding:3px 6px;background:#fffaf7f5;border-radius:5px;white-space:nowrap;font-size:10px;opacity:0;pointer-events:none;z-index:6}
+.dress-page .dress-categories button:hover span,.dress-page .dress-categories button:focus-visible span{opacity:1}
+.dress-page .dress-wardrobe{position:absolute;right:24px;top:47%;width:var(--panel);max-height:calc(100% - 100px);background:#f8fffff2;border:1px solid #fff;border-radius:13px;box-shadow:0 10px 30px #47727c20;overflow:auto;opacity:0;visibility:hidden;pointer-events:none;transform:translate(10px,-50%);transition:opacity .2s,transform .25s,visibility .2s}
+.dress-page .dress-wardrobe.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%)}
+.dress-page .dress-wardrobe-head{padding:15px 44px 14px 14px}
+.dress-page .dress-wardrobe-head h2{font-size:15px;margin:0;line-height:1.4}
+.dress-page .dress-panel-close{position:absolute;right:10px;top:9px;width:28px;height:28px;padding:0;background:#fff8;border:1px solid #c8deda;border-radius:50%;z-index:2}
+.dress-page .dress-panel-close svg{width:15px;height:15px}
+.dress-page .dress-category-bar{display:flex;justify-content:space-between;gap:8px;background:#a9d8be;padding:7px 12px;font-size:11px}
+.dress-page .dress-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px}
+.dress-page .dress-option{flex-direction:column;gap:4px;min-width:0;min-height:100px;border:1px solid #d3e1dc;border-radius:8px;background:#ffffffa0;font-size:11px;padding:6px}
+.dress-page .dress-option svg{width:64px;height:64px}
+.dress-page .dress-option[aria-pressed=true]{background:#def0e4;border-color:#669f83;box-shadow:inset 0 0 0 1px #669f83}
+.dress-page .dress-option:hover{background:#eaf5ed}
+@media(max-width:760px){.dress-page .dress-play{--panel:clamp(148px,36vw,220px);--rail:32px;height:calc(100svh - 64px);min-height:450px}
+.dress-page .dress-stage{padding:46px 0 92px}
+.dress-page .panel-open .dress-stage{width:calc(100% - var(--panel) - 86px)}
+.dress-page #dress-characters{left:12px}
+.dress-page #dress-characters button{padding:6px 10px;font-size:11px}
+.dress-page .dress-categories{left:calc(50% + min(22vw,120px))}
+.dress-page .panel-open .dress-categories{left:calc(100% - var(--panel) - 90px)}
+.dress-page .dress-categories button:nth-child(1){--x:0px;--y:-100px}
+.dress-page .dress-categories button:nth-child(2){--x:18px;--y:-58px}
+.dress-page .dress-categories button:nth-child(3){--x:24px;--y:-16px}
+.dress-page .dress-categories button:nth-child(4){--x:18px;--y:26px}
+.dress-page .dress-categories button:nth-child(5){--x:0px;--y:68px}
+.dress-page .dress-categories button svg{width:16px;height:16px}
+.dress-page .dress-wardrobe{right:12px;max-height:calc(100% - 92px)}
+.dress-page .dress-wardrobe-head{padding:13px 35px 12px 10px}
+.dress-page .dress-wardrobe-head h2{font-size:12px}
+.dress-page .dress-panel-close{right:7px;top:8px;width:23px;height:23px}
+.dress-page .dress-panel-close svg{width:13px;height:13px}
+.dress-page .dress-category-bar{font-size:10px;padding:7px}
+.dress-page .dress-option-grid{padding:7px;gap:5px}
+.dress-page .dress-option{min-height:80px;font-size:10px;padding:4px}
+.dress-page .dress-option svg{width:45px;height:45px}
+.dress-page .dress-room-footer{position:fixed;bottom:14px;left:50%;gap:6px;max-width:calc(100vw - 18px);padding:6px;z-index:7}
+.dress-page .dress-room-footer{border-radius:20px;background:#ffffff88}
+.dress-page .icon-button{height:31px;width:31px}
+.dress-page .photo-button{height:31px;font-size:10px;padding:0 8px}
+.dress-page button svg{width:16px;height:16px}
+.dress-page .dress-categories button span{top:100%;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.dress-page .dress-stage,.dress-page .dress-preview,.dress-page .dress-categories,.dress-page .dress-wardrobe{transition:none}
+}
+.dress-page[data-theme=blue]{--studio-light:#dcecee;--studio-dark:#a5cdd5;--studio-accent:#a9d8be}
+.dress-page[data-theme=rose]{--studio-light:#fff8ed;--studio-dark:#ead5df;--studio-accent:#e7ccdc}
+.dress-page[data-theme=sage]{--studio-light:#f5f6e7;--studio-dark:#bfd0bd;--studio-accent:#c6d9b4}
+.dress-page .dress-cas{background:radial-gradient(ellipse at 50% 45%,var(--studio-light),var(--studio-dark) 85%)}
+.dress-page .dress-category-bar{background:var(--studio-accent)}
+.dress-page .studio-themes{position:absolute;right:24px;top:3px;z-index:6;display:flex;align-items:center;gap:6px}
+.dress-page .studio-themes button{width:27px;height:27px;min-height:27px;border:2px solid #fff9;border-radius:50%;padding:0;background:var(--swatch);box-shadow:0 1px 5px #64756c20}
+.dress-page .studio-themes button[aria-pressed=true]{outline:2px solid #687c78;outline-offset:2px}
+.dress-page .studio-themes button[data-theme-choice=blue]{--swatch:#a5cdd5}
+.dress-page .studio-themes button[data-theme-choice=rose]{--swatch:#ead5df}
+.dress-page .studio-themes button[data-theme-choice=sage]{--swatch:#bfd0bd}
+@media(max-width:760px){.dress-page .studio-themes{right:12px;top:5px;gap:5px}
+.dress-page .studio-themes button{width:23px;height:23px;min-height:23px}
+}
+@media(prefers-reduced-motion:reduce){}
+
+/* Live shell integration: these rules apply only to the dress-up page. */
+body.dress-page{gap:0;padding-bottom:0;background-image:none;background:radial-gradient(ellipse at 50% 45%,var(--studio-light),var(--studio-dark) 85%)}
+.dress-page .dress-cas{width:100%;max-width:none;overflow:clip;background:none;border:0;border-radius:0;box-shadow:none}
+.dress-page .dress-cas-header{width:min(1160px,100%);margin:auto;padding:0 20px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dress-page .dress-cas-header h1{font:16px/1.7 var(--pixel);margin:0;color:var(--ink)}
+.dress-page .dress-play{height:calc(100svh - 210px);min-height:440px;width:100%}
+.dress-page .dress-cas button{min-height:0;box-sizing:border-box}
+.dress-page #dress-characters{display:flex;flex-wrap:nowrap;gap:6px}
+.dress-page #dress-characters button{font:12px/1.45 var(--sans);box-shadow:none}
+.dress-page .dress-cas .dress-preview{padding:0;border:0;border-radius:0;background:none;box-shadow:none;max-width:none;min-width:0;aspect-ratio:auto;overflow:visible;margin:0}
+.dress-page .dress-cas .dress-preview>svg{width:100%;height:100%;max-height:none}
+.dress-page .dress-option>span{font:11px/1.45 var(--sans)}
+.dress-page .dress-wardrobe h2{font:700 15px/1.4 var(--sans);margin:0}
+.dress-page .dress-categories{padding:0;border:0;background:none}
+.dress-page .dress-categories button{font:12px/1.4 var(--sans);min-height:var(--rail)}
+.dress-page .dress-categories svg,.dress-page .dress-room-footer svg,.dress-page .dress-panel-close svg{pointer-events:none}
+.dress-page .dress-reaction{position:absolute;z-index:4;left:50%;transform:translateX(-50%);max-width:calc(100% - 12px);width:max-content;margin:0;padding:7px 10px;background:#fffaf4f0;border:1px solid #cfb2c3;border-radius:10px;text-align:center;font:600 12px/1.5 var(--sans);color:#78546b;pointer-events:none}
+.dress-page .dress-reaction:empty,.dress-page #dress-unlock:empty,.dress-page #dress-feedback:empty{display:none}
+.dress-page #dress-feedback{font:12px/1.6 var(--sans);margin:8px 20px;min-height:0}
+.dress-page .dress-option:disabled{opacity:.45;cursor:default}
+.dress-page .magazine-dialog{width:min(950px,calc(100vw - 28px))}
+.dress-page .magazine-dialog .cover>svg{width:100%;height:auto;max-height:65svh;display:block}
+.dress-page .site-footer{margin:10px 0}
+@media(max-width:760px){.dress-page .dress-cas-header{padding:0 12px 12px}.dress-page .dress-cas-header h1{font-size:13px}.dress-page #dress-characters button{font-size:11px}.dress-page .dress-wardrobe h2{font-size:12px}.dress-page .dress-option>span{font-size:10px}.dress-page .dress-reaction{font-size:10px;padding:5px 7px}.dress-page .dress-room-footer{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 18px);background:#fff9;padding:6px;border-radius:20px}.dress-page .dress-play{height:calc(100svh - 240px);min-height:440px}}
+@keyframes horny-jail-stamp{0%{opacity:0;transform:translateY(-48px) scale(1.65) rotate(-12deg)}48%{opacity:.9;transform:translateY(2px) scale(.94) rotate(11deg)}65%{opacity:.88;transform:translateY(-2px) scale(1.05) rotate(8deg)}100%{opacity:.88;transform:translateY(0) scale(1) rotate(9deg)}}
+#magazine-cover [data-easter-egg="horny-jail"]{transform-box:fill-box;transform-origin:center;animation:horny-jail-stamp .65s cubic-bezier(.2,.7,.25,1) .12s both}
+@media(prefers-reduced-motion:reduce){#magazine-cover [data-easter-egg="horny-jail"]{animation:none}}
+
+body.dress-page{background-color:#f5eceb;background-image:linear-gradient(90deg,#ffffff65 1px,transparent 1px),linear-gradient(#ffffff65 1px,transparent 1px);background-size:32px 32px}
+.dress-page .dress-cas{width:min(1160px,100%);min-height:0;padding-top:18px;background:radial-gradient(ellipse at 50% 45%,var(--studio-light),var(--studio-dark) 85%);border:1px solid #b4c8c8;border-radius:22px;box-shadow:0 6px 0 #bfaab533;overflow:hidden}
+.dress-page .dress-room-footer{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px)}
+.dress-page .dress-play{min-height:440px}
+@media(max-width:760px){.dress-page .dress-cas{padding-top:14px;border-radius:17px}.dress-page .dress-cas-header{gap:8px;padding-bottom:10px}.dress-page .dress-cas-header h1{font-size:12px;line-height:1.7}.dress-page .dress-cas-header .studio-back{padding:9px 11px;font-size:10px}.dress-page .dress-room-footer{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);max-width:calc(100% - 12px)}}
+
+.dress-page .magazine-dialog{padding:20px;border:1px solid #d9c6d1;border-radius:20px;background:#fffaf5;box-shadow:0 20px 80px #49354333;color:#674e61}
+.dress-page .dress-photo-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}
+.dress-page .dress-photo-heading h2{font:700 18px/1.5 var(--sans);margin:0;outline:0}
+.dress-page .dress-photo-x{display:grid;place-items:center;width:32px;height:32px;min-height:32px;flex:0 0 32px;padding:0;border:1px solid #e5d7df;border-radius:50%;background:#fffdf9;color:#99778e;cursor:pointer}
+.dress-page .dress-photo-x svg{width:15px;height:15px;display:block}
+.dress-page #magazine-cover{border:1px solid #e4d4dd;border-radius:12px;overflow:hidden;background:#f6eef0}
+.dress-page .dress-photo-actions{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0 0}
+.dress-page .dress-photo-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 17px;font:600 13px/1.4 var(--sans);border-radius:10px;cursor:pointer;box-shadow:none;letter-spacing:0}
+.dress-page .dress-photo-download{background:#d9e8df;border:1px solid #adc8b8;color:#476354}
+.dress-page .dress-photo-close{background:#fffdf9;border:1px solid #ddcbd7;color:#8e6d83}
+.dress-page .dress-photo-actions svg{display:block;width:17px;height:17px;flex:none}
+.dress-page .dress-photo-download:disabled{opacity:.5;cursor:wait}
+.dress-page .dress-photo-status{font:12px/1.6 var(--sans);margin:12px 0 0;text-align:center;color:#97596e}
+.dress-page .dress-photo-status:empty{display:none}
+@media(max-width:600px){.dress-page .magazine-dialog{padding:14px;border-radius:16px}.dress-page .dress-photo-heading{margin-bottom:12px}.dress-page .dress-photo-heading h2{font-size:16px}.dress-page .dress-photo-actions{margin-top:14px}.dress-page .dress-photo-actions button{font-size:12px;padding:9px 14px}}
+
+.dress-page .studio-themes button{width:23px;height:23px;min-height:23px}.dress-page .studio-themes button[aria-pressed=true]{outline-width:1.5px}@media(max-width:760px){.dress-page .studio-themes button{width:20px;height:20px;min-height:20px}}
+
+.dress-page .dress-page-shell{width:min(1160px,100%);margin:0 auto;padding:0}
+.dress-page .dress-cas-header{padding:0 4px 14px;background:none;border:0}
+.dress-page .dress-zoom{position:absolute;z-index:4;left:50%;bottom:72px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:3px;background:#fffaf0c9;border:1px solid #ffffffb0;border-radius:20px;box-shadow:0 2px 7px #53716d12}
+.dress-page .dress-zoom button{display:grid;place-items:center;min-height:26px;height:26px;width:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#68827c;cursor:pointer}
+.dress-page .dress-zoom button svg{display:block;width:14px;height:14px}
+.dress-page .dress-zoom #dress-zoom-reset{width:43px;font:500 10px/1.4 var(--sans);border-radius:12px}
+.dress-page .dress-zoom button:disabled{opacity:.3;cursor:default}
+.dress-page .dress-cas .dress-preview[data-zoomed=true],.dress-page .dress-cas .dress-preview[data-zoomed=true]>svg{overflow:hidden}
+.dress-page #dress-scroll-room{flex:0 0 auto;min-height:110px;height:18svh;max-height:200px;width:1px;pointer-events:none}
+.dress-page #dress-scroll-room[hidden],.dress-page #dress-zoom[hidden]{display:none}
+@media(max-width:760px){.dress-page .dress-cas-header{padding:0 2px 12px}.dress-page .dress-zoom{bottom:65px}}
+
+.dress-page .magazine-dialog[data-photo-mode=single]{width:min(500px,calc(100vw - 28px))}
+.dress-page #magazine-cover{display:flex;justify-content:center;border:0;border-radius:0;background:transparent;overflow:visible}
+.dress-page .magazine-dialog #magazine-cover>svg{display:block;width:min(100%,calc(60svh * var(--photo-ratio,1)));height:auto;max-height:none;overflow:hidden;border:1px solid #e4d4dd;border-radius:12px}
+
+.dress-page .dress-cas .dress-preview[data-zoomed=true]{cursor:grab}
+.dress-page .dress-cas .dress-preview[data-dragging=true]{cursor:grabbing}
+.dress-page .dress-cas .dress-preview{user-select:none;-webkit-user-select:none}
+.dress-page .dress-cas .dress-preview image{pointer-events:none}
+
+/* Zoom paints across the full stage, instead of cropping at the inner preview. */
+.dress-page .dress-stage{overflow:hidden;z-index:1}
+.dress-page .dress-wardrobe{z-index:4}
+.dress-page .dress-cas .dress-preview[data-zoomed=true],.dress-page .dress-cas .dress-preview[data-zoomed=true]>svg{overflow:visible}
+.dress-page .dress-categories button:hover,.dress-page .dress-categories button:focus-visible{z-index:20}
+.dress-page .dress-categories button span{top:calc(100% + 5px);left:50%;right:auto;transform:translateX(-50%);z-index:21}
+.dress-page .dress-room-footer{z-index:7}
+
+/* Compact studio colour choices. */
+.dress-page .studio-themes{gap:5px}.dress-page .studio-themes button{width:19px;height:19px;min-height:19px}.dress-page .studio-themes button[aria-pressed=true]{outline-offset:1.5px}@media(max-width:760px){.dress-page .studio-themes button{width:17px;height:17px;min-height:17px}}
+
+/* Let zoomed artwork reach the frame edge; keep controls inset independently. */
+.dress-page .dress-cas{padding-top:0}
+.dress-page #dress-characters{top:18px}
+.dress-page .studio-themes{top:17px}
+@media(max-width:760px){.dress-page .dress-cas{padding-top:0}.dress-page #dress-characters{top:18px}.dress-page .studio-themes{top:19px}}
+
+/* Optional stage floor, behind the drawing and all controls. */
+.dress-page .dress-floor{position:absolute;left:0;right:0;top:70%;bottom:0;z-index:0;border-top:1px solid #6c918b40;background:linear-gradient(#ffffff12,#ffffff28);pointer-events:none}
+.dress-page .dress-floor[hidden]{display:none}
+
+/* Brief character reactions read as speech, with a small tail towards the head. */
+.dress-page .dress-reaction{background:#fffaf4;border-radius:16px;padding:10px 14px;border-color:#bf98ae;box-shadow:0 4px 12px #60415214;overflow:visible;isolation:isolate}
+.dress-page .dress-reaction::after{content:'';position:absolute;left:50%;bottom:-6px;width:11px;height:11px;background:#fffaf4;border-right:1px solid #bf98ae;border-bottom:1px solid #bf98ae;transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:2px;z-index:-1}
+@media(max-width:760px){.dress-page .dress-reaction{padding:8px 11px;border-radius:14px}}
+
+/* Keep zoomed art continuous when the wardrobe narrows the stage. The outer studio clips it. */
+.dress-page .dress-stage{overflow:visible}

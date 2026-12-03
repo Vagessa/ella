@@ -1,0 +1,1 @@
+/* Trial sound click bindings removed. Future effects require explicit wiring. */

@@ -1,0 +1,18 @@
+/* Same stacked page flow as smaller screens; no internal scrolling or scaled UI. */
+@media(min-width:1100px){
+ body.night-story-page:not(.battle-mode){padding-top:88px}
+ .night-story-page:not(.battle-mode) .night-main{width:min(620px,100%);padding-top:0}
+ .night-story-page:not(.battle-mode) .night-heading{margin-bottom:12px}
+ .night-story-page:not(.battle-mode) .night-heading h1{font-size:17px}
+ .night-story-page:not(.battle-mode) .novel:not(.is-fighting){max-height:none}
+ .night-story-page:not(.battle-mode) .novel:not(.is-fighting)>.novel-dialogue{min-height:0;max-height:none;overflow:visible;padding:16px 20px 18px}
+ .night-story-page:not(.battle-mode) .novel-dialogue>p{font-size:15px;line-height:1.8;min-height:55px;margin-bottom:14px}
+ .night-story-page:not(.battle-mode) .dialogue-label{margin-bottom:10px}
+ .night-story-page:not(.battle-mode) .dialogue-label>span:first-child{padding:6px 10px}
+ .night-story-page:not(.battle-mode) .story-choices{gap:8px}
+ .night-story-page:not(.battle-mode) .story-choice{padding:10px 12px;min-height:44px}
+ .night-story-page:not(.battle-mode) .reply-label{margin-bottom:7px}
+ .night-story-page:not(.battle-mode) .story-toolbar{margin-top:12px;gap:7px}
+ .night-story-page:not(.battle-mode) .story-toolbar button{min-height:34px;padding:8px 11px}
+ .night-story-page:not(.battle-mode) .story-toolbar>span{font-size:9px}
+}

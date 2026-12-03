@@ -1,0 +1,52 @@
+/* Authored room PNGs retain the same 1800 x 1060 coordinate space at every size. */
+.world-room.drawn-room{background-size:100% 100%;background-position:center;aspect-ratio:1800/1060}
+.drawn-room::after{background:transparent!important}
+.drawn-room .room-drawing,.drawn-room .desk-foreground,.drawn-room .room-window{display:none}
+.drawn-room .scene-person{left:calc(var(--actor-x) - var(--actor-half-width))!important;top:calc(var(--actor-y) - var(--actor-height) + var(--actor-offset-y,0%))!important;width:var(--actor-width)!important;height:var(--actor-height)!important;z-index:4}
+.drawn-room .scene-person img{object-fit:contain;filter:none}
+.drawn-room.night .scene-person img{filter:brightness(.65)}
+.drawn-room.dusk .scene-person img{filter:brightness(.9)}
+.drawn-room.phone .scene-person{z-index:4}
+.drawn-room.phone .scene-person img{filter:brightness(.84) drop-shadow(0 0 4px #c7eaff55)}
+.drawn-room .bed-cover{z-index:5;display:none}
+.drawn-room.actor-bed .bed-cover{display:block}
+.drawn-room.night .bed-cover img{filter:brightness(.65)}
+.drawn-room.dusk .bed-cover img{filter:brightness(.9)}
+.drawn-room .bed-cover img{object-fit:fill;display:block}
+.drawn-room .phone-glow{left:23.4%;top:43%;width:10%;height:16%;z-index:6}
+.drawn-room .room-zzz{left:25.5%;top:36%;font-size:clamp(6px,1vw,11px)}
+.drawn-room .drawer-oop{left:49%;top:54%;width:11%;z-index:12}
+.drawn-room .open-drawer{z-index:8}
+.drawn-room.night .open-drawer img{filter:brightness(.72)}
+.drawn-room .world-message{left:52%;bottom:12%;z-index:7}
+.drawn-room .actor-figure{animation:none}
+.drawn-room.actor-escape .scene-person{animation:drawn-escape 2.3s ease-in-out both!important}
+@keyframes drawn-escape{0%,100%{transform:translateX(0)}32%{transform:translateX(-240%)}36%{transform:translateX(-228%) rotate(5deg)}40%{transform:translateX(-240%) rotate(-3deg)}46%,60%{transform:translateX(-235%)}}
+@keyframes drawn-pose-appear{from{opacity:.6}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.drawn-room .actor-figure{animation:none}}
+
+/* Authored phase variants already contain their own lighting. */
+.drawn-room .bed-cover.phase-art,.drawn-room .open-drawer.phase-art{filter:none!important}
+
+.drawn-room .world-message.positioned-note{transform:translate(-50%,-50%)}
+.drawn-room .world-message.positioned-note:hover{transform:translate(-50%,calc(-50% - 3px))}
+
+/* Standing Vanessa is in front of the drawer hotspot; bed poses stay under the quilt. */
+.drawn-room:not(.actor-bed) .scene-person{z-index:9}
+.drawn-room .world-message{z-index:10}
+
+.hello-closeup{position:absolute;inset:0;z-index:40;overflow:hidden;background:#e5d1df;pointer-events:auto;animation:hello-face-arrive .12s ease-out both}
+.hello-closeup svg{display:block;width:100%;height:100%}
+.hello-closeup strong{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:12px/2 var(--pixel);color:#e32949;text-shadow:0 2px 0 #fff8,1px 0 #431a2c;animation:hello-red-shake .12s steps(2,end) infinite}
+@keyframes hello-face-arrive{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes hello-red-shake{0%,100%{transform:translate(-1px,0) rotate(-.4deg)}50%{transform:translate(2px,1px) rotate(.4deg)}}
+@media(max-width:620px){.hello-closeup strong{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hello-closeup,.hello-closeup strong{animation:none}}
+
+.hello-closeup{background:transparent;user-select:none;-webkit-user-select:none}.hello-closeup strong{color:#e0283e!important;background:transparent!important;text-shadow:none!important;box-shadow:none!important;user-select:none;-webkit-user-select:none}.scene-person{user-select:none;-webkit-user-select:none}
+
+/* Resident decoded images never expose an empty frame during a phase/pose change. */
+.room-art-background{position:absolute;inset:0;z-index:0;pointer-events:none}
+.room-art-background>img{display:block;width:100%;height:100%;object-fit:fill}
+.room-lighting-art{display:contents}
+.world-room .room-art-background[hidden],.world-room .actor-figure[hidden],.world-room .room-lighting-art[hidden]{display:none!important}

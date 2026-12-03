@@ -1,0 +1,177 @@
+/* Extras: page transitions, snow, the all-achievements celebration and mini Caprielle. */
+
+/* ---------- Soft page transitions (Chrome / Edge / Safari 18.2+; other browsers just switch normally) ---------- */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:site-header}
+::view-transition-old(root){animation:extras-page-out .22s ease both}
+::view-transition-new(root){animation:extras-page-in .32s ease both}
+@keyframes extras-page-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes extras-page-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* ---------- Snow (Caprielle page) ---------- */
+.snow-layer{position:fixed;inset:0;width:100%;height:100%;z-index:900;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.snow-layer.is-on{opacity:1}
+.snow-layer{filter:drop-shadow(0 0 1.5px #7d72a3b3)}
+
+/* ---------- All-achievements celebration ---------- */
+.extras-party{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:#f7e6ef99;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s ease}
+.extras-party.is-in{opacity:1}
+.extras-party-card{position:relative;z-index:1;width:min(360px,100%);box-sizing:border-box;text-align:center;background:var(--paper,#fffcf7);border:3px solid var(--edge,#624655);border-radius:6px;box-shadow:8px 8px 0 #6246552b;padding:22px 22px 24px;transform:scale(.85) translateY(20px);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.extras-party.is-in .extras-party-card{transform:none}
+.extras-party-cap{position:relative;width:150px;aspect-ratio:744/880;margin:-90px auto 4px;animation:extras-party-bounce 1.1s ease-in-out infinite}
+.extras-party-cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.extras-party-eyebrow{font:700 10px/1.8 var(--sans);letter-spacing:.14em;color:#996277;margin:0 0 6px}
+.extras-party h2{font:18px/1.6 var(--pixel);color:var(--ink,#493541);margin:0 0 10px}
+.extras-party p{font:400 14px/1.75 var(--sans);color:#776773;margin:0 0 18px}
+.extras-party-badges{display:flex;justify-content:center;gap:6px;margin:0 0 18px;font:22px/1 var(--emoji)}
+.extras-party-badges span{animation:extras-party-pop .5s cubic-bezier(.2,1.8,.4,1) both;animation-delay:calc(.35s + var(--i) * .12s)}
+.extras-party button{font:12px/1 var(--pixel);color:var(--ink,#493541);background:#f6b8cf;border:2px solid var(--edge,#624655);border-radius:4px;padding:13px 22px;box-shadow:3px 3px 0 #62465533;cursor:pointer}
+.extras-party button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #62465533}
+.extras-party button:focus-visible{outline:2px solid #b38a9f;outline-offset:3px}
+.extras-confetti{position:fixed;left:0;top:0;z-index:5001;pointer-events:none;font:18px/1 var(--emoji);will-change:transform,opacity;animation:extras-confetti var(--t,2.4s) cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes extras-confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes extras-party-bounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes extras-party-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.extras-celebrate-again{display:block;margin:-4px auto 14px;font:600 12px/1.4 var(--sans);color:var(--ink,#493541);background:#fff4f8;border:1px solid #cdb4c1;border-radius:30px;padding:8px 16px;cursor:pointer}
+.extras-celebrate-again:hover{background:#fff}
+@media(prefers-reduced-motion:reduce){.extras-party-cap,.extras-party-badges span{animation:none}.extras-party-card{transition:none}}
+
+/* ---------- Mini Caprielle on the other pages ---------- */
+.mini-cap{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:0;z-index:2500;width:64px;aspect-ratio:744/880;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateY(46%);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.mini-cap.is-peeking{transform:translateY(22%)}
+.mini-cap.is-hidden{transform:translateY(110%)}
+.mini-cap:focus-visible{outline:2px solid #b38a9f;outline-offset:2px;border-radius:12px}
+.mini-cap-body{position:absolute;inset:0;animation:mini-cap-bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.mini-cap-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.mini-cap.is-hopping .mini-cap-body{animation:mini-cap-hop .55s cubic-bezier(.3,1.6,.5,1)}
+.mini-cap.is-cheering .mini-cap-body{animation:mini-cap-cheer .5s ease-in-out 3}
+.mini-cap-bubble{position:fixed;left:calc(max(10px,env(safe-area-inset-left)) + 8px);bottom:66px;z-index:2501;max-width:min(230px,calc(100vw - 40px));box-sizing:border-box;padding:9px 12px;background:#fff;color:var(--ink,#493541);font:9px/1.7 var(--pixel);border:2px solid var(--edge,#624655);border-radius:4px;box-shadow:3px 3px 0 #6246552b;pointer-events:none;opacity:0;transform:translateY(6px) scale(.96);transform-origin:12px 100%;transition:opacity .18s ease,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.mini-cap-bubble::after{content:'';position:absolute;left:16px;bottom:-8px;width:10px;height:10px;background:#fff;border-right:2px solid var(--edge,#624655);border-bottom:2px solid var(--edge,#624655);transform:rotate(45deg)}
+.mini-cap-bubble.is-shown{opacity:1;transform:none}
+.mini-cap-bubble .emoji{font-family:var(--emoji)}
+@keyframes mini-cap-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+@keyframes mini-cap-hop{0%{transform:scale(1,1)}25%{transform:scale(1.12,.86)}55%{transform:translateY(-22px) scale(.94,1.08)}100%{transform:none}}
+@keyframes mini-cap-cheer{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-16px) rotate(-8deg)}60%{transform:translateY(-16px) rotate(8deg)}}
+@media(min-width:700px){.mini-cap{width:78px}.mini-cap-bubble{bottom:82px;font-size:10px}}
+/* away during boss battles */
+.battle-mode .mini-cap,.battle-mode .mini-cap-bubble{display:none}
+@media(prefers-reduced-motion:reduce){.mini-cap,.mini-cap-bubble{transition:none}.mini-cap-body,.mini-cap.is-hopping .mini-cap-body,.mini-cap.is-cheering .mini-cap-body{animation:none}}
+@media print{.mini-cap,.mini-cap-bubble,.snow-layer{display:none}}
+
+/* ---------- Caprielle "show my outfit" on phones: shrink Caprielle a bit so Ella isn't tucked behind her ear ---------- */
+@media(max-width:740px){
+  .home #spriteFrame #clickArea.has-outfit #mainSprite{scale:.8;transform-origin:78% 100%;transition:scale .3s ease}
+}
+
+.extras-party .extras-confetti{z-index:0}
+
+/* ---------- Snowy mood: a gentle cool haze while it snows (Caprielle page only) ---------- */
+.snow-dim{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;
+  background:radial-gradient(ellipse at 50% 40%,#b9b3d61f 0,#8c84b445 75%,#776fa355 100%)}
+.home.is-snowing .snow-dim{opacity:1}
+.home .site-header{transition:background-color 1.2s ease,border-color 1.2s ease,transform .22s ease}
+.home.is-snowing .site-header{background:#f1eef8f2;border-bottom-color:#8c84b440}
+.home.is-snowing .site-header .site-nav a[aria-current=page]{background:#e6e1f3;border-color:#c5bddc}
+@media(prefers-reduced-motion:reduce){.snow-dim,.home .site-header{transition:none}}
+
+/* ---------- "Send Vanessa a note" card (Caprielle page) ---------- */
+.note-dialog{border:0;padding:0;background:transparent;max-width:calc(100vw - 32px);width:400px;overflow:visible}
+.note-dialog::backdrop{background:#4935411f;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.note-dialog[open]{animation:note-in .35s cubic-bezier(.3,1.4,.5,1)}
+.note-card{position:relative;margin:0;padding:22px 20px 20px;background:var(--paper,#fffcf7);border:3px solid var(--edge,#624655);border-radius:6px;box-shadow:7px 7px 0 #6246552b}
+.note-eyebrow{font:700 10px/1.8 var(--sans);letter-spacing:.14em;color:#996277;margin:0 0 4px}
+.note-card h2{font:15px/1.6 var(--pixel);color:var(--ink,#493541);margin:0 0 8px}
+.note-intro{font:400 13px/1.7 var(--sans);color:#776773;margin:0 0 14px}
+.note-text{display:block;box-sizing:border-box;width:100%;min-height:150px;resize:vertical;padding:10px 12px;border:2px solid #d9bfcb;border-radius:4px;background:#fffefc;font:400 16px/1.6 var(--reading,Georgia,serif);color:var(--ink,#493541)}
+.note-text:focus{outline:none;border-color:#b45487;box-shadow:0 0 0 3px #b4548722}
+.note-feedback{min-height:1.2em;margin:8px 0 10px;font:600 12px/1.5 var(--sans);color:#b14a6a}
+/* matches the FOR ELLA! button */
+.note-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;font:12px/1 var(--pixel);color:#1a1a1a;background:#ffb3c6;border:2px solid var(--edge,#624655);border-radius:3px;padding:12px 18px;box-shadow:3px 3px 0 #62465524;cursor:pointer;transition:transform .12s ease}
+.note-send .emoji{display:inline-flex;align-items:center;font:16px/1 var(--emoji);transform:translateY(-1px)}
+.note-send:hover:not(:disabled){transform:translateY(-2px)}
+.note-send:disabled{opacity:.6;cursor:progress}
+.note-send:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #62465524}
+.note-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;font:22px/1 var(--sans);color:#8a6b86;cursor:pointer}
+.note-close:hover{background:#f9e3e9}
+@keyframes note-in{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.note-dialog[open]{animation:none}}
+
+/* ---------- Postcard that flies off after Ella sends a note ---------- */
+.postcard{position:fixed;left:50%;top:44%;z-index:5000;width:min(260px,72vw);aspect-ratio:3/2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;box-sizing:border-box;background:#fffaf2;border:2px solid var(--edge,#624655);border-radius:4px;box-shadow:5px 5px 0 #62465526;transform:translate(-50%,-50%) rotate(-4deg) scale(.6);opacity:0;animation:postcard-in .45s cubic-bezier(.3,1.5,.5,1) forwards}
+.postcard::before{content:'';position:absolute;inset:5px;border:2px dashed #f2b6cb;border-radius:2px;pointer-events:none}
+.postcard-left{display:flex;flex-direction:column;justify-content:center;gap:9px;border-right:2px solid #ead7df;padding-right:10px}
+.postcard-left span{display:block;height:2px;background:#d9c3cd;border-radius:2px}
+.postcard-left span:nth-child(2){width:80%}.postcard-left span:nth-child(3){width:55%}
+.postcard-right{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.postcard-right p{margin:0;font:8px/1.6 var(--pixel);color:var(--ink,#493541);border-bottom:2px solid #ead7df;padding-bottom:2px}
+.postcard-stamp{position:absolute;top:0;right:0;width:34px;height:40px;display:grid;place-items:center;background:#fff;border:2px dashed #e2a2bb;opacity:0;transform:scale(2.2) rotate(18deg)}
+.postcard-stamp svg{width:22px;height:20px}
+.postcard.is-stamped .postcard-stamp{animation:postcard-stamp .32s cubic-bezier(.5,0,.6,1.6) forwards}
+.postcard.is-stamped{animation:postcard-in .45s cubic-bezier(.3,1.5,.5,1) forwards,postcard-thunk .3s .2s ease}
+.postcard.is-flying{animation:postcard-fly .9s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes postcard-in{to{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}}
+@keyframes postcard-stamp{to{opacity:1;transform:rotate(6deg)}}
+@keyframes postcard-thunk{0%,100%{}50%{transform:translate(-50%,-48%) rotate(-4deg) scale(.97)}}
+@keyframes postcard-fly{0%{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}25%{transform:translate(-55%,-44%) rotate(-10deg) scale(.95)}100%{opacity:0;transform:translate(60vw,-80vh) rotate(28deg) scale(.25)}}
+
+/* ---------- Achievements panel header, tidied ---------- */
+.badges-dialog{padding:22px 24px 24px}
+.badges-dialog .badges-heading{align-items:center;gap:14px}
+.badges-dialog .badges-eyebrow{display:block;font:700 10px/1.6 var(--sans);letter-spacing:.14em;color:#ae7897}
+.badges-dialog .badges-heading h2{font:15px/1.5 var(--pixel);margin:4px 0 0;color:#5a4255}
+.badges-dialog .badges-close{position:relative;display:block;width:34px;height:34px;min-height:0;padding:0;border:1.5px solid #e3cfd9;border-radius:10px;background:#fff;font-size:0;color:#956981;box-shadow:none;transition:background .15s ease,border-color .15s ease}
+.badges-dialog .badges-close::before,.badges-dialog .badges-close::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.badges-dialog .badges-close::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.badges-dialog .badges-close:hover{background:#fbeef3;border-color:#d7b6c6}
+.badges-dialog .badges-close:focus-visible{outline:2px solid #b38a9f;outline-offset:2px}
+.badges-dialog .badges-count{display:inline-block;margin:14px 0 18px;padding:5px 12px;border:0;border-radius:30px;background:#f9e9f0;font:600 12px/1.5 var(--sans);color:#8a6b80}
+@media(max-width:620px){.badges-dialog{padding:18px 16px 20px}.badges-dialog .badges-heading h2{font-size:13px}}
+
+/* ---------- Welcome letter close button, matching the achievements one ---------- */
+body .welcome-letter-x{position:absolute;right:12px;top:12px;display:block;width:34px;height:34px;min-height:0;padding:0;border:1.5px solid #e3cfd9;border-radius:10px;background:#fff;font-size:0;color:#956981;box-shadow:none;transition:background .15s ease,border-color .15s ease}
+body .welcome-letter-x::before,body .welcome-letter-x::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+body .welcome-letter-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+body .welcome-letter-x:hover{background:#fbeef3;border-color:#d7b6c6}
+body .welcome-letter-x:focus-visible{outline:2px solid #b38a9f;outline-offset:2px}
+
+/* ---------- Letters: Caprielle peeks over the top edge of an opened letter ---------- */
+.letter-peek{position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none}
+.letter-peek-cap{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:744/880;transform:translateY(100%);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.letter-peek.is-peeking .letter-peek-cap{transform:translateY(36%) rotate(-4deg)}
+.letter-peek-cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.letter-peek-cap{transition:none}}
+
+/* ---------- Questions: "another question" is just a dice button beside "Save my answer" ---------- */
+.answer-actions{flex-wrap:nowrap}
+#reroll-question{flex:none;width:48px;height:48px;min-width:0;padding:0;justify-content:center}
+#reroll-question>span:not(.question-action-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#reroll-question .question-action-icon svg{width:22px;height:22px}
+
+/* ---------- Movie letter: a corner ✕ instead of "Back to envelopes" ---------- */
+.letter-dialog .letter-x{display:none}
+.letter-dialog.movie-letter{position:fixed}
+.letter-dialog.movie-letter .letter-x{display:block;position:absolute;right:12px;top:12px;width:34px;height:34px;min-height:0;padding:0;border:1.5px solid #e3cfd9;border-radius:10px;background:#fff;color:#956981;cursor:pointer;box-shadow:none;z-index:2}
+.letter-dialog.movie-letter .letter-x::before,.letter-dialog.movie-letter .letter-x::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.letter-dialog.movie-letter .letter-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.letter-dialog.movie-letter .letter-x:hover{background:#fbeef3}
+.letter-dialog.movie-letter #close-letter{display:none}
+
+/* ---------- One consistent press feel for every button: sinks a touch while held, springs back on release ----------
+   Uses the separate scale/translate properties, so it stacks on top of each button's own look and animations. */
+button:not(:disabled):not(.mini-cap):not(.sticker-hide),[role=button]:not(#clickArea),a.game-back,a.home{transition:scale .16s cubic-bezier(.3,1.7,.5,1),translate .16s cubic-bezier(.3,1.7,.5,1)}
+button:not(:disabled):not(.mini-cap):not(.sticker-hide):active,[role=button]:not(#clickArea):active,a.game-back:active,a.home:active{scale:.96;translate:0 1px;transition-duration:.06s}
+@media(prefers-reduced-motion:reduce){button:active,[role=button]:active{scale:1;translate:none}}
+
+/* ---------- Question progress + footer heartbeat ---------- */
+.question-progress{margin:12px 2px 0;font:600 12px/1.5 var(--sans);color:#8a7383;text-align:center}
+.question-progress b{color:#c2477e;font-weight:800}
+.footer-heart{display:inline-block;cursor:pointer;transform-origin:50% 60%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.footer-heart.is-beating{animation:footer-beat .55s ease-out}
+@keyframes footer-beat{0%{transform:scale(1)}25%{transform:scale(1.45)}45%{transform:scale(.95)}65%{transform:scale(1.2)}100%{transform:scale(1)}}
+.footer-pop{position:fixed;z-index:3500;pointer-events:none;font:13px/1 var(--emoji,sans-serif);animation:footer-pop .9s ease-out forwards}
+@keyframes footer-pop{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-46px) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.footer-heart.is-beating{animation:none}.footer-pop{display:none}}
+
+/* questions: dice (another question) button lines up with the right edge of the answer box */
+.answer-actions #reroll-question{margin-left:auto}

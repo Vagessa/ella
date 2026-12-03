@@ -1,0 +1,24 @@
+/* "Clean card" look for opened letters (pairs with letters-reading.js). Delete both to undo.
+   The movie picker letter keeps its own look. */
+.letter-dialog:not(.movie-letter){width:min(560px,calc(100vw - 24px));background:#fff;border:none;border-radius:22px;padding:28px 26px 24px;box-shadow:0 18px 50px #2a142240;color:#3d2c35}
+.letter-dialog:not(.movie-letter) h2{font:800 20px/1.3 Nunito,Manrope,system-ui,sans-serif;color:#5b3a4c;margin:0 0 4px}
+.letter-dialog:not(.movie-letter) .lr-from{font:600 13px/1.4 Nunito,Manrope,sans-serif;color:#a77d92;margin:0 0 22px}
+.letter-dialog:not(.movie-letter) .letter-prose{font:16.5px/1.65 Nunito,Manrope,system-ui,sans-serif!important}
+.letter-dialog:not(.movie-letter) #letter-body p{margin:0 0 1em;color:#3d2c35;white-space:pre-line}
+
+.letter-dialog #letter-body p.lr-greeting{font-weight:800;font-size:18px;color:#c0407a}
+.letter-dialog #letter-body p.lr-num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fbe1ec;color:#c0407a;font-weight:800;font-size:15px;line-height:1;margin:1.3em 0 .45em}
+.letter-dialog #letter-body em,.letter-dialog #letter-signature em{color:#c7849f}
+.letter-dialog #letter-body p.lr-edit{font-style:italic;color:#c7849f;background:#fdf3f7;border-radius:12px;padding:12px 14px}
+.letter-dialog:not(.movie-letter) #letter-signature{font-weight:800!important;font-size:17px!important;color:#e0679a;margin-top:1.4em}
+.letter-dialog #letter-signature .signature-heart{color:#e0679a}
+.letters-page .letter-dialog #letter-signature .signature-heart{vertical-align:-.14em;margin:0 0 0 6px;line-height:0}
+.letters-page .letter-dialog #letter-signature .signature-heart svg{width:.95em;height:.95em}
+
+.letter-dialog:not(.movie-letter) .modal-dismiss{display:block;margin:22px auto 0;padding:10px 18px;border:1.5px solid #e3c4d3;border-radius:999px;background:#fff;color:#7a4a62;font:700 14px/1.2 Nunito,Manrope,sans-serif}
+.letter-dialog:not(.movie-letter) .modal-dismiss:hover{background:#fbeef3}
+
+@media(max-width:740px){
+ .letter-dialog:not(.movie-letter){width:calc(100vw - 20px);max-height:calc(100svh - 24px);padding:22px 20px 20px}
+ .letter-dialog:not(.movie-letter) h2{font-size:18px}
+}

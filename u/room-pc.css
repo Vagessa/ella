@@ -1,0 +1,226 @@
+/* Vanessa's PC + bookshelf (pairs with room-pc.js). Remove both + room-pc-content.js to undo. */
+.rpc-hit{position:absolute;z-index:6;padding:0;margin:0;border:0;background:transparent;box-shadow:none;cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent}
+/* just a click cursor on hover, nothing drawn (also for the drawer and under-bed secrets) */
+.world-room.drawn-room :is(.drawer-secret,.under-bed-secret){cursor:pointer}
+.rpc-hit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rpc-hit:active{scale:1!important;translate:none!important}
+
+.rpc-dialog{padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+.rpc-dialog::backdrop{background:#2a1d2799;backdrop-filter:blur(3px)}
+@keyframes rpc-on{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+/* ---------- PC: a Mac-ish desktop that zooms out of the monitor drawn in the room ---------- */
+.rpc-pc{width:min(680px,calc(100vw - 20px))}
+.rpc-monitor{border-radius:14px;box-shadow:0 24px 60px #0007,0 0 0 1px #0004;overflow:hidden;transform-origin:0 0;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.rpc-monitor.is-zooming :is(.rpc-menubar,.rpc-desktop,.rpc-dock){opacity:0}
+.rpc-menubar,.rpc-desktop,.rpc-dock{transition:opacity .2s ease}
+.rpc-screen{position:relative;overflow:hidden;height:min(460px,calc(100svh - 110px));display:flex;flex-direction:column;
+ background:radial-gradient(60% 70% at 15% 20%,#ffc9dd 0%,transparent 70%),radial-gradient(55% 60% at 85% 25%,#d8c4ff 0%,transparent 70%),radial-gradient(70% 70% at 60% 100%,#ffd9b8 0%,transparent 70%),linear-gradient(160deg,#fbe4ee,#eadcf7)}
+
+.rpc-menubar{display:flex;align-items:center;gap:14px;height:26px;padding:0 10px;background:#ffffff73;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);color:#2b2128;font-size:12.5px;flex:none;box-shadow:0 1px 0 #0000000d}
+.rpc-logo{color:#c0407a;font-size:13px}
+.rpc-active{font-weight:700}
+.rpc-menu{opacity:.8}
+.rpc-spacer{flex:1}
+.rpc-clock{font-variant-numeric:tabular-nums;opacity:.85}
+.rpc-off{display:grid;place-items:center;width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:6px;background:transparent;color:#2b2128;box-shadow:none;cursor:pointer}
+.rpc-off:hover{background:#0000000f}
+.rpc-off svg{width:14px;height:14px}
+
+.rpc-desktop{position:relative;flex:1;min-height:0}
+.rpc-watermark{position:absolute;left:50%;top:42%;translate:-50% -50%;margin:0;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Manrope,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffffffb0;text-shadow:0 1px 10px #c0407a40;pointer-events:none}
+
+/* dock */
+.rpc-dock{position:absolute;left:50%;bottom:8px;translate:-50% 0;display:flex;gap:8px;padding:6px 8px;border-radius:18px;background:#ffffff5c;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 8px 24px #0000001f,inset 0 0 0 1px #ffffff80;z-index:3}
+.rpc-icon{position:relative;display:grid;place-items:center;padding:0;margin:0;border:0;background:none;box-shadow:none;cursor:pointer}
+.rpc-app{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;box-shadow:0 2px 6px #0000002a,inset 0 0 0 .5px #0000001a;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.rpc-icon:hover .rpc-app,.rpc-icon:focus-visible .rpc-app{transform:translateY(-6px) scale(1.12)}
+.rpc-icon:focus-visible{outline:none}
+.rpc-app-music{background:linear-gradient(160deg,#ff6b8b,#e13b7a);color:#fff}
+.rpc-app-music svg{width:26px;height:26px}
+.rpc-app-notes{background:linear-gradient(#ffd75e 0 26%,#fffdf7 26%);display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:0 9px 9px}
+.rpc-app-notes i{display:block;height:2px;border-radius:2px;background:#d9d2c8}
+.rpc-app-notes i:last-child{width:60%}
+.rpc-label{position:absolute;bottom:calc(100% + 14px);left:50%;translate:-50% 0;padding:3px 8px;border-radius:6px;background:#2b2128d9;color:#fff;font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.rpc-icon:hover .rpc-label{opacity:1}
+.rpc-icon::after{content:'';position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#2b2128;opacity:0}
+.rpc-icon.is-running::after{opacity:.7}
+
+/* windows */
+.rpc-window{position:absolute;inset:12px 14px 74px;display:flex;flex-direction:column;background:#fffffff2;border-radius:12px;box-shadow:0 20px 50px #0000003a,0 0 0 .5px #00000033;overflow:hidden;z-index:2}
+.rpc-window.is-opening{animation:rpc-win .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes rpc-win{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.rpc-bar{position:relative;display:flex;align-items:center;height:34px;padding:0 12px;background:#f6f3f5;border-bottom:1px solid #0000000f;flex:none}
+.rpc-lights{display:flex;gap:7px;z-index:1}
+.rpc-lights>*{display:block;width:12px;height:12px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;box-shadow:inset 0 0 0 .5px #0000002a}
+.rpc-lights button{background:#ff5f57;cursor:pointer}
+.rpc-lights button:hover{background:#ff5f57 radial-gradient(circle,#7a1d17 0 1.6px,transparent 2px)}
+.rpc-lights i:nth-child(2){background:#febc2e}
+.rpc-lights i:nth-child(3){background:#28c840}
+.rpc-title{position:absolute;left:0;right:0;text-align:center;font-size:13px;font-weight:600;color:#4a4046;pointer-events:none}
+.rpc-body{flex:1;overflow:auto;padding:14px 16px;font-size:14px;line-height:1.45;color:#2b2128}
+
+/* music app */
+.rpc-music-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.rpc-music-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.rpc-kicker{margin:0;font-size:10px;font-weight:700;letter-spacing:.08em;color:#e13b7a}
+.rpc-tagline{margin:2px 0 0;color:#8a7f86;font-size:13px}
+.rpc-cover{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:8px;color:#ffffffd9;box-shadow:0 2px 8px #0000001f}
+.rpc-cover svg{width:20px;height:20px}
+.rpc-cover-big{width:76px;height:76px;border-radius:12px}
+.rpc-cover-big svg{width:34px;height:34px}
+.rpc-song{padding:8px;border-radius:10px;margin-bottom:4px;transition:background .15s}
+.rpc-song:hover,.rpc-song.is-playing{background:#f7f1f4}
+.rpc-song-top{display:flex;align-items:center;gap:12px}
+.rpc-song.is-playing .rpc-cover svg{animation:rpc-pulse 1s ease-in-out infinite alternate}
+@keyframes rpc-pulse{to{transform:scale(1.18)}}
+.rpc-song-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.rpc-song-text strong{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpc-song-text small{color:#8a7f86;font-size:12.5px}
+.rpc-play{display:grid;place-items:center;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:50%;background:#e13b7a;color:#fff;box-shadow:0 2px 6px #e13b7a55;cursor:pointer}
+.rpc-play svg{width:15px;height:15px}
+.rpc-song-note{margin:6px 0 0 56px;color:#9a7488;font-size:12.5px;font-style:italic}
+.rpc-links{display:flex;gap:12px;margin:4px 0 0 56px;font-size:12px;font-weight:600}
+.rpc-links a{color:#e13b7a;text-decoration:none}.rpc-links a:hover{text-decoration:underline}
+.rpc-soon{color:#b7adb3;font-weight:500}
+.rpc-embed iframe{display:block;width:100%;height:80px;border:0;border-radius:12px;margin-top:8px}
+
+/* notes app (Mac Notes-ish) */
+.rpc-notes{background:#fffdf7}
+.rpc-note-date{margin:0 0 4px;text-align:center;font-size:11px;color:#a09a90}
+.rpc-note-title{margin:0 0 8px;font-size:19px;font-weight:800}
+.rpc-note-text{margin:0;white-space:pre-wrap;font-size:14.5px;line-height:1.6;color:#3a3236}
+
+/* ---------- bookshelf ---------- */
+.rpc-shelf{width:min(460px,calc(100vw - 24px))}
+.rpc-book{position:relative;max-height:calc(100svh - 40px);overflow:auto;background:#fffaf2;border-radius:6px 14px 14px 6px;border-left:14px solid #c98aa6;padding:20px 20px 16px;box-shadow:0 18px 50px #0005;color:#4a3541;animation:rpc-on .3s ease-out}
+.rpc-book header{position:relative;padding-right:34px}
+.rpc-book-eyebrow{margin:0 0 4px;font:9px/1.6 'Press Start 2P',monospace;color:#b45487}
+.rpc-book h2{margin:0;font:800 19px/1.3 Manrope,system-ui,sans-serif}
+.rpc-book-x{position:absolute;top:0;right:0;display:grid;place-items:center;width:26px;height:26px;min-height:0;padding:0;border:2px solid currentColor;border-radius:6px;background:transparent;color:#8a5a72;box-shadow:none;cursor:pointer}
+.rpc-book-x svg{width:10px;height:10px}
+.rpc-book-intro{margin:6px 0 14px;color:#9a7488;font-size:14px}
+.rpc-fics{margin:0;padding:0 0 0 20px;display:grid;gap:12px}
+.rpc-fics li{padding-left:4px;font:14px/1.5 Manrope,system-ui,sans-serif}
+.rpc-fics a,.rpc-fics strong{font-weight:800;color:#b45487}
+.rpc-fandom{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:#f6e2ec;color:#8a5a72;font-size:11px;font-weight:700;vertical-align:1px}
+.rpc-fics p{margin:2px 0 0;color:#7d6a77;font-style:italic;font-size:13px}
+
+@media(max-width:560px){
+ .rpc-screen{height:min(500px,calc(100svh - 80px))}
+ .rpc-menubar .rpc-menu{display:none}
+ .rpc-window{inset:8px 8px 72px}
+ .rpc-song-note,.rpc-links{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.rpc-window.is-opening,.rpc-book{animation:none}.rpc-song.is-playing .rpc-cover svg{animation:none}.rpc-app{transition:none}}
+
+/* no tapping until the room picture has loaded */
+.world-room:has(.room-loading:not(.is-done)) .rpc-hit{visibility:hidden}
+
+/* ---------- dock icons for the new apps ---------- */
+.rpc-app-tiktok svg,.rpc-app-safari svg{width:34px;height:34px}
+.rpc-app-tiktok{background:#111}
+.rpc-app-safari{background:linear-gradient(#fdfdfd,#e8ecf2)}
+.rpc-dock{gap:6px;padding:6px 7px}
+.rpc-app{width:42px;height:42px}
+
+/* ---------- Photos ---------- */
+
+/* ---------- TikTok-style feed (phone-shaped window) ---------- */
+.rpc-window[data-win=tiktok]{left:50%;right:auto;width:min(300px,calc(100% - 16px));translate:-50% 0}
+.rpc-tok{position:relative;padding:0;background:#000;color:#fff;overflow:hidden}
+.rpc-tok-top{position:absolute;top:8px;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:14px;font-size:13px;color:#ffffffa6;pointer-events:none}
+.rpc-tok-top strong{color:#fff;border-bottom:2px solid #fff;padding-bottom:2px}
+.rpc-feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.rpc-feed::-webkit-scrollbar{display:none}
+.rpc-clip{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+.rpc-clip video{width:100%;height:100%;object-fit:cover;display:block}
+.rpc-clip-ph{display:grid;place-items:center;width:100%;height:100%}
+.rpc-clip-ph span{padding:6px 12px;border-radius:999px;background:#0005;font-size:13px}
+.rpc-clip-side{position:absolute;right:8px;bottom:70px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.rpc-clip-side span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rpc-clip-side svg{width:28px;height:28px;filter:drop-shadow(0 1px 2px #0007)}
+.rpc-clip-side small{font-size:11px;font-weight:600;text-shadow:0 1px 2px #0008}
+.rpc-clip-text{position:absolute;left:10px;right:52px;bottom:12px;text-shadow:0 1px 3px #0009}
+.rpc-clip-text strong{font-size:14px}.rpc-clip-text p{margin:2px 0 0;font-size:13px;line-height:1.35}
+.rpc-sound{position:absolute;top:34px;right:8px;display:grid;place-items:center;width:30px;height:30px;min-height:0;padding:0;border:0;border-radius:50%;background:#0006;color:#fff;box-shadow:none;cursor:pointer}
+.rpc-sound svg{width:16px;height:16px}
+
+/* ---------- Safari ---------- */
+.rpc-safari{background:#fafafa}
+.rpc-url{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.rpc-url-box{flex:1;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;background:#ececef;color:#8e8e93;font-size:13px}
+.rpc-url-box svg{width:14px;height:14px;flex:none}
+.rpc-tabs{display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border:1.8px solid #3a3a3c;border-radius:6px;font-size:11px;font-weight:700;color:#3a3a3c}
+.rpc-hist-title{display:flex;align-items:center;gap:6px;margin:4px 0 8px;font-size:18px;font-weight:800}
+.rpc-hist-title svg{width:18px;height:18px;color:#1a6dff}
+.rpc-hist{margin-bottom:10px;background:#fff;border-radius:12px;box-shadow:0 0 0 .5px #0000001a;overflow:hidden}
+.rpc-hist-day{margin:0;padding:8px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8e8e93}
+.rpc-hist-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:.5px solid #0000000f}
+.rpc-hist-icon{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#eef3ff;color:#1a6dff;flex:none}
+.rpc-hist-icon svg{width:13px;height:13px}
+.rpc-hist-q{flex:1;min-width:0;font-size:14px;color:#1c1c1e}
+.rpc-hist-time{font-size:12px;color:#8e8e93;font-variant-numeric:tabular-nums}
+
+/* Vanessa's wallpaper */
+.rpc-screen{background:#3b2a3a url("room-pc-media/pc-bg.webp") center/cover no-repeat}
+.rpc-watermark{display:none}
+
+/* vanessa.fm: real covers + Apple Music / Spotify players */
+img.rpc-cover{object-fit:cover;display:block}
+.rpc-embed iframe{display:block;width:100%;border:0;border-radius:12px;margin-top:8px;background:#f3eef1}
+.rpc-embed iframe.is-apple{height:175px}
+.rpc-embed iframe.is-spotify{height:80px}
+.rpc-links{margin:8px 0 0;gap:6px}
+.rpc-src{min-height:0;padding:4px 10px;border:1px solid #e5dbe0;border-radius:999px;background:#fff;color:#6e6168;font:600 11.5px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Manrope,sans-serif;box-shadow:none;cursor:pointer}
+.rpc-src.is-on[data-src=apple]{background:#fa2d48;border-color:#fa2d48;color:#fff}
+.rpc-src.is-on[data-src=spotify]{background:#1db954;border-color:#1db954;color:#fff}
+
+/* TikTok: tappable like + double-tap heart */
+.rpc-like{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;margin:0;min-height:0;border:0;background:none;box-shadow:none;color:#fff;cursor:pointer}
+.rpc-like.is-liked svg{color:#fe2c55}
+.rpc-like.is-pop svg{animation:rpc-like-pop .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes rpc-like-pop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.rpc-bigheart{position:absolute;z-index:3;width:84px;height:84px;margin:-42px 0 0 -42px;color:#fe2c55;pointer-events:none;filter:drop-shadow(0 4px 10px #0006);animation:rpc-bigheart .9s ease-out forwards}
+.rpc-bigheart svg{width:100%;height:100%}
+@keyframes rpc-bigheart{0%{transform:scale(.3) rotate(-12deg);opacity:0}20%{transform:scale(1.15) rotate(-12deg);opacity:1}40%{transform:scale(1) rotate(-12deg)}100%{transform:translateY(-60px) scale(1.1) rotate(-12deg);opacity:0}}
+
+/* vanessa.fm v2: cover collage, small brand buttons, preview timeline */
+.rpc-collage{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;padding:0}
+.rpc-collage img{width:100%;height:100%;object-fit:cover;display:block}
+.rpc-brands{display:flex;gap:5px;align-items:center}
+.rpc-brand{display:block;width:20px;height:20px;border-radius:5px;opacity:.85;transition:opacity .15s,transform .15s}
+.rpc-brand:hover{opacity:1;transform:translateY(-1px)}
+.rpc-brand svg{width:100%;height:100%;display:block}
+.rpc-player{display:flex;align-items:center;gap:8px;margin:8px 2px 2px 56px}
+.rpc-t{font-size:11px;color:#8a7f86;font-variant-numeric:tabular-nums;min-width:28px}
+.rpc-t-end{text-align:right}
+.rpc-bar-track{position:relative;flex:1;height:4px;border-radius:999px;background:#ead9e1;cursor:pointer;touch-action:none}
+.rpc-bar-track::before{content:'';position:absolute;inset:-10px 0}
+.rpc-bar-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;background:#e13b7a}
+.rpc-bar-knob{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004,0 0 0 1px #0000000d;opacity:0;transition:opacity .15s}
+.rpc-song.is-playing .rpc-bar-knob,.rpc-bar-track:hover .rpc-bar-knob{opacity:1}
+.rpc-song.is-live .rpc-cover:not(.rpc-cover-big){animation:rpc-pulse-img 1.2s ease-in-out infinite alternate}
+@keyframes rpc-pulse-img{to{transform:scale(1.06)}}
+.rpc-embed,.rpc-links{display:none}
+@media(max-width:560px){.rpc-player{margin-left:0}}
+
+/* end of the TikTok feed */
+.rpc-end{display:grid;place-items:center;background:linear-gradient(160deg,#2a1f2a,#120d14)}
+.rpc-end-card{max-width:80%;text-align:center}
+.rpc-end-emoji{display:block;font-size:42px;margin-bottom:10px}
+.rpc-end-card p{margin:0;font-size:17px;font-weight:700;line-height:1.4;color:#fff}
+
+/* newer emoji (like 🥹) render everywhere: Apple's on iPhone, Noto's colour emoji elsewhere */
+.rpc-pc{--emoji:'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif}
+.rpc-pc .emoji{font-size:1em!important;vertical-align:-.1em!important}
+
+/* shared TikTok player + poster per clip; one sound button for the whole feed */
+.rpc-clip .rpc-poster,.rpc-clip .rpc-tok-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rpc-clip .rpc-tok-video{z-index:1}
+.rpc-clip-side,.rpc-clip-text{z-index:2}
+.rpc-tok>.rpc-sound{z-index:4;top:34px}
+.rpc-tok>.rpc-sound[hidden]{display:none}
+.rpc-bigheart{z-index:5}
+.rpc-fics .rpc-ext{display:inline-block;width:.85em;height:.85em;margin-left:.3em;vertical-align:-.06em;opacity:.8}

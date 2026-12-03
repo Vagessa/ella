@@ -1,0 +1,11 @@
+.home #caprielle-hold-menu{position:absolute;z-index:1;pointer-events:none;overflow:visible;opacity:0;translate:-8px 0;transition:opacity .22s ease,translate .26s ease,left .36s cubic-bezier(.2,.7,.2,1)}
+.home #caprielle-hold-menu[hidden]{display:none!important}
+.home #caprielle-hold-menu.is-open{opacity:1;translate:0 0}
+.home #caprielle-hold-menu svg{position:absolute;left:0;top:0;width:143%;height:100%;overflow:visible;pointer-events:none}
+.home #caprielle-hold-menu .caprielle-ribbon-background{z-index:0}
+.home #caprielle-hold-menu .caprielle-ribbon-labels{z-index:3}
+.home #caprielle-hold-menu .caprielle-ribbon-hit{position:absolute;z-index:5;pointer-events:auto;transform-origin:0 50%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;min-height:0}
+.home #caprielle-hold-menu .caprielle-ribbon-hit:focus-visible{outline:2px solid #fff8fc;outline-offset:-3px}
+.home #spriteFrame #mainSprite{transition:translate .36s cubic-bezier(.2,.7,.2,1),width .36s cubic-bezier(.2,.7,.2,1)}
+.home #spriteFrame #clickArea.caprielle-menu-open #mainSprite{width:var(--hold-actor-width)!important;translate:var(--hold-shift) 0}
+@media(prefers-reduced-motion:reduce){.home #caprielle-hold-menu,.home #spriteFrame #mainSprite{transition:none}}

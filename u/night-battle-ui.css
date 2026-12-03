@@ -1,0 +1,76 @@
+/* Layout 1: scene, dialogue strip, six moves. */
+.battle-hurt-overlay{position:absolute;z-index:7;pointer-events:none;transform-origin:50% 88%}
+.battle-hurt-wash{position:absolute;inset:0;background:#df3457;opacity:0;mask-repeat:no-repeat;mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
+.novel{position:relative}.adventure-blackout{position:absolute;inset:0;background:#000;z-index:100;pointer-events:all}
+.scene-quest-market-entrance .story-background,.scene-quest-lantern-stall .story-background{filter:brightness(.94)}
+.scene-quest-market-entrance .story-window-stars,.scene-quest-lantern-stall .story-window-stars{display:none}
+.build-value{font-weight:800;color:var(--trait-color,#6f527e)}
+.scene-quest-battle{display:block}.scene-quest-battle .novel-scene{height:330px}.scene-quest-battle .novel-dialogue{border-left:0;padding:18px 24px}.scene-quest-battle .story-choices{grid-template-columns:1fr 1fr}.scene-quest-battle .novel-dialogue>p{font-size:16px;line-height:1.75}
+.battle-mode .site-header,.battle-mode .site-footer,.battle-mode .night-heading{display:none!important}
+.battle-mode{padding:0!important}.battle-mode .night-main{width:min(1100px,100%);padding:8px;margin:auto}
+.battle-mode .story-toolbar{margin:5px 0 0;gap:8px}.battle-mode .story-toolbar button{min-height:27px;padding:4px 10px;font-size:10px}.battle-mode #story-save-status{font-size:9px}
+.is-fighting{display:flex;flex-direction:column;height:calc(100svh - 55px);min-height:530px;border-radius:14px;box-shadow:none}
+.is-fighting .novel-top{height:38px;flex-shrink:0;padding:0 14px;overflow:visible;z-index:20;position:relative;letter-spacing:0}
+.is-fighting #story-progress{display:none}.battle-tools{display:flex;gap:7px;margin-left:auto}.battle-tools button{border:1px solid #9a7f9d;border-radius:5px;background:#584460;color:#f8eaf5;font:600 11px var(--sans);padding:5px 9px;cursor:pointer}
+.is-fighting .novel-scene{height:auto;flex:1;min-height:180px;grid-area:auto}
+.is-fighting .story-background{filter:brightness(.9);object-position:center}.is-fighting .scene-shade{background:linear-gradient(0deg,#231d3d88,transparent 35%)}
+.is-fighting .story-ella{height:79%;width:33%;left:7%;bottom:2%;object-position:center bottom}
+.is-fighting .story-boss{height:80%;width:37%;right:6%;bottom:2%;object-position:center bottom}
+.is-fighting .battle-hud{position:absolute;inset:0 0 auto;z-index:8;padding:10px 18px 5px;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;background:#201b32c9;border:0;pointer-events:none}
+.battle-hud[hidden],.battle-tools[hidden],.battle-dialogue-strip[hidden],.battle-journal[hidden]{display:none!important}
+.is-fighting .battle-hud label{font-size:11px;line-height:1.5}.is-fighting progress{height:9px;display:block;margin-top:3px;accent-color:#9dc4bb}.is-fighting #battle-boss-hp{accent-color:#df7ea6}
+.is-fighting #battle-resources{font-size:10px;line-height:1.4;gap:3px 12px}.is-fighting #battle-intent{font-size:10px;line-height:1.4;color:#f2cca0}
+.battle-dialogue-strip{padding:10px 18px;background:#fcf4ed;border-top:2px solid #b19bb5;min-height:90px;flex-shrink:0}
+.battle-dialogue-strip strong{font:7px/1.7 var(--pixel);color:#635278}.battle-dialogue-strip[data-who="Evil Vanessa"] strong{color:#ac315a}.battle-dialogue-strip p{margin:5px 0 2px;font:600 13px/1.5 var(--sans);color:#63455d}.battle-dialogue-strip small{font:10px/1.4 var(--sans);color:#94728b;display:block}
+.is-fighting .novel-dialogue{padding:8px 14px 12px;min-height:0;flex-shrink:0;background:#ede4ef;border:0}
+.is-fighting .novel-dialogue>.dialogue-label,.is-fighting #story-text,.is-fighting #reply-label,.is-fighting #story-next{display:none}
+.is-fighting .story-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.is-fighting .story-choice{min-height:54px;padding:7px 11px;font-size:12px;line-height:1.3;border-width:1px;border-bottom-width:3px;box-shadow:none}
+.story-choice small{display:block;font:500 10px/1.4 var(--sans);margin-top:4px;color:#826c85}
+.is-fighting .battle-pause-route{display:none}.is-fighting .story-build-panel{position:relative;flex-shrink:0;border:0;background:transparent;margin-left:auto;color:#eee0ef}
+.is-fighting .story-build-panel summary{font-size:10px;margin:0;padding:4px}.is-fighting .story-build-panel .story-build{position:absolute;top:32px;right:0;width:min(500px,85vw);padding:14px;border:1px solid #bea9c9;border-radius:8px;background:#eee6f2;box-shadow:0 8px 20px #20172b55}
+.battle-journal{position:absolute;right:12px;top:42px;z-index:30;pointer-events:none}.battle-journal>summary{display:none}.battle-journal[open]{width:min(420px,90%);padding:15px;background:#fff7ef;border:1px solid #bca4bf;border-radius:9px;pointer-events:auto}.battle-journal p{font:12px/1.6 var(--sans);white-space:pre-wrap;margin:0}
+.battle-fx-layer{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}.battle-fx{position:absolute;object-fit:contain;filter:drop-shadow(0 0 5px #e1a8ff80)}
+.battle-slash{position:absolute;width:110px;height:110px;border-right:8px solid #f8e6cb;border-radius:50%;filter:drop-shadow(0 0 5px #d9b0ff)}
+.battle-rune{position:absolute;font:80px/1 serif;color:#ffdc93}.battle-damage{position:absolute;font:800 23px/1.2 var(--sans);color:#ffbfc9;text-shadow:0 2px 4px #281f37;white-space:nowrap}
+.battle-smoke{position:absolute;width:65px;height:65px;background:#9477ad;border-radius:50%;filter:blur(8px)}
+.battle-busy .story-choice{pointer-events:none}
+@media(max-width:600px){.battle-mode .night-main{padding:4px}.is-fighting{height:calc(100svh - 51px);min-height:510px;border-radius:8px}.is-fighting .novel-top{padding:0 8px;height:35px}.is-fighting .novel-top>span:first-child{font-size:8px;gap:4px}.battle-tools{gap:4px}.battle-tools button{font-size:9px;padding:4px 6px}.is-fighting .story-build-panel summary{font-size:9px;max-width:95px;line-height:1.2}.is-fighting .story-choices{grid-template-columns:1fr 1fr;gap:5px}.is-fighting .story-choice{font-size:11px;min-height:48px;padding:6px 9px}.story-choice small{font-size:9px}.is-fighting .novel-dialogue{padding:7px 9px}.is-fighting .battle-hud{padding:7px 10px;gap:3px 12px}.is-fighting .battle-hud label{font-size:10px}.is-fighting #battle-resources{font-size:8px}.is-fighting #battle-intent{font-size:9px}.battle-dialogue-strip{padding:8px 12px;min-height:86px}.battle-dialogue-strip p{font-size:12px}.battle-dialogue-strip small{font-size:9px}.is-fighting .story-ella{width:39%;left:0;height:70%}.is-fighting .story-boss{width:43%;right:0;height:72%}.is-fighting .novel-scene{min-height:150px}}
+@media(max-height:600px) and (min-width:650px){.is-fighting{min-height:410px;height:calc(100svh - 45px)}.battle-dialogue-strip{min-height:65px;padding:6px 15px}.is-fighting .story-choice{min-height:45px}.is-fighting .novel-scene{min-height:130px}.battle-mode .story-toolbar{margin:3px 0 0}.battle-dialogue-strip p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.battle-fx{filter:none}}
+
+/* Match the selected Layout 1 preview, including its boxed HP and action icons. */
+.battle-mode{background:#f1e8ee}.battle-mode .night-main{padding-top:12px}
+.is-fighting{max-height:790px;border:2px solid #aa889f;border-radius:17px;background:#fff9f4;box-shadow:0 5px 0 #cfb6c7}
+.is-fighting .novel-top{background:#46334f;height:auto;min-height:40px;padding:8px 14px;gap:10px}
+.is-fighting .novel-top>span{display:none!important}.battle-title{font:700 14px/1.5 var(--sans);color:#f8edf4;letter-spacing:0}
+.battle-title[hidden]{display:none}.battle-tools{margin-left:auto}
+.battle-tools button{font-size:11px;color:#f5e8f1;background:#5b4564;border:1px solid #9b7da6;border-radius:15px;padding:4px 11px}
+.is-fighting .story-build-panel{margin-left:0}.is-fighting .story-build-panel summary{border:1px solid #9b7da6;border-radius:15px;background:#5b4564;font:500 11px/1.4 var(--sans);padding:4px 11px;max-width:none;white-space:nowrap;color:#f5e8f1}
+.is-fighting .story-build-panel summary:before{display:none}
+.is-fighting .battle-hud{inset:12px 15px 0;padding:0;background:transparent;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;pointer-events:none}
+.is-fighting .battle-hud>div{width:40%;max-width:320px;background:#281d35dc;border:1px solid #856b94;border-radius:10px;padding:8px 10px;color:#fff3f8}
+.is-fighting .battle-hud>div:nth-child(2){border-color:#bd6784}
+.is-fighting .battle-hud label{font-size:12px;line-height:1.5}.is-fighting .battle-hud progress{height:8px;accent-color:#d6a6c3;margin-top:6px;border:0;border-radius:10px;overflow:hidden}
+.is-fighting #battle-boss-hp{accent-color:#cf6789}.is-fighting #battle-resources{display:none}
+.is-fighting #battle-intent{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;background:#281d35eb;color:#ffe1a3;border:1px solid #98734f;border-radius:20px;padding:5px 14px;font:650 11px/1.4 var(--sans);text-align:center}
+.is-fighting .story-background{object-position:center 80%}
+.is-fighting .story-ella{left:12%;width:27%;height:70%;bottom:4%}.is-fighting .story-boss{right:10%;width:27%;height:70%;bottom:4%}
+.battle-dialogue-strip{display:flex;gap:12px;align-items:center;min-height:65px;padding:10px 17px;background:#fdf6f2;border-top:1px solid #c5a8ba}
+.battle-dialogue-strip strong{font:750 10px/1.5 var(--sans);background:#8b6b91;color:white;border-radius:6px;padding:5px 8px;white-space:nowrap;flex-shrink:0}
+.battle-dialogue-strip[data-who="Evil Vanessa"] strong{background:#a23f64;color:#fff4f7}.battle-dialogue-strip p{font:500 13px/1.5 var(--sans);margin:0;color:#514052}
+.battle-dialogue-strip small{display:none}
+.is-fighting .novel-dialogue{padding:10px 14px 12px;background:#f2e8ef;border-top:1px solid #d8c3d2}
+.is-fighting #reply-label{display:block;margin:0 0 7px;font:500 10px/1.4 var(--sans);letter-spacing:.04em;color:#98758a}
+.is-fighting .story-choice{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #bfa5ba;border-radius:10px;background:#fffaf6;min-height:58px;box-shadow:0 2px 0 #cfb4c5;color:#58445c;font-family:var(--sans)}
+.is-fighting .story-choice[data-trait-choice]{border-color:var(--choice-accent);box-shadow:0 2px 0 color-mix(in srgb,var(--choice-accent) 45%,#fff)}
+.is-fighting .story-choice b{display:block;font-size:12px;font-weight:700}.is-fighting .story-choice small{font-size:10px;color:#947d93;line-height:1.4;margin-top:2px}
+.battle-action-icon{display:flex;align-items:center;justify-content:center;width:26px;min-width:26px;color:#89668e}
+.battle-action-icon svg{width:25px;height:25px}.battle-action-icon img{width:26px;height:30px;object-fit:contain}
+.is-fighting .battle-pause-route{display:none!important}
+@media(max-width:600px){.battle-mode .night-main{padding:6px}.is-fighting{border-radius:12px;height:calc(100svh - 48px)}.is-fighting .novel-top{padding:7px 10px;min-height:38px;gap:7px}.battle-title{font-size:12px}.battle-tools button,.is-fighting .story-build-panel summary{font-size:10px;padding:4px 8px}.is-fighting .story-build-panel summary{max-width:128px;white-space:normal}.is-fighting .battle-hud{inset:8px 8px 0;gap:8px}.is-fighting .battle-hud>div{width:46%;padding:6px 8px}.is-fighting .battle-hud label{font-size:10px}.is-fighting #battle-intent{font-size:9px;bottom:7px;max-width:94%;padding:4px 9px}.is-fighting .story-ella{left:5%;width:37%;height:64%;bottom:9%}.is-fighting .story-boss{right:4%;width:37%;height:64%;bottom:9%}.battle-dialogue-strip{padding:8px 10px;gap:8px;min-height:65px}.battle-dialogue-strip p{font-size:11px}.battle-dialogue-strip strong{font-size:9px;padding:4px 6px}.is-fighting .novel-dialogue{padding:8px}.is-fighting .story-choices{gap:6px}.is-fighting .story-choice{min-height:49px;padding:6px 8px;gap:7px}.is-fighting .story-choice b{font-size:10px}.is-fighting .story-choice small{font-size:9px}.battle-action-icon{width:21px;min-width:21px}.battle-action-icon svg{width:21px;height:21px}.battle-action-icon img{width:21px;height:25px}.is-fighting #reply-label{font-size:9px;margin-bottom:5px}}
+@media(max-height:600px){.is-fighting .novel-top{padding:5px 10px}.battle-dialogue-strip{min-height:48px;padding:6px 10px}.is-fighting .story-choice{min-height:42px;padding:5px 9px}.is-fighting .novel-dialogue{padding:6px 9px}.is-fighting .battle-hud>div{padding:4px 7px}.is-fighting .battle-hud{top:6px}}
+.battle-tools button{min-height:0}.is-fighting .battle-hud progress{appearance:none;-webkit-appearance:none;background:#15101c}
+.is-fighting progress::-webkit-progress-bar{background:#15101c;border-radius:10px}
+.is-fighting progress::-webkit-progress-value{background:#d6a6c3;border-radius:10px;transition:width .4s}
+.is-fighting #battle-boss-hp::-webkit-progress-value{background:#cf6789}
+.is-fighting progress::-moz-progress-bar{background:#d6a6c3;border-radius:10px}.is-fighting #battle-boss-hp::-moz-progress-bar{background:#cf6789}

@@ -1,0 +1,83 @@
+/* Keep the original gift's welcome typography and Caprielle artwork presentation. */
+#particle-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1000;contain:strict}.home .floating-particle{font-family:Arial,sans-serif}
+.home #welcome-splash{background:#f7f5f0;background-image:none}
+.home .splash-card{border:4px solid #1a1a1a;background:white;border-radius:0;padding:32px 24px;max-width:400px;box-shadow:6px 6px 0 #0000001a}
+.home .splash-card h1{color:#1a1a1a;font-size:16px;line-height:1.4!important;margin-bottom:24px}
+.home .splash-card p{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.8;color:#555;margin-bottom:16px}
+.home .splash-card .byline{font-size:10px;color:#a3a3a3;margin-bottom:28px}
+.home #enter-button,.home #distractions-button{border:0!important;border-radius:0;padding:16px 24px;font-size:11px;line-height:normal;box-shadow:4px 4px 0 #0000001a!important}
+.home #enter-button{background:#1a1a1a;color:white}.home #distractions-button{background:#ffb3c6;color:#1a1a1a}
+.home #spriteFrame{border:0;box-shadow:none;background:transparent;padding:0 20px 25px;max-width:680px;min-height:0}
+.home #spriteFrame::before{display:none}
+.home #spriteFrame .interactive-container{height:560px}
+.home #spriteFrame #mainSprite{width:360px!important;max-width:100%}
+.home #spriteFrame .message-box{bottom:490px;color:#1a1a1a;font-size:11px;line-height:1.6}
+.home #ellaButton{margin-top:30px;background:#ffb3c6;font-size:12px;color:#1a1a1a}
+@media(max-width:740px),(max-height:700px){.home #spriteFrame .interactive-container{height:auto;min-height:0;padding-top:20px}.home #spriteFrame #mainSprite{width:100%!important;max-width:240px}.home #spriteFrame .message-box{position:relative;bottom:0!important;width:100%;max-width:300px;margin-bottom:25px;padding:14px;font-size:10px}.home #spriteFrame .message-box:not(.show){display:none}}
+/* Opaque pixel speech bubble; no overlapping shadow layers or background-grid seams. */
+.home #spriteFrame .message-box{isolation:isolate;background:transparent!important;box-shadow:none!important;border:0;padding:20px;overflow:visible}.home #spriteFrame .message-box::before,.home #spriteFrame .message-box::after{content:'';position:absolute;pointer-events:none;clip-path:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px),0 8px,4px 8px,4px 4px,8px 4px)}.home #spriteFrame .message-box::before{inset:-4px;z-index:-2;background:#1a1a1a}.home #spriteFrame .message-box::after{inset:0;z-index:-1;background:#fff}.home .letter-card::before{display:none}.home .letter-card{padding:64px 40px 36px}.pixel-return{position:absolute;left:12px;top:10px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:10px;background:transparent;border:0;box-shadow:none;color:var(--ink)}.pixel-return svg{width:24px;height:24px;image-rendering:pixelated}.pixel-return:hover{background:#fae9ef}@media(max-width:740px){.home .letter-card{padding:64px 24px 28px}.home #spriteFrame .message-box{padding:16px}}
+/* Reset the old speech-tail dimensions before using the pseudo-element as a fill. */
+.home #spriteFrame .message-box::before,.home #spriteFrame .message-box::after{width:auto;height:auto;transform:none;border:0;box-shadow:none;box-sizing:border-box;margin:0}
+
+.home #spriteFrame .interactive-container{height:560px;min-height:560px;padding:0;justify-content:flex-end}
+.home #spriteFrame .message-box,.home #spriteFrame .message-box:not(.show){display:flex;align-items:center;justify-content:center;position:absolute;top:10px;bottom:auto!important;left:50%;width:min(360px,calc(100% - 24px))!important;max-width:none;min-height:76px;margin:0;transform:translateX(-50%);font-size:10px}
+.home #spriteFrame .message-box.show{transform:translateX(-50%)}
+.home #spriteFrame .secret-bubble{animation:bubble-wiggle .6s ease-in-out infinite alternate!important}
+@keyframes bubble-wiggle{from{transform:translateX(-50%) rotate(-1deg)}to{transform:translateX(-50%) translateY(-5px) rotate(1deg)}}
+/* A single filled neck overlaps the bottom stroke so the tail is connected. */
+.speech-tail{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:28px;height:24px;background:transparent;border:0;box-shadow:none;pointer-events:none;z-index:1}
+.speech-tail::before,.speech-tail::after{content:'';position:absolute;inset:0;background:#1a1a1a;clip-path:polygon(0 0,100% 0,100% 12px,24px 12px,24px 16px,20px 16px,20px 20px,8px 20px,8px 16px,4px 16px,4px 12px,0 12px)}
+.speech-tail::after{inset:0 4px 4px;background:white;clip-path:polygon(0 0,100% 0,100% 8px,16px 8px,16px 12px,12px 12px,12px 16px,8px 16px,8px 12px,4px 12px,4px 8px,0 8px)}
+@media(max-width:740px),(max-height:700px){.home #spriteFrame .interactive-container{height:410px;min-height:410px;padding:0}.home #spriteFrame .message-box{top:8px;font-size:9px;padding:16px;min-height:76px}.home #spriteFrame #mainSprite{width:240px!important;max-width:100%}}
+
+/* Overlap the body stroke so there is no black seam across the tail opening. */
+.speech-tail{bottom:-20px}
+.speech-tail{width:32px;height:24px;bottom:-22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M2 0H30V8H26V12H22V16H18V20H14V16H10V12H6V8H2Z' fill='white'/%3E%3Cpath d='M2 6V8H6V12H10V16H14V20H18V16H22V12H26V8H30V6' fill='none' stroke='%231a1a1a' stroke-width='4' stroke-linejoin='miter'/%3E%3C/svg%3E") center/32px 24px no-repeat}.speech-tail::before,.speech-tail::after{display:none}
+
+.updated-welcome-letter{width:min(580px,calc(100vw - 30px));max-height:calc(100svh - 40px);padding:40px 42px 30px;background:#fffaf2;color:#79596d;border:1px solid #cba8ae;border-radius:16px;box-shadow:0 20px 80px #5e3a4e40,inset 0 0 0 6px #fff8,inset 0 0 0 7px #dec1b766;text-align:center;overflow:auto}
+.updated-welcome-letter::backdrop{background:#4f354b55;backdrop-filter:blur(1px)}.welcome-letter-x{position:absolute;right:12px;top:12px;border:0;border-radius:50%;background:#f0dce5;color:#a0788d;width:29px;height:29px;font:22px/1 var(--sans);cursor:pointer}.welcome-letter-seal{display:grid;place-items:center;width:48px;height:48px;background:#dca5b4;border:3px double #b78090;border-radius:50%;margin:0 auto 24px;color:#fff4e7;font:12px var(--pixel)}.updated-welcome-letter h1{font:13px/1.9 var(--pixel);margin:0 0 24px}.updated-welcome-letter #welcome-letter-message p{font:15px/1.9 var(--sans);white-space:pre-wrap;margin:0 0 16px}.welcome-letter-hint{font:12px/1.8 var(--sans);color:#ab8d9c;margin:20px 0}.welcome-letter-byline{font:9px/1.9 var(--pixel);margin:24px 0;color:#a6788b}.welcome-letter-go{border:1px solid #bc93a8;border-radius:6px;padding:14px 23px;background:#f1cfdf;color:#8e5f79;font:9px/1.8 var(--pixel);cursor:pointer}@media(max-width:620px){.updated-welcome-letter{padding:35px 25px 25px}.updated-welcome-letter h1{font-size:11px}.updated-welcome-letter #welcome-letter-message p{font-size:14px}}
+
+#letterCard .readme-emphasis{font-weight:800;color:#b44775}#letterCard .readme-signoff{color:#b36e8c;margin-bottom:6px}#letterCard .readme-signoff:last-of-type{font-weight:700}
+
+/* Keep the sentence and its emojis in one inline formatting context. */
+.home #spriteFrame .message-box .bubble-copy{display:block;width:100%;text-align:center;white-space:normal}
+#letterCard .readme-hello{color:#ce83a3}#letterCard .readme-ella{color:#ae4f7d}
+#letterCard .readme-pink{color:#bd6b91}#letterCard .readme-rose{color:#ae4f79}#letterCard .readme-mauve{color:#97719f}
+#letterCard .readme-signoff:last-of-type{color:#be638b!important;font-weight:700}
+
+.home #spriteFrame .message-box .bubble-copy .emoji{display:inline-block;vertical-align:middle!important;line-height:1!important;margin-left:6px;margin-right:2px;transform:translateY(-2px)}
+
+.home #letterCard p{font:400 16px/1.95 var(--sans)!important;letter-spacing:0!important}.home #letterCard .readme-signoff:last-of-type{font-weight:700!important}@media(max-width:480px){.home #letterCard p{font-size:15px!important;line-height:1.9!important}}
+
+.home #letterCard p{font-family:"Lora",Georgia,serif!important;line-height:1.95!important}@media(max-width:480px){.home #letterCard p{font-size:16px!important;line-height:1.85!important}}
+
+.home #spriteFrame .message-box .bubble-copy .emoji{margin-left:3px;margin-right:1px;transform:translateY(-5px)}
+
+.home #letterCard p.readme-signoff{font:10px/2 var(--pixel)!important;margin-bottom:7px}.home #letterCard p.readme-signoff:last-of-type{font-weight:700!important;color:#be638b!important}
+
+.home #spriteFrame .message-box .bubble-ending{white-space:nowrap}#letterCard strong.readme-rose{font-weight:700;color:#ae4f79}
+
+/* Shared first-visit and FOR ELLA! letter. */
+.updated-welcome-letter{width:min(680px,calc(100vw - 30px))}
+.updated-welcome-letter #welcome-letter-message{text-align:left}
+.updated-welcome-letter #welcome-letter-message p{font-family:"Lora",Georgia,serif;line-height:1.95}
+.updated-welcome-letter .welcome-ella{color:#ad4779;font-weight:800}
+.updated-welcome-letter .welcome-emphasis{color:#a84f7e;font-weight:800}
+.updated-welcome-letter .welcome-vanessa{color:#c16b91;font-weight:800}
+.updated-welcome-letter .welcome-letter-hint{white-space:pre-line}
+.updated-welcome-letter h1 .emoji{margin-left:5px;vertical-align:middle;font-size:1.35em}
+.updated-welcome-letter{color:#654657}
+.updated-welcome-letter h1{display:flex;justify-content:center;align-items:center;gap:9px}
+.welcome-inline-emoji{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.15em;object-fit:contain}
+.updated-welcome-letter h1 .welcome-inline-emoji{width:22px;height:22px;transform:translateY(-2px)}
+.welcome-letter-byline .welcome-inline-emoji{width:19px;height:19px;margin-left:5px;vertical-align:-4px}
+.updated-welcome-letter .welcome-letter-byline{display:flex;align-items:center;justify-content:center;gap:6px}
+.welcome-letter-byline .welcome-inline-emoji{margin-left:0;vertical-align:0;transform:translateY(-2px)}
+
+/* The seal glyph has its own centred line box, without inherited tracking. */
+.home .welcome-letter-seal{display:flex;align-items:center;justify-content:center;padding:0;letter-spacing:0;text-indent:0;font:12px/1 var(--pixel)}
+.home .welcome-letter-seal span{display:block;letter-spacing:0;line-height:1;transform:translateY(1px)}
+
+.welcome-ella{color:#bd4d85;font-weight:700}.welcome-vanessa{color:#98445f;font-weight:700}.welcome-muse{color:#945574}.welcome-love{color:#a84974;font-weight:700}
+
+#welcome-letter .welcome-vanessa{color:#98445f;font-weight:800}

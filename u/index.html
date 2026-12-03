@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en" class="caprielle-home-page">
+<head>
+    <meta name="theme-color" content="#FFD1FC">
+    <meta charset="UTF-8"><script src="homescreen-launch.js?v=1"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comfort Corner</title><meta property="og:type" content="website"><meta property="og:site_name" content="Comfort Corner"><meta property="og:title" content="Comfort Corner"><meta property="og:description" content="A gift for Ella, from Vanessa 💖"><meta property="og:image" content="https://raw.githubusercontent.com/Vagessa/ella/main/u/og-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Caprielle next to the words Comfort Corner, a gift for Ella"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://raw.githubusercontent.com/Vagessa/ella/main/u/og-card.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Noto+Color+Emoji&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            background-color: #f0e6ef; 
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.4) 4px, transparent 4px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 4px, transparent 4px);
+            background-size: 64px 64px;
+            
+            font-family: 'Press Start 2P', monospace; 
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* SCREEN 1: Main Sprite Window Frame Layout */
+        .window-frame {
+            background: #fff8fc; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            
+            border: 6px solid #1a1a1a;
+            border-radius: 4px;
+            box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.5s ease;
+            width: 680px;         
+            min-height: 640px;    
+        }
+
+        .interactive-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            justify-content: flex-end;
+            width: 100%;          
+            height: 560px;        
+        }
+
+        /* --- WELCOME SPLASH SCREEN STYLES --- */
+        #welcome-splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f7f5f0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999; 
+            opacity: 1;
+            transition: opacity 0.5s ease-out, visibility 0.5s;
+            padding: 20px;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+
+        .splash-title {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px; 
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        .splash-title-emoji {
+            font-family: Arial, sans-serif;
+            font-size: 18px; 
+            line-height: 1;
+            transform: translateY(-1px); 
+            display: inline-block;
+        }
+
+        #welcome-splash.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-card {
+            background: white;
+            border: 4px solid #1a1a1a;
+            padding: 32px 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.1);
+            font-family: 'Press Start 2P', monospace; 
+            pointer-events: auto;
+        }
+
+        .splash-card h1 {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .splash-card p {
+            font-size: 11px;
+            color: #555555;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .splash-card .byline {
+            font-size: 10px;
+            color: #a3a3a3;
+            margin-bottom: 28px;
+        }
+
+        #enter-button {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+            transition: transform 0.1s ease-out;
+            width: 100%;
+            position: relative;
+            z-index: 100000;
+        }
+
+        #enter-button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        /* NEW BUTTON FOR DISTRACTIONS */
+        #distractions-button {
+            background: #ffb3c6;
+            color: #1a1a1a;
+            border: none;
+            padding: 16px 24px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+            transition: transform 0.1s ease-out;
+            width: 100%;
+            position: relative;
+            z-index: 100000;
+            margin-top: 14px;
+            display: inline-block;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        #distractions-button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        /* PIXEL ART SPEECH BUBBLE */
+        .message-box {
+            position: absolute;
+            bottom: 490px;        
+            background: #ffffff;
+            box-shadow: 
+                0 -4px 0 -4px #1a1a1a, 0 4px 0 -4px #1a1a1a,
+                0 -8px 0 -4px #ffffff, 0 8px 0 -4px #ffffff,
+                -4px 0 0 -4px #1a1a1a, 4px 0 0 -4px #1a1a1a,
+                -8px 0 0 -4px #ffffff, 8px 0 0 -4px #ffffff,
+                4px 4px 0 0 #1a1a1a, 4px -4px 0 0 #1a1a1a,
+                -4px 4px 0 0 #1a1a1a, -4px -4px 0 0 #1a1a1a,
+                8px 0 0 0 #1a1a1a, -8px 0 0 0 #1a1a1a,
+                0 8px 0 0 #1a1a1a, 0 -8px 0 0 #1a1a1a,
+                8px 8px 0 0 rgba(0,0,0,0.1);
+
+            padding: 20px;
+            width: 360px;         
+            min-height: 60px;
+            box-sizing: border-box;
+            text-align: center;
+            color: #1a1a1a;
+            font-size: 11px;
+            line-height: 1.6;
+            
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s steps(4), transform 0.2s steps(4);
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* SECRET BUBBLE SPECIAL EFFECTS */
+        .secret-bubble {
+            color: #ff3366 !important;
+            font-weight: bold;
+            animation: secretFloatWiggle 0.6s ease-in-out infinite alternate !important;
+        }
+
+        @keyframes secretFloatWiggle {
+            0% { transform: translateY(0) scale(1) rotate(-1deg); }
+            100% { transform: translateY(-8px) scale(1.03) rotate(1deg); }
+        }
+
+        @media (max-width: 400px) {
+            .message-box {
+                width: 90% !important; 
+                bottom: 450px;         
+            }
+        }
+
+        body.night-mode .message-box {
+            background: #ffffff !important; 
+            color: #1a1a1a !important;     
+            box-shadow: 
+                0 -4px 0 -4px #1a1a1a, 4px 0 0 -4px #1a1a1a,
+                0 -8px 0 -4px #ffffff, 0 8px 0 -4px #ffffff,
+                -4px 0 0 -4px #1a1a1a, 4px 0 0 -4px #1a1a1a,
+                -8px 0 0 -4px #ffffff, 8px 0 0 -4px #ffffff,
+                4px 4px 0 0 #1a1a1a, 4px -4px 0 0 #1a1a1a,
+                -4px 4px 0 0 #1a1a1a, -4px -4px 0 0 #1a1a1a,
+                8px 0 0 0 #1a1a1a, -8px 0 0 0 #1a1a1a,
+                0 8px 0 0 #1a1a1a, 0 -8px 0 0 #1a1a1a,
+                8px 8px 0 0 rgba(0,0,0,0.1) !important;
+        }
+
+        .message-box::after {
+            content: '';
+            position: absolute;
+            bottom: -12px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 6px;
+            background: #ffffff;
+            border-top: 2px solid #ffffff; 
+            box-sizing: content-box;
+
+            box-shadow: 
+                -4px 0 0 0 #1a1a1a, 4px 0 0 0 #1a1a1a,       
+                -4px 4px 0 0 #1a1a1a, 4px 4px 0 0 #1a1a1a,   
+                0 4px 0 0 #ffffff,                           
+                0 8px 0 0 #1a1a1a,                           
+                4px 4px 0 0 rgba(0, 0, 0, 0.1);              
+        }
+
+        .message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sprite-shadow {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;         
+            height: 20px;
+            background-color: rgba(0, 0, 0, 0.12); 
+            border-radius: 50%;
+            animation: shadowPulse 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            z-index: 1;
+        }
+
+        #mainSprite {
+            width: 360px !important;  
+            height: auto !important;
+            display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            will-change: transform;
+            animation: naturalBobbing 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            position: relative;
+            z-index: 2; 
+            margin-bottom: 8px; 
+            -webkit-touch-callout: none !important; 
+            -webkit-user-select: none !important;   
+            -khtml-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-user-drag: none !important;    
+            pointer-events: none !important;       
+        }
+
+        .ella-btn {
+            margin-top: 30px;
+            background-color: #ffb3c6; 
+            color: #1a1a1a;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 12px;
+            padding: 14px 24px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            box-shadow: 
+                0 -4px 0 0 #1a1a1a, 0 4px 0 0 #1a1a1a,
+                -4px 0 0 0 #1a1a1a, 4px 0 0 0 #1a1a1a,
+                4px 4px 0 0 rgba(0, 0, 0, 0.15);
+            transition: background-color 0.1s ease;
+        }
+
+        .ella-btn:hover {
+            background-color: #ffc2d1; 
+        }
+
+        .ella-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0 0 0 0 transparent;
+        }
+
+        /* SCREEN 2: Seamless Letter Card Frame Layout */
+        .letter-card {
+            background: white;
+            border: 6px solid #1a1a1a;
+            border-radius: 4px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-sizing: border-box;
+            box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.1);
+            color: #1a1a1a;
+            transition: opacity 0.5s ease;
+        }
+
+        .letter-card h1 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 30px;
+            color: #ff7aa2; 
+            text-align: center;
+        }
+
+        .letter-card p {
+            font-size: 11px;
+            line-height: 2;
+            margin-bottom: 24px;
+            text-align: left;
+            letter-spacing: 0.5px !important; 
+            line-height: 1.8 !important;       
+            font-size: 11px;                   
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 40px;
+            font-size: 10px;
+            color: #8a7b8c;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* --- CLOUD & EMOTE FLYWEIGHTS --- */
+        .floating-particle {
+            position: absolute;
+            pointer-events: none;
+            font-family: Arial, sans-serif;
+            font-size: 48px; 
+            z-index: 1000;
+            animation: floatUp 2s ease-out forwards;
+            opacity: 0.65;
+        }
+
+        .floating-particle.milestone-blast {
+            font-size: 48px; 
+        }
+
+        /* KEYFRAMES LOOPS */
+        @keyframes naturalBobbing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-16px); }
+        }
+
+        @keyframes shadowPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); background-color: rgba(0, 0, 0, 0.15); }
+            50% { transform: translateX(-50%) scale(0.75); background-color: rgba(0, 0, 0, 0.06); }
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+            15% { opacity: 1; }
+            100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.1) rotate(var(--r)); }
+        }
+
+        #mainSprite.squishing {
+            animation: clickSquish 0.25s ease-out !important;
+        }
+
+        @keyframes clickSquish {
+            0% { transform: scale(1, 1); }
+            30% { transform: scale(1.08, 0.92); }
+            60% { transform: scale(0.96, 1.04); }
+            100% { transform: scale(1, 1); }
+        }
+
+        /* --- MOBILE RESPONSTRUCTS --- */
+        @media (max-width: 740px), (max-height: 700px) {
+            body {
+                padding: 16px;
+                box-sizing: border-box;
+                overflow-y: auto; 
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .window-frame {
+                transform: none !important; 
+                width: 100%;
+                max-width: 440px; 
+                min-height: auto;
+                padding: 24px 16px;
+                margin: 20px auto;
+                box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.1);
+            }
+
+            .interactive-container {
+                width: 100%;
+                height: auto;
+                min-height: auto; 
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                padding-top: 20px;
+            }
+
+            #mainSprite {
+                width: 100% !important;
+                max-width: 240px; 
+                height: auto !important;
+                margin-bottom: 0;
+                position: relative;
+                z-index: 2;
+            }
+
+            .sprite-shadow {
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 120px;
+                height: 12px;
+                z-index: 1;
+            }
+
+            .message-box {
+                position: relative; 
+                bottom: 0 !important; 
+                width: 100%;
+                max-width: 300px;
+                margin-top: 0;
+                margin-bottom: 25px; 
+                padding: 14px;
+                font-size: 10px;
+                transform: translateY(0); 
+            }
+
+            .message-box.show {
+                transform: translateY(-5px);
+            }
+
+            .letter-card {
+                padding: 24px;
+                width: 100%;
+                max-width: 440px;
+                box-sizing: border-box;
+            }
+
+            .letter-card h1 {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+
+            .letter-card p {
+                font-size: 10px;
+                line-height: 1.8;
+                margin-bottom: 16px;
+            }
+        }
+
+        .bubble-emoji {
+            font-family: Arial, sans-serif; 
+            font-size: 16px;                
+            line-height: 1;
+            display: inline-block;
+            vertical-align: baseline;    
+            margin-bottom: -1px;         
+            margin-left: 4px;            
+            margin-right: 4px;
+        }
+
+        @media (max-width: 740px), (max-height: 700px) {
+            .bubble-emoji {
+                font-size: 14px;
+                vertical-align: baseline;
+                margin-bottom: -1px;
+            }
+        }
+
+        #view-photo-btn {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+            display: block;       
+            margin: 20px auto 0;  
+        }
+
+        #view-photo-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        #photo-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;             
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #photo-modal.modal-show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;         
+            display: flex;
+            flex-direction: column;
+            align-items: center;      
+        }
+
+        #modal-img {
+            width: auto;
+            max-width: 100%;          
+            height: auto;
+            max-height: 70vh;         
+            border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            object-fit: contain;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* SUBTITLE NOTATIONS */
+        .photo-hint {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            color: #ffb3c6;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        .photo-close-hint {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 7px;
+            color: #a3a3a3;
+            margin-top: 14px;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        #mainSprite.charging-shake {
+            animation: jitter 0.1s infinite alternate !important;
+        }
+
+        #mainSprite.victory-jump {
+            animation: megaBounce 1.0s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+
+        #mainSprite.rare-backflip {
+            animation: retroFlip 0.35s steps(6) !important; 
+        }
+
+        #mainSprite.celebration-pop-jump {
+            animation: screenStepJump 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        }
+
+        @keyframes jitter {
+            0% { transform: translate(1px, 1px) scale(0.95, 1.05); }
+            100% { transform: translate(-1px, -1px) scale(1.05, 0.95); }
+        }
+
+        @keyframes megaBounce {
+            0% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-80px) scale(1.1) rotate(15deg); }
+            50% { transform: translateY(-80px) scale(1.1) rotate(-15deg); }
+            100% { transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        @keyframes retroFlip {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) translateY(-40px) rotate(180deg); }
+            100% { transform: scale(1) translateY(0) rotate(360deg); }
+        }
+
+        @keyframes screenStepJump {
+            0% { transform: scale(1) translateY(0); }
+            20% { transform: scale(1.15, 0.85) translateY(0); }
+            45% { transform: scale(1.22) translateY(-45px); } 
+            70% { transform: scale(1.18) translateY(-45px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        .care-drawer {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 360px;
+            background: #fff0f5; 
+            border: 4px solid #1a1a1a;
+            padding: 16px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .drawer-entrance {
+            animation: slideDownIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .drawer-exit {
+            animation: slideUpOut 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+        }
+
+        @keyframes slideDownIn {
+            0% { opacity: 0; transform: translateY(-15px) scaleY(0.7); }
+            100% { opacity: 1; transform: translateY(0) scaleY(1); }
+        }
+
+        @keyframes slideUpOut {
+            0% { opacity: 1; transform: translateY(0) scaleY(1); }
+            100% { opacity: 0; transform: translateY(-15px) scaleY(0.7); }
+        }
+
+        .love-bar-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .love-label {
+            font-size: 9px;
+            color: #1a1a1a;
+            font-weight: bold;
+        }
+        .love-bar-track {
+            width: 100%;
+            height: 16px;
+            background: #ffffff;
+            border: 3px solid #1a1a1a;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+        .love-bar-fill {
+            width: 0%; 
+            height: 100%;
+            background: #ff6b8b; 
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .care-buttons {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+        }
+        .care-btn {
+            flex: 1;
+            background: #ffffff;
+            color: #1a1a1a;
+            border: 3px solid #1a1a1a;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            padding: 10px 4px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px #1a1a1a;
+            transition: background 0.1s;
+        }
+        .care-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px #1a1a1a;
+        }
+        .care-btn.active-item {
+            background: #ffb3c6; 
+        }
+
+        .special-milestone-msg {
+            font-size: 8px;
+            line-height: 1.5;
+            color: #ff3366;
+            text-align: center;
+            margin-top: 4px;
+            animation: jitter 0.2s infinite alternate;
+        }
+
+.fade-text {
+    font-size: 7px !important;
+    color: #a3a3a3 !important;
+    margin-top: -10px !important;
+    margin-bottom: 3px !important;
+    opacity: 0; /* Start hidden */
+    animation: fadeInOutOnce 3s ease-in-out forwards;
+}
+
+@keyframes fadeInOutOnce {
+    0% { opacity: 0; }      /* Hidden */
+    20% { opacity: 1; }     /* Appear */
+    80% { opacity: 1; }     /* Stay visible */
+    100% { opacity: 0; }    /* Disappear and stay hidden */
+}
+    </style>
+<link rel="stylesheet" href="comfort.css?v=9be0cf33fbee">
+<script src="sounds-content.js?v=7"></script><script src="comfort.js?v=754785711aae"></script><script defer src="music-routing.js?v=f7df852c59d6"></script><script defer src="background-music.js?v=11"></script>
+<link rel="stylesheet" href="home.css?v=2a189ee1ff7f">
+<script defer src="welcome-content.js?v=final1"></script><script defer src="welcome.js?v=41de9c31f11e"></script>
+<link rel="stylesheet" href="achievements.css?v=37f908f596e8"><script defer src="achievements-content.js?v=2"></script><script defer src="achievements.js?v=2"></script><script src="sound-trial.js?v=6a9c2ad9bde9"></script><link rel="stylesheet" href="caprielle-intro.css?v=aaed99f6626e"><link rel="stylesheet" href="caprielle-games.css?v=ab89e224c2a8"><link rel="stylesheet" href="caprielle-hold-menu.css?v=a6abc217f399"><link rel="stylesheet" href="caprielle-idle.css?v=12f9d4ff93cd"><link rel="stylesheet" href="caprielle-art.css?v=fe3bd98d7343"><link rel="stylesheet" href="image-interactions.css?v=8f285247c6e5"><script defer src="image-interactions.js?v=9d5fc4ad136c"></script><link rel="icon" href="icons/heart.svg" type="image/svg+xml"><link rel="icon" href="icons/heart-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icons/caprielle-180.png"><meta name="apple-mobile-web-app-title" content="Dear Ella"><link rel="stylesheet" href="extras.css?v=21"><script defer src="mini-caprielle-content.js?v=11"></script><script defer src="extras.js?v=18"></script><script defer src="secret-scene-content.js?v=4"></script><script defer src="secret-scene.js?v=7"></script><link rel="stylesheet" href="secret-scene.css?v=5"><script defer src="stickers.js?v=10"></script><script defer src="stickers-hard.js?v=1"></script><script defer src="sound-hooks.js?v=4"></script><script defer src="small-touches.js?v=3"></script></head>
+<body class="home">
+<dialog id="welcome-letter" class="updated-welcome-letter" aria-labelledby="welcome-letter-title"><button type="button" class="welcome-letter-x" aria-label="Close welcome letter">×</button><div class="welcome-letter-seal" aria-hidden="true"><span>V</span></div><h1 id="welcome-letter-title"></h1><div id="welcome-letter-message"></div><p class="welcome-letter-hint" id="welcome-letter-hint"></p><p class="welcome-letter-byline" id="welcome-letter-byline"></p><button type="button" class="welcome-letter-go">LET’S GO</button></dialog>
+
+    <!-- SCREEN 1: Main Sprite Frame -->
+    <div class="window-frame" id="spriteFrame">
+        <div class="interactive-container" id="clickArea" role="button" tabindex="0" aria-label="Tap Caprielle for a message. Hold for 1.4 seconds for a heart burst and activity menu. Tap again to close the menu.">
+            <div class="message-box" id="messageBox" aria-live="polite"></div>
+            <span id="mainSprite" class="caprielle-art" role="img" aria-label="Caprielle, wearing her cosy pink hood"><img class="caprielle-body" src="caprielle-art/caprielle.webp" alt="" width="744" height="880"><img class="caprielle-face" src="caprielle-art/face-neutral.png" alt="" width="744" height="880"></span><script src="caprielle-art.js?v=47b8a556b76d"></script>
+            <div class="sprite-shadow"></div>
+        </div>
+        <div class="caprielle-home-actions"><button class="ella-btn" id="ellaButton">FOR ELLA!</button><button class="caprielle-idle-launch" id="caprielleIdleButton" type="button" aria-label="Open Caprielle’s heart clicker" title="Collect hearts"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" transform="translate(2 0) scale(.95)" fill="#c85d7c"/><path d="M12 26c-2-1-3-3-5-6l-2-3c-1-2 1-3 2-2l3 3V10c0-2 3-2 3 0v6-2c0-2 3-2 3 0v2-1c0-2 3-2 3 0v2c0-2 3-2 3 0v4c0 3-2 5-3 5Z" fill="#fff9f3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+
+        <!-- TAMAGOTCHI CARE DRAWER UI -->
+        <div class="care-drawer" id="careDrawer" style="display: none;">
+            <div class="love-bar-container">
+                <span class="love-label">LOVE: <span id="lovePercent">0</span>%</span>
+                <div class="love-bar-track">
+                    <div class="love-bar-fill" id="loveFill"></div>
+                </div>
+            </div>
+            
+            <div class="care-buttons">
+                <button class="care-btn" id="btnCoffee" onclick="giveItem('coffee')">GIVE COFFEE <span class="emoji" aria-hidden="true">☕️</span></button>
+                <button class="care-btn" id="btnSlippers" onclick="giveItem('slippers')">GIVE SLIPPERS <span class="emoji" aria-hidden="true">🥿</span></button>
+            </div>
+            
+            <div id="specialMilestoneText" class="special-milestone-msg" style="display: none;">✨ CAPRIELLE IS FULLY COZY &amp; CHEERING FOR YOU! ✨</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: Hidden Letter Card Frame -->
+
+
+    <!-- PHOTO DISPLAY MODAL LAYER -->
+    <div id="photo-modal" onclick="closePhotoModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="photo-hint">TAP IMAGE FOR MORE</div>
+            <img role="button" tabindex="0" aria-label="Next memory photo" id="modal-img" src="" alt="Random Memory Photo" onclick="advancePhotoItem()" />
+            <button type="button" class="modal-dismiss" onclick="closePhotoModal()">CLOSE PHOTOS</button>
+        </div>
+    </div>
+
+    <!-- Audio Pipelines -->
+
+    <script>
+        const messages = ["A REMINDER THAT YOU ARE VERY LOVED 💖", "JUST CHECKING IN TO SAY I CARE ABOUT YOU", "*HUG* 🤗", "I HOPE YOU'RE HAVING A GOOD DAY QUEEN", "DOES IT SQUIRT??!", "I'M GLAD WE MET", "I’M ROOTING FOR YOU!!", "I HOPE WE ARE FRIENDS IN EVERY LIFETIME", "YOU DON'T ALWAYS HAVE TO BE STRONG EVERY DAY", "I HOPE SOMETHING NICE HAPPENS FOR YOU TODAY!", "LETHAL FACE CARD!!", "YOU ARE AMAZING!!", "YOUR KINDNESS HAS MEANT MORE TO ME THAN YOU REALISE", "CUNTYYYY 😜", "GIVE URSELF SOME OF THE PATIENCE U GIVE OTHERS 🫰", "YOU’VE MADE A DIFFERENCE IN MY LIFE, AND I WANT YOU TO KNOW THAT", "ILYSM QUEEN!", "TY FOR ALWAYS BEING THERE FOR ME", "MMHG-MMMFGH 😛💖", "ONE DAY AT A TIME, YOU’RE GETTING THERE", "NEVER STOP SERVING ", "YOU MAKE A DIFFERENCE JUST BY BEING YOU", "ITS KINDA HARD TO WRITE SHORT KIND MSGS, IM BETTER AT THE LONG ONES", "💋", "I'M TRAPPED IN HERE HELPPPP ME", "MANIFESTING GOOD NEWS FOR YOU ✨", "I'M PROUD OF YOU ALWAYS, DON'T FORGET TO GIVE YOURSELF CREDIT TOO!!"];
+
+        messages.push("Replay intro?");
+        const celebrationMessageDuration = 3000;
+        const celebrationMessages = ["THAT WAS EASY!! 💖", "THANK YOU FOR TAKING CARE OF THIS LITTLE NOMMI, ELLA", "NOW I HOPE YOU GIVE YOURSELF KINDNESS TOO ☕", "YOU DESERVE IT AFTER EVERYTHING YOU'VE BEEN THROUGH", "I AM SENDING SOME LOVE ACROSS THE DISTANCE RN. CAN YOU FEEL IT?!", "ILY QUEEN  - VANESSA 🌸"];
+
+        const floatingPool = ["🤍", "💖", "🌸", "☁️", "✨", "🌹", "🪷", "🌷"];
+
+        const clickArea = document.getElementById('clickArea');
+        const messageBox = document.getElementById('messageBox');
+        const clickSound = Comfort.audio.createEffect('caprielle.bubble-pop');
+        const bgMusic = Comfort.audio.createEffect('music.caprielle-loop');
+        const ellaButton = document.getElementById('ellaButton');
+        const transitionSound = Comfort.audio.createEffect('caprielle.page-transition');
+        const holdSound = Comfort.audio.createEffect('caprielle.hold-loop');
+        const mainSprite = document.getElementById('mainSprite');
+        const spriteFrame = document.getElementById('spriteFrame');
+
+
+        const careDrawer = document.getElementById('careDrawer');
+
+        let messageTimer = null;
+        let bubbleCleanupTimer = null, bubbleRevision = 0;
+        let musicStarted = false;
+        let messageDeck = [];
+        let holdTimer = null;
+        let isHolding = false;
+        let isDrawerUnlocked = false; 
+
+        let lovePoints = 0;
+        let hasCoffee = false;
+        let hasSlippers = false;
+        let milestoneTriggered = false;
+        let completedCare = Comfort.read('care', {}).completed === true;
+        let celebrationInterval = null; 
+
+        const SPRITE_BASE = "caprielle-art/caprielle.webp";
+        const SPRITE_COFFEE = "sprite_coffee.png";
+        const SPRITE_SLIPPERS = "sprite_slippers.png";
+        const SPRITE_BOTH = "sprite_both.png";
+
+        function startMusic() {
+            if (!musicStarted) {
+                bgMusic.volume = 0.3;
+                clickSound.load();
+                transitionSound.load();
+                holdSound.load();
+                Comfort.audio.createEffect('caprielle.outfit-change-1').load();
+                Comfort.audio.createEffect('caprielle.outfit-change-2').load();
+                Comfort.audio.createEffect('caprielle.celebration').load();
+                
+                bgMusic.play().then(() => {
+                    musicStarted = true;
+                }).catch(err => console.log("Audio unlock flagged"));
+            }
+        }
+
+        let activeTapPointer = null, lastPointerRelease = -Infinity, holdWasConsumed = false;
+        function activateCaprielle(e) {
+            if(window.CaprielleHoldMenu?.isOpen){window.CaprielleHoldMenu.close();return;}
+            if (document.querySelector('#welcome-letter[open]') || window.CaprielleGames?.active) return;
+            if (isHolding || milestoneTriggered || (messageBox.classList.contains('secret-bubble') && messageBox.classList.contains('show'))) return;
+            startMusic();
+            
+            clickSound.currentTime = 0; 
+            clickSound.play().catch(err => {});
+
+            mainSprite.classList.remove('squishing', 'rare-backflip'); 
+            void mainSprite.offsetWidth; 
+
+            if (Math.random() < 0.05) {
+                mainSprite.classList.add('rare-backflip');
+            } else {
+                mainSprite.classList.add('squishing');
+            }
+
+            mainSprite.addEventListener('animationend', () => {
+                mainSprite.classList.remove('squishing', 'rare-backflip');
+            }, { once: true });
+
+            clearTimeout(messageTimer);
+            triggerNewMessage();
+
+            for (let i = 0; i < 3; i++) {
+                createParticle(e.clientX, e.clientY, false);
+            }
+        }
+
+        // HANDLE TAPPING THE SECRET SPEECH BUBBLE TO OPEN DRAWER
+        messageBox.addEventListener('click', (e) => {
+            if (messageBox.classList.contains('secret-bubble')) {
+                e.stopPropagation(); // Stop click from filtering through to Nommi's click setup
+                
+                if (!isDrawerUnlocked) {
+                    isDrawerUnlocked = true;
+                    saveCare();
+                    careDrawer.classList.remove('drawer-exit');
+                    careDrawer.classList.add('drawer-entrance');
+                    careDrawer.style.display = 'flex';
+                }
+
+                hideBubble();
+            }
+        });
+
+        let animationDelayTimer = null; 
+
+        function startHold(e) {
+            if(window.CaprielleHoldMenu?.isOpen)return;
+            if (document.querySelector('#welcome-letter[open]') || window.CaprielleGames?.active) return;
+            if (isHolding || milestoneTriggered) return; 
+            isHolding = true;
+
+            animationDelayTimer = setTimeout(() => {
+                if (mainSprite) mainSprite.classList.add('charging-shake');window.CaprielleFace?.hold(true);
+                if (holdSound) {
+                    holdSound.currentTime = 0;
+                    holdSound.volume = 0.4;
+                    holdSound.play().catch(err => {});
+                }
+            }, 500);
+
+            holdTimer = setTimeout(() => {
+                holdWasConsumed = true;
+                triggerHeartExplosion();
+                setTimeout(() => { isHolding = false; }, 300); 
+                cancelHoldEngine();
+            }, 1400);
+        }
+
+        function cancelHold() {
+            if (!isHolding) return;
+            isHolding = false;
+            cancelHoldEngine();
+        }
+
+        function cancelHoldEngine() {
+            if (holdTimer) clearTimeout(holdTimer);
+            if (animationDelayTimer) clearTimeout(animationDelayTimer); 
+            if (mainSprite) mainSprite.classList.remove('charging-shake');if(!window.CaprielleHoldMenu?.isOpen)window.CaprielleFace?.hold(false);
+            if (holdSound) {
+                holdSound.pause();
+                holdSound.currentTime = 0;
+            }
+        }
+
+        function triggerHeartExplosion() {
+            if (transitionSound) {
+                transitionSound.currentTime = 0;
+                transitionSound.volume = 0.5;
+                transitionSound.play().catch(err => {});
+            }
+
+            mainSprite.classList.remove('squishing', 'charging-shake');
+            void mainSprite.offsetWidth; 
+            mainSprite.classList.add('victory-jump');
+            
+            mainSprite.addEventListener('animationend', () => {
+                mainSprite.classList.remove('victory-jump');
+            }, { once: true });
+
+            // Note: Care drawer unlock sequence removed from here completely
+
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const rect = clickArea.getBoundingClientRect();
+                    const centerX = rect.left + (rect.width / 2);
+                    const centerY = rect.top + (rect.height / 2);
+                    createCustomExplosionParticle(centerX, centerY);
+                }, i * 15);
+            }
+            window.CaprielleHoldMenu?.open();
+        }
+
+        // Each different message comes up once per cycle (offers added twice only count once),
+        // and a new cycle never starts with something Caprielle said in her last few bubbles.
+        let recentMessages = [];
+        function rememberMessage(text) { recentMessages = [...recentMessages.filter(t => t !== text), text].slice(-8); }
+        function shuffleDeck() {
+            const seen = new Set(), indices = [];
+            messages.forEach((text, i) => { if (!seen.has(text)) { seen.add(text); indices.push(i); } });
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+            const recent = new Set(recentMessages);
+            return [...indices.filter(i => recent.has(messages[i])), ...indices.filter(i => !recent.has(messages[i]))];  // pop() takes from the end
+        }
+
+        function inlineBubbleMarkup(markup) {
+            const inline=markup.replace(/([^<>\s]+)\s+(<span class="emoji">[^<]*<\/span>)/g,'<span class="bubble-ending">$1 $2</span>');
+            return '<span class="bubble-copy">'+inline+'</span>';
+        }
+
+        function showBubble(markup, secret = false) {
+            window.CaprielleGames?.beforeHostBubble();
+            if(secret)window.scrollTo({top:0,left:0,behavior:Comfort.reducedMotion()?'instant':'smooth'});
+            if(secret)Comfort.audio.effect('shared.secret-found');
+            clearTimeout(messageTimer); clearTimeout(bubbleCleanupTimer); bubbleRevision++;
+            // Swap only while fully transparent so a previous fade cannot expose new text.
+            messageBox.style.transition = 'none'; messageBox.style.opacity = '0';
+            releaseBubbleGeometry();
+            messageBox.classList.remove('show', 'secret-bubble');
+            void messageBox.offsetWidth;
+            messageBox.hidden = false;
+            const isReplay = markup === 'Replay intro?';
+            messageBox.classList.toggle('intro-replay-bubble', isReplay);
+            messageBox.innerHTML = inlineBubbleMarkup(isReplay ? '<button type="button" data-intro-replay>Replay intro?</button>' : markup);
+            messageBox.classList.toggle('secret-bubble', secret);
+            messageBox.style.pointerEvents = (secret || isReplay) ? 'auto' : 'none';
+            void messageBox.offsetWidth;
+            messageBox.style.transition = ''; messageBox.style.opacity = '';
+            messageBox.classList.add('show');
+        }
+        function releaseBubbleGeometry() {
+            for (const property of ['width', 'height', 'min-height', 'max-width', 'transform', 'animation']) {
+                messageBox.style.removeProperty(property);
+            }
+        }
+        function hideBubble(immediate = false) {
+            clearTimeout(messageTimer); clearTimeout(bubbleCleanupTimer);
+            const revision = ++bubbleRevision;
+            if (immediate) messageBox.hidden = true;
+            else {
+                // Normal tap messages retain their existing fade.
+                const bubbleStyle = getComputedStyle(messageBox);
+                const geometry = {width:bubbleStyle.width, height:bubbleStyle.height,
+                    'min-height':bubbleStyle.height, 'max-width':'none',
+                    transform:bubbleStyle.transform, animation:'none'};
+                for (const [property, value] of Object.entries(geometry)) {
+                    messageBox.style.setProperty(property, value, 'important');
+                }
+            }
+            messageBox.style.transition = 'opacity 0.2s ease-out';
+            messageBox.classList.remove('show'); messageBox.style.pointerEvents = 'none';
+            // Game endings hide first; restore the idle layout a moment afterwards.
+            window.CaprielleGames?.beforeHostHide();
+            bubbleCleanupTimer = setTimeout(() => {
+                if (revision !== bubbleRevision || messageBox.classList.contains('show')) return;
+                messageBox.hidden = true;
+                releaseBubbleGeometry();
+                window.CaprielleGames?.beforeHostBubble();
+                messageBox.replaceChildren();
+                messageBox.classList.remove('secret-bubble', 'intro-replay-bubble', 'cg-invitation');
+            }, immediate ? 50 : 220);
+        }
+        function triggerNewMessage() {
+            if(window.CaprielleGames?.active)return;
+            if (!messageDeck.length) messageDeck = shuffleDeck();
+            const value=messages[messageDeck.pop()];
+            rememberMessage(value);
+            if(window.CaprielleGames?.offer(value))return;
+            showBubble(Comfort.emojiHTML(value));
+            messageTimer=setTimeout(hideBubble,4000);
+        }
+
+        function createParticle(clickX, clickY, isMilestone = false) {
+            if (Comfort.reducedMotion()) return;
+            const particle = document.createElement('div');
+            particle.classList.add('floating-particle');
+            if (isMilestone) {
+                particle.classList.add('milestone-blast');
+            }
+            particle.textContent = floatingPool[Math.floor(Math.random() * floatingPool.length)];
+            particle.style.left = `${clickX - 14}px`;
+            particle.style.top = `${clickY - 14}px`;
+
+            const randomX = (Math.random() - 0.5) * (isMilestone ? 500 : 300);
+            const randomY = -(Math.random() * (isMilestone ? 350 : 180) + (isMilestone ? 200 : 150));
+            const randomRotation = (Math.random() - 0.5) * 180;
+
+            particle.style.setProperty('--x', `${randomX}px`);
+            particle.style.setProperty('--y', `${randomY}px`);
+            particle.style.setProperty('--r', `${randomRotation}deg`);
+
+            document.getElementById('particle-layer').appendChild(particle);
+            particle.addEventListener('animationend', () => { particle.remove(); });
+        }
+
+        function createCustomExplosionParticle(startX, startY) {
+            if (Comfort.reducedMotion()) return;
+            const particle = document.createElement('div');
+            particle.classList.add('floating-particle');
+            const explosionPool = ["💖", "💝", "❤️", "✨", "🌸", "💘"];
+            particle.textContent = explosionPool[Math.floor(Math.random() * explosionPool.length)];
+            particle.style.left = `${startX - 12}px`;
+            particle.style.top = `${startY - 12}px`;
+
+            const randomX = (Math.random() - 0.5) * window.innerWidth * 0.9;
+            const randomY = -(Math.random() * window.innerHeight * 0.8 + 250);
+            const randomRotation = (Math.random() - 0.5) * 360;
+
+            particle.style.setProperty('--x', `${randomX}px`);
+            particle.style.setProperty('--y', `${randomY}px`);
+            particle.style.setProperty('--r', `${randomRotation}deg`);
+
+            document.getElementById('particle-layer').appendChild(particle);
+            particle.addEventListener('animationend', () => { particle.remove(); });
+        }
+
+        clickArea.addEventListener('pointerdown', e => {
+            if(e.button !== 0 || e.target.closest('#messageBox.secret-bubble')) return;
+            activeTapPointer = e.pointerId; holdWasConsumed = false; startHold(e);
+        });
+        clickArea.addEventListener('pointerup', e => {
+            if(activeTapPointer !== e.pointerId) return;
+            activeTapPointer = null; lastPointerRelease = performance.now();
+            const consumed = holdWasConsumed; cancelHold();
+            if(!consumed) activateCaprielle(e);
+        });
+        const cancelPointer = () => { activeTapPointer = null; cancelHold(); };
+        clickArea.addEventListener('pointercancel', cancelPointer);
+        clickArea.addEventListener('pointerleave', cancelPointer);
+        clickArea.addEventListener('click', e => {
+            if(e.detail > 0 && performance.now() - lastPointerRelease < 1200) return;
+            activateCaprielle(e);
+        });
+        clickArea.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+
+        let currentPhotoIndex = 0; 
+        const memoryPhotos = ['cat.webp', 'bestie.gif', 'me-when.webp', 'dog2.webp', 'cat4.webp', 'cat3.webp', 'wolf.webp', 'cat2.png'];
+
+        function openPhotoModal(event) {
+            if (event) event.preventDefault(); 
+            currentPhotoIndex = 0; 
+            document.getElementById('modal-img').src = memoryPhotos[currentPhotoIndex];
+            
+            const photoSound = Comfort.audio.createEffect('shared.camera-shutter');
+            if (photoSound) {
+                photoSound.currentTime = 0;
+                photoSound.volume = 0.15; 
+                photoSound.play().catch(e => {});
+            }
+            document.getElementById('photo-modal').classList.add('modal-show');
+        }
+
+        function advancePhotoItem() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % memoryPhotos.length;
+            document.getElementById('modal-img').src = memoryPhotos[currentPhotoIndex];
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photo-modal').classList.remove('modal-show');
+        }
+
+        ellaButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            Comfort.audio.effect('shared.ui-click',{interrupt:true});
+            window.UpdatedWelcome?.open();
+        });
+
+        function dismissSplash() {
+            Comfort.write("welcomed", true);
+            document.getElementById('welcome-letter')?.close();
+            startMusic();
+        }
+
+        function giveItem(itemType) {
+            if (milestoneTriggered) return;
+            startMusic();
+            
+            const randomEquipId = Math.random() < 0.5 ? 'sfxEquip1' : 'sfxEquip2';
+            const equipSound = Comfort.audio.createEffect(randomEquipId==='sfxEquip1'?'caprielle.outfit-change-1':'caprielle.outfit-change-2');
+            if (equipSound) {
+                equipSound.currentTime = 0; 
+                equipSound.volume = 0.25; 
+                equipSound.play().catch(e => {});
+            }
+
+            if (itemType === 'coffee') {
+                hasCoffee = !hasCoffee;
+                document.getElementById('btnCoffee').classList.toggle('active-item', hasCoffee);
+            } else if (itemType === 'slippers') {
+                hasSlippers = !hasSlippers;
+                document.getElementById('btnSlippers').classList.toggle('active-item', hasSlippers);
+            }
+
+            if (hasCoffee && hasSlippers) mainSprite.src = SPRITE_BOTH;
+            else if (hasCoffee) mainSprite.src = SPRITE_COFFEE;
+            else if (hasSlippers) mainSprite.src = SPRITE_SLIPPERS;
+            else mainSprite.src = SPRITE_BASE;
+
+            const previousLove = lovePoints;
+            lovePoints += 50; 
+            if (lovePoints > 100) lovePoints = 100;
+            
+            document.getElementById('lovePercent').innerText = lovePoints;
+            document.getElementById('loveFill').style.width = lovePoints + "%";
+
+            saveCare();
+            if (lovePoints === 100 && previousLove < 100) {
+                triggerSpecialMilestone();
+            } else {
+                for (let i = 0; i < 5; i++) {
+                    createParticle(window.innerWidth / 2, window.innerHeight / 2, false);
+                }
+            }
+        }
+
+        function triggerSpecialMilestone() {
+            window.scrollTo({top:0,left:0,behavior:Comfort.reducedMotion()?'instant':'smooth'});
+            milestoneTriggered = true;
+            completedCare = true; saveCare();
+            document.getElementById('specialMilestoneText').style.display = 'block';
+
+            const victorySound = Comfort.audio.createEffect('caprielle.celebration');
+            if (victorySound) {
+                victorySound.currentTime = 0;
+                victorySound.volume = 0.3; 
+                victorySound.play().catch(e => {});
+            }
+
+            mainSprite.classList.remove('squishing', 'rare-backflip', 'charging-shake', 'victory-jump');
+            void mainSprite.offsetWidth; 
+            mainSprite.classList.add('celebration-pop-jump'); 
+
+            mainSprite.addEventListener('animationend', () => {
+                mainSprite.classList.remove('celebration-pop-jump');
+            }, { once: true });
+
+            for (let i = 0; i < 380; i++) {
+                setTimeout(() => {
+                    const randomX = Math.random() * window.innerWidth;
+                    const randomY = window.innerHeight - 30;
+                    createParticle(randomX, randomY, true);
+                }, i * 6); 
+            }
+
+            if (messageBox) {
+                clearTimeout(messageTimer);
+                let currentMsgIndex = 0;
+                
+                showBubble(Comfort.emojiHTML(celebrationMessages[0]));
+                
+                celebrationInterval = setInterval(() => {
+                    currentMsgIndex++;
+                    if (currentMsgIndex < celebrationMessages.length) {
+                        showBubble(Comfort.emojiHTML(celebrationMessages[currentMsgIndex]));
+                    }
+                }, celebrationMessageDuration);
+            }
+
+            setTimeout(() => {
+                clearInterval(celebrationInterval); 
+                
+                lovePoints = 0;
+                document.getElementById('lovePercent').innerText = lovePoints;
+                document.getElementById('loveFill').style.width = "0%";
+                
+                hasCoffee = false;
+                hasSlippers = false;
+                document.getElementById('btnCoffee').classList.remove('active-item');
+                document.getElementById('btnSlippers').classList.remove('active-item');
+                
+                mainSprite.src = SPRITE_BASE;
+
+                document.getElementById('specialMilestoneText').style.display = 'none';
+                if (messageBox) hideBubble();
+                
+                careDrawer.classList.remove('drawer-entrance');
+                careDrawer.classList.add('drawer-exit');
+                
+                setTimeout(() => {
+                    careDrawer.style.display = 'none';
+                    careDrawer.classList.remove('drawer-exit'); 
+                    isDrawerUnlocked = false; saveCare(); 
+                }, 400);
+
+                milestoneTriggered = false;
+                isHolding = false;
+                
+            }, celebrationMessages.length * celebrationMessageDuration); 
+        }
+    </script>
+
+    <script>
+      function saveCare() {
+        Comfort.write('care', {completed:completedCare, lovePoints:milestoneTriggered ? 0 : lovePoints, hasCoffee:milestoneTriggered ? false : hasCoffee, hasSlippers:milestoneTriggered ? false : hasSlippers});
+      }
+      {
+        const care = Comfort.read('care', {});
+        lovePoints = Math.max(0, Math.min(100, Number(care.lovePoints) || 0));
+        if(lovePoints === 100) lovePoints = 0;
+        hasCoffee = lovePoints > 0 && care.hasCoffee === true; hasSlippers = lovePoints > 0 && care.hasSlippers === true;
+        isDrawerUnlocked = false; careDrawer.style.display = 'none';
+        document.getElementById('lovePercent').textContent = lovePoints;
+        document.getElementById('loveFill').style.width = lovePoints + '%';
+        document.getElementById('btnCoffee').classList.toggle('active-item', hasCoffee);
+        document.getElementById('btnSlippers').classList.toggle('active-item', hasSlippers);
+        mainSprite.src = hasCoffee && hasSlippers ? SPRITE_BOTH : hasCoffee ? SPRITE_COFFEE : hasSlippers ? SPRITE_SLIPPERS : SPRITE_BASE;
+
+
+      }
+      clickArea.addEventListener('keydown', e => {
+        if(e.target !== clickArea) return;
+        if(e.key.toLowerCase() === 'h' && !e.repeat) { e.preventDefault(); triggerHeartExplosion(); }
+      });
+    </script>
+<script src="caprielle-intro.js?v=af96a3f1b751"></script>
+<script>
+window.CaprielleBubbleHost={
+ show:showBubble,
+ showTimed(markup,ms=7000){showBubble(markup);messageTimer=setTimeout(hideBubble,ms);},
+ finish(){activeTapPointer=null;lastPointerRelease=performance.now();cancelHold();hideBubble(true);},
+ prepare(){clearTimeout(messageTimer);clearTimeout(bubbleCleanupTimer);activeTapPointer=null;cancelHold();},
+ stopHold(){activeTapPointer=null;lastPointerRelease=performance.now();cancelHold();},
+ addInvitations(values){messages.push(...values);messageDeck=[];},
+ ordinary(){
+  // the next normal line from the same deck (not a random one), so it doesn't repeat something she just said
+  if(!messageDeck.length)messageDeck=shuffleDeck();
+  let k=messageDeck.length-1;while(k>=0&&messages[messageDeck[k]].startsWith('[caprielle-game:'))k--;
+  let text;if(k>=0)text=messages[messageDeck.splice(k,1)[0]];else{const plain=messages.filter(t=>!t.startsWith('[caprielle-game:')&&!recentMessages.includes(t));text=plain[Math.floor(Math.random()*plain.length)]||messages[0];}
+  rememberMessage(text);showBubble(Comfort.emojiHTML(text));messageTimer=setTimeout(hideBubble,4000);}
+};
+</script>
+<script src="studio-art.js?v=8d5a4d3cc039"></script><script src="dress-content.js?v=b0b554a1fef4"></script><script src="dress-art.js?v=floor2"></script><script src="caprielle-games-content.js?v=c5f17d304d0c"></script><script src="caprielle-idle.js?v=70943ccbfd35"></script><script src="caprielle-games.js?v=2"></script><script src="caprielle-hold-menu.js?v=ad7516a364f2"></script><script src="caprielle-snow.js?v=4"></script><script src="caprielle-rain.js?v=8"></script><script src="caprielle-snow-hat.js?v=6"></script><script src="caprielle-note.js?v=5"></script><script src="caprielle-greeting.js?v=2"></script><script src="caprielle-pet.js?v=2"></script><script src="caprielle-sleepy.js?v=3"></script><script src="caprielle-weather.js?v=1"></script><script src="caprielle-donotpress.js?v=1"></script></body>
+</html>

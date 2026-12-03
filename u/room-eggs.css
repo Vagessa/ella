@@ -1,0 +1,26 @@
+/* Bin + plant secrets in Vanessa's Room (pairs with room-eggs.js). Delete both to undo. */
+.world-room.drawn-room{container-type:inline-size}
+
+/* crumpled paper: pops out of the bin, bounces on the floor, rolls a bit, fades */
+.re-paper{position:absolute;z-index:9;width:2.4cqw;height:2.1cqw;border-radius:46% 54% 50% 48%;pointer-events:none;
+ background:radial-gradient(circle at 35% 30%,#fff 0 18%,transparent 19%),radial-gradient(circle at 62% 60%,#e9e2da 0 22%,transparent 23%),radial-gradient(circle at 30% 70%,#ddd4cb 0 15%,transparent 16%),#f6f1ea;
+ box-shadow:inset -2px -2px 0 #0000001a,0 1px 2px #0003;
+ animation:re-toss 1.9s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes re-toss{
+ 0%{transform:translate(0,0) rotate(0) scale(.6);opacity:0}
+ 8%{opacity:1}
+ 30%{transform:translate(calc(var(--dx)*.45),calc(var(--up)*-1)) rotate(calc(var(--spin)*.4)) scale(1)}
+ 55%{transform:translate(calc(var(--dx)*.8),var(--floor)) rotate(calc(var(--spin)*.8)) scale(1)}
+ 65%{transform:translate(calc(var(--dx)*.9),calc(var(--floor) - .8cqw)) rotate(calc(var(--spin)*.9))}
+ 75%{transform:translate(var(--dx),var(--floor)) rotate(var(--spin));opacity:1}
+ 100%{transform:translate(calc(var(--dx)*1.15),var(--floor)) rotate(calc(var(--spin)*1.2));opacity:0}}
+
+/* watering */
+.re-drop{position:absolute;z-index:9;width:.55cqw;height:.9cqw;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8fcdf2;box-shadow:inset 0 -1px 0 #4f9fd2;pointer-events:none;opacity:0;animation:re-drop .9s ease-in forwards}
+@keyframes re-drop{0%{opacity:0;transform:translateY(-1.5cqw)}20%{opacity:1}100%{opacity:0;transform:translateY(4.5cqw)}}
+.re-thanks{position:absolute;z-index:10;translate:-50% 0;padding:.3cqw .8cqw;border-radius:999px;background:#fffffff0;color:#6a8a5a;font:700 max(10px,1.25cqw)/1.3 Manrope,system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0002;pointer-events:none;animation:re-thanks 1.7s ease forwards}
+@keyframes re-thanks{0%{opacity:0;transform:translateY(0) scale(.8)}15%{opacity:1;transform:translateY(-1cqw) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-3cqw)}}
+@media(prefers-reduced-motion:reduce){.re-paper{animation-duration:.8s}.re-thanks{animation-duration:1.2s}}
+
+/* wait until the room picture has loaded */
+.world-room:has(.room-loading:not(.is-done)) :is(.re-paper,.re-drop,.re-thanks){visibility:hidden}

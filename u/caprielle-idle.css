@@ -1,0 +1,36 @@
+/* Optional idle-game integration: remove this file, its script and the launcher markup to revert. */
+.home #spriteFrame .caprielle-home-actions{display:flex;align-items:center;justify-content:center;gap:17px;width:100%;margin-top:30px}
+.home #spriteFrame .caprielle-home-actions #ellaButton{margin:0}
+.home .caprielle-idle-launch{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:9px;background:#fff9f3;border:1px solid #c88aa5;border-radius:50%;color:#b3446a;box-shadow:0 3px 0 #d9becb;cursor:pointer;transition:transform .15s,background .15s}
+.home .caprielle-idle-launch svg{display:block;width:22px;height:22px;margin:0}
+.home .caprielle-idle-launch:hover{background:#f7dfe9;transform:translateY(-1px)}
+.home .caprielle-idle-launch:active{transform:translateY(2px);box-shadow:none}
+.home .caprielle-idle-launch:focus-visible{outline:2px solid #b3446a;outline-offset:5px}
+
+.home #spriteFrame .caprielle-idle-launch{min-width:0;min-height:0;max-width:42px;max-height:42px;line-height:1;box-sizing:border-box}
+#caprielleIdleStage{display:block;width:min(1150px,100%);margin:0 auto;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+#caprielleIdleStage[hidden]{display:none!important}
+#caprielleIdleStage.is-visible{opacity:1;transform:none}
+#caprielleIdleStage.is-leaving{opacity:0;transform:translateY(8px);pointer-events:none}
+#caprielleIdleStage iframe{display:block;width:100%;height:650px;border:0;border-radius:19px;background:transparent;overflow:hidden}
+#caprielleIdleStage .idle-inline-loading{font:12px/1.6 Manrope,system-ui,sans-serif;text-align:center;color:#9b7289}
+.caprielle-travel-sprite{position:fixed!important;z-index:2000!important;pointer-events:none!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;object-fit:contain;transform-origin:top left;image-rendering:pixelated;will-change:transform;animation:none!important}
+.home #spriteFrame[hidden]{display:none!important}
+.home #spriteFrame .caprielle-home-actions.is-loading{opacity:.5;pointer-events:none}
+@media(max-width:820px){#caprielleIdleStage{width:100%}#caprielleIdleStage iframe{height:1110px;border-radius:16px}}
+@media(max-width:600px){.home .caprielle-idle-launch{width:38px;height:38px;padding:8px}}
+@media(prefers-reduced-motion:reduce){#caprielleIdleStage,.home .caprielle-idle-launch{transition:none}}
+
+#caprielleIdleStage,#caprielleIdleStage.is-visible,#caprielleIdleStage.is-leaving{transform:none}
+
+/* Pre-render the game off-screen so entering never waits for image decoding. */
+#caprielleIdleStage.is-preloaded{position:absolute;left:-200vw;top:0;opacity:0;pointer-events:none;visibility:hidden;transition:none}
+.caprielle-travel-sprite{visibility:visible!important;opacity:1!important;transition:none!important;max-height:none!important}
+
+html.idle-scroll-lock,body.idle-scroll-lock{overflow:hidden!important}#caprielleIdleStage iframe{overflow:auto}
+
+.home #spriteFrame .caprielle-idle-launch{width:var(--launch-size,49px)!important;height:var(--launch-size,49px)!important;min-width:var(--launch-size,49px)!important;min-height:var(--launch-size,49px)!important;max-width:none!important;max-height:none!important;padding:10px;border-radius:50%;color:var(--edge,#624655)}.home .caprielle-idle-launch svg{width:24px;height:24px;overflow:visible}
+
+html.caprielle-home-page{scrollbar-width:none}html.caprielle-home-page::-webkit-scrollbar{display:none;width:0;height:0}
+
+.idle-preview-note{font:11px/1.6 Manrope,system-ui,sans-serif;text-align:center;color:#9b768d;margin:18px auto 0}

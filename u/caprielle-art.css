@@ -1,0 +1,7 @@
+/* One full canvas for the shared body and face layers. */
+#mainSprite.caprielle-art{aspect-ratio:744/880;line-height:0;image-rendering:auto!important}
+#mainSprite.caprielle-art>img{display:block;width:100%!important;height:auto!important;image-rendering:auto!important;pointer-events:none;user-select:none}
+#mainSprite.caprielle-art>.caprielle-face{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
+#mainSprite.caprielle-art>.caprielle-face[hidden]{display:none!important}
+#introScene .intro-sway{position:relative}#introScene .intro-actor img{image-rendering:auto!important}
+#introScene .intro-actor .intro-face{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}

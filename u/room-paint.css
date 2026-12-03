@@ -1,0 +1,87 @@
+/* Paint app on Vanessa's PC (room-paint.js). */
+.rpc-body.rpc-paint{padding:0;overflow:hidden;display:flex;background:#f4eff2}
+.rpc-app-paint{background:linear-gradient(160deg,#3a3340,#121014)}
+.rpc-app-paint svg{width:36px;height:36px}
+/* while painting, the app takes the whole screen (menu bar + dock hide; the red button closes it) */
+.rpc-screen:has(.rpc-window[data-win=paint]:not([hidden])) :is(.rpc-menubar,.rpc-dock){display:none}
+.rpc-screen:has(.rpc-window[data-win=paint]:not([hidden])){height:min(640px,calc(100svh - 40px))}
+.rpc-pc .rpc-window[data-win=paint]{inset:0;border-radius:0;box-shadow:none}
+
+.rpt{--ink:#2b2128;flex:1;min-width:0;display:flex;flex-direction:column;outline:0;user-select:none;-webkit-user-select:none}
+.rpt button{min-height:0;margin:0;box-shadow:none;font:inherit}
+.rpt svg{width:20px;height:20px;display:block}
+
+/* top bar */
+.rpt-bar{display:flex;align-items:center;gap:2px;padding:6px 8px;background:#fff;border-bottom:1px solid #00000012}
+.rpt-gap{flex:1}
+.rpt-tool,.rpt-act{display:grid;place-items:center;width:34px;height:32px;padding:0;border:0;border-radius:9px;background:transparent;color:#5a4d56;cursor:pointer;transition:background .15s,color .15s}
+.rpt-tool:hover,.rpt-act:hover:not(:disabled){background:#f3e9ef}
+.rpt-tool[aria-pressed=true]{background:#fde3ee;color:#e13b7a}
+.rpt-act:disabled{opacity:.35;cursor:default}
+.rpt-save{background:#e13b7a;color:#fff;margin-left:4px}
+.rpt-save:hover:not(:disabled){background:#c92f6b}
+
+/* canvas */
+.rpt-stagewrap{flex:1;min-height:0;display:grid;place-items:center;padding:8px;container-type:size}
+.rpt-stage{position:relative;width:min(100cqw,100cqh*var(--ar,1.3333));aspect-ratio:var(--ar,1.3333);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 4px #0000001f,0 0 0 .5px #00000014;touch-action:none}
+.rpt-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.rpt.is-erasing .rpt-stage canvas{cursor:cell}
+.rpt-layer{position:absolute;inset:0;pointer-events:none}
+.rpt-sticker{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;outline:0;-webkit-touch-callout:none}
+.rpt-sticker img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.rpt-sticker.is-selected{outline:1.5px dashed #e13b7a;outline-offset:2px;cursor:move}
+.rpt-sticker button{position:absolute;display:none;place-items:center;width:24px;height:24px;padding:0;border:2px solid #fff;border-radius:50%;background:#e13b7a;color:#fff;cursor:pointer;touch-action:none}
+.rpt-sticker button svg{width:12px;height:12px}
+.rpt-sticker.is-selected button{display:grid}
+.rpt-s-del{top:-14px;left:-14px}
+.rpt-s-turn{bottom:-14px;right:-14px;cursor:nwse-resize!important}
+
+.rpt-prompt{position:absolute;top:8px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;max-width:calc(100% - 16px);margin:0;padding:5px 6px 5px 12px;border-radius:999px;background:#2b2128e6;color:#fff;font-size:12.5px;font-weight:700;line-height:1.25;pointer-events:auto;box-shadow:0 3px 10px #0000002a}
+.rpt-prompt[hidden]{display:none}
+.rpt-prompt button{display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#ffffff26;color:#fff;cursor:pointer;flex:none}
+.rpt-prompt button svg{width:11px;height:11px}
+.rpt-prompt.is-new{animation:rpt-pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes rpt-pop{from{scale:.85;opacity:0}}
+.rpt-toast{position:absolute;bottom:8px;left:50%;translate:-50% 0;margin:0;padding:5px 12px;border-radius:999px;background:#2b2128e6;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}
+.rpt-toast[hidden]{display:none}
+
+/* bottom tray */
+.rpt-tray{background:#fff;border-top:1px solid #00000012;min-height:52px;display:flex}
+.rpt-panel{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.rpt-panel[hidden]{display:none}
+.rpt-sizes{display:flex;gap:2px;flex:none;padding:2px;border-radius:10px;background:#f6eff3}
+.rpt-size{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
+.rpt-size i{display:block;width:var(--d);height:var(--d);border-radius:50%;background:var(--ink)}
+.rpt.is-erasing .rpt-size i{background:#fff;box-shadow:0 0 0 1.5px #b9aab3}
+.rpt-size[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0000001f}
+.rpt-colors{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.rpt-colors[hidden]{display:none}
+.rpt-color{position:relative;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0000001f;cursor:pointer;flex:none}
+.rpt-color[data-color="#ffffff"]{box-shadow:inset 0 0 0 1.5px #d9cdd4}
+.rpt-color[aria-pressed=true]{box-shadow:inset 0 0 0 1px #0000001f,0 0 0 2px #fff,0 0 0 3.5px #e13b7a}
+.rpt-custom{background:conic-gradient(#ff5a4e,#ffd84d,#6fcf7c,#4bb8e8,#b07be0,#ff5a4e);overflow:hidden}
+.rpt-custom[data-color]{background:var(--c)}
+.rpt-custom input{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);opacity:0;cursor:pointer;border:0;padding:0}
+
+.rpt-stickers{overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rpt-s-pick{flex:none;width:44px;height:44px;padding:3px;border:0;border-radius:10px;background:#f6eff3;cursor:pointer;transition:transform .15s}
+.rpt-s-pick:hover{transform:scale(1.08)}
+.rpt-s-pick img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+
+.rpt-challenge{justify-content:space-between}
+.rpt-challenge p{margin:0;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.rpt-challenge small{font-size:11px;color:#8a7f86;font-weight:700;text-transform:lowercase}
+.rpt-challenge strong{font-size:14px;color:#2b2128}
+.rpt-new{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px!important;border:0;border-radius:999px;background:#fde3ee;color:#e13b7a;font-weight:800!important;font-size:12.5px;cursor:pointer}
+.rpt-new svg{width:16px;height:16px}
+
+@media(max-width:560px){
+ .rpt-bar{padding:4px 4px;gap:0}
+ .rpt-tool,.rpt-act{width:32px;height:30px}
+ .rpt-stagewrap{padding:5px}
+ .rpt-panel{gap:10px;padding:9px 14px}
+ .rpt-size{width:26px}
+ .rpt-colors{display:grid;grid-template-columns:repeat(7,22px);gap:6px;padding:3px}
+ .rpt-color{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){.rpt-prompt.is-new{animation:none}}

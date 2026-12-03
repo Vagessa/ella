@@ -1,0 +1,56 @@
+/* Optional bubble games share the existing pixel speech bubble and page flow. */
+.home #caprielle-game-controls{width:min(420px,100%);margin:14px auto 0;text-align:center;color:var(--ink,#64465b);font:13px/1.5 var(--sans,Manrope,sans-serif)}
+.home #caprielle-game-controls[hidden],.home #caprielle-game-outfit[hidden]{display:none!important}
+.home #caprielle-game-status{font:8px/1.8 var(--pixel,'Press Start 2P',monospace);color:#a47b93;margin-bottom:10px}
+.home #caprielle-game-options{display:grid;gap:8px}.home #caprielle-game-options:empty{display:none}
+.home #caprielle-game-controls .option{width:100%;padding:10px 13px;min-height:40px;background:#fffaf6;border:1px solid #c7a4ba;border-bottom:3px solid #d6bacb;border-radius:7px;font:13px/1.5 var(--sans,Manrope,sans-serif);color:#725369;text-align:left;cursor:pointer;box-shadow:none}
+.home #caprielle-game-controls .option:hover{background:#f7e4ee;border-color:#b47e9c}
+.home #caprielle-game-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:9px}
+.home #caprielle-game-controls .small-button{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;min-height:34px;border:1px solid #c7a4ba;border-radius:18px;background:#f3d9e6;color:#79546e;font:12px/1.4 var(--sans,Manrope,sans-serif);text-decoration:none;cursor:pointer;box-shadow:none}
+.home #caprielle-game-controls .quiet-button{margin:9px 0 0;padding:6px 9px;border:0;border-radius:0;background:none;box-shadow:none;color:#a38499;font:11px/1.5 var(--sans,Manrope,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.home #caprielle-game-controls button:focus-visible,.home #messageBox[data-game-action=true]:focus-visible{outline:3px solid #aa6e92;outline-offset:5px}
+.home #caprielle-game-controls .rps-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.home #caprielle-game-controls .rps-options button{display:grid;justify-items:center;gap:7px;padding:11px 5px;text-align:center}
+.home #caprielle-game-controls svg{width:27px;height:27px;flex:none}
+.home #caprielle-game-controls .hand-result{display:flex;align-items:center;justify-content:center;gap:15px;font-size:11px}
+.home #caprielle-game-controls .hand-result span{display:grid;justify-items:center;gap:4px}
+.home #caprielle-game-controls .rank-list{list-style:none;display:grid;gap:7px;padding:0;margin:0}
+.home #caprielle-game-controls .rank-list li{position:relative;display:flex;align-items:center;gap:9px;touch-action:none;user-select:none;cursor:grab;background:#fffaf6;border:1px solid #d4b8c8;border-radius:7px;padding:9px 11px;text-align:left}
+.home #caprielle-game-controls .rank-list li.dragging{z-index:3;cursor:grabbing;background:#fae6f0;box-shadow:0 6px 15px #79566c26}
+.home #caprielle-game-controls .rank-list li.drop-target{background:#edd2e0;border-color:#ad7193}
+.home #caprielle-game-controls .drag-grip{color:#af8c9f;font-size:18px;flex:none}
+.home #caprielle-game-controls .rank-number{color:#b58ca5;font:17px Georgia,serif;min-width:15px}
+.home #caprielle-game-controls .rank-label{flex:1}
+.home #caprielle-game-controls .rank-controls{display:flex;gap:4px}
+.home #caprielle-game-controls .rank-controls button{display:grid;place-items:center;width:27px;height:27px;min-height:0;flex:none;padding:0;background:transparent;border:1px solid #d8c2ce;border-radius:50%;box-shadow:none;cursor:pointer;color:#967389}
+.home #caprielle-game-controls .rank-controls svg{width:13px;height:13px}
+.home #caprielle-game-controls button:disabled{opacity:.3;cursor:default}
+.home #caprielle-game-controls .compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:12px;text-align:center}
+.home #caprielle-game-controls .compare>div{padding:13px 9px 10px;border:1px solid #e1cbd8;border-radius:9px;background:#fffaf6c9}
+.home #caprielle-game-controls .compare strong{display:block;font-size:12px;color:#8c5d7b;font-weight:700}
+.home #caprielle-game-controls .compare small{display:block;font-size:9px;color:#b194a5;margin-top:3px}
+.home #caprielle-game-controls .compare ol{list-style:none;counter-reset:cg-rank;padding:0;margin:10px 0 0}.home #caprielle-game-controls .compare li{counter-increment:cg-rank;padding:6px 0;line-height:1.55}.home #caprielle-game-controls .compare li::before{content:counter(cg-rank)'. ';color:#b993a9;font-size:11px}
+.home #caprielle-game-controls .hint{font-size:12px;color:#95758a}
+.home #spriteFrame #messageBox.cg-invitation{color:var(--invite-color)!important;cursor:pointer;animation:cg-invite-wiggle 3.5s ease-in-out infinite}
+.home #spriteFrame #messageBox.cg-invitation::before{background:var(--invite-color)}
+.home #spriteFrame #messageBox.cg-invitation .speech-tail{filter:none;background-image:var(--invite-tail)}
+@keyframes cg-invite-wiggle{0%,26%,100%{transform:translateX(-50%) rotate(0)}5%{transform:translateX(-50%) rotate(-1deg)}10%{transform:translateX(-50%) rotate(1deg)}15%{transform:translateX(-50%) rotate(-.7deg)}20%{transform:translateX(-50%) rotate(.5deg)}}
+.home #spriteFrame #clickArea.has-outfit{display:flex}
+.home #spriteFrame #clickArea.has-outfit #mainSprite{translate:var(--outfit-shift,0px) 0}
+.home #spriteFrame #clickArea.has-outfit .sprite-shadow{display:none}
+.home #caprielle-game-outfit{position:absolute;left:0;bottom:-8px;width:49%;height:var(--outfit-preview-height,454px);pointer-events:none;opacity:0;translate:-8px 0;transition:opacity .26s ease,translate .32s ease}
+.home #caprielle-game-outfit.is-visible{opacity:1;translate:0 0}
+.home #caprielle-game-outfit svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:740px),(max-height:700px){.home #caprielle-game-outfit{height:var(--outfit-preview-height,324px)}.home #caprielle-game-controls{margin-top:9px}.home #caprielle-game-controls .option{font-size:12px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.home #spriteFrame #messageBox.cg-invitation{animation:none}}
+
+/* An idle bubble cannot expose its old text during a later animation/layout change. */
+.home #spriteFrame #messageBox[hidden]{display:none!important}
+/* Use the small side margins for two figures on narrow screens. */
+@media(max-width:740px){.home #spriteFrame #clickArea.has-outfit{width:calc(100% + 32px);max-width:calc(100vw - 12px)}}
+
+#caprielle-game-controls{transition:opacity .15s ease,transform .15s ease}#caprielle-game-controls.cg-closing{opacity:0;transform:translateY(6px);pointer-events:none}
+
+/* Individual translate keeps the natural bobbing transform uninterrupted. */
+.home #spriteFrame #mainSprite{translate:0 0;transition:translate .42s cubic-bezier(.22,.68,.25,1)}
+@media(prefers-reduced-motion:reduce){.home #spriteFrame #mainSprite{transition:none}}

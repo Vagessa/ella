@@ -1,0 +1,152 @@
+.sketchbook{width:min(100%,980px);background:#fffaf4;border:1px solid #d5b9c5;border-radius:16px;padding:35px 40px;box-shadow:0 5px 0 #ccb1bd22}.sketchbook-top{display:flex;justify-content:space-between;align-items:center;gap:20px}.sketchbook-top .eyebrow{margin:0}.sketchbook-back{font:12px var(--sans);text-decoration:none;color:#9b7189;padding:8px 12px;border:1px solid #dfc6d1;border-radius:18px}.sketchbook-heading{display:flex;align-items:center;gap:15px;margin-top:28px}.sketchbook-heading svg{width:35px;height:35px;color:#ad7792;display:block}.sketchbook-heading h1{font:18px/1.9 var(--pixel);margin:0;color:#775569}.sketchbook-intro{font:15px/1.85 var(--sans);max-width:570px;color:#967c8d;margin:16px 0 24px}#sketchbook-index{display:flex;flex-wrap:wrap;gap:9px;padding-bottom:26px;border-bottom:1px solid #e6d2db}#sketchbook-index a{font:12px/1.5 var(--sans);text-decoration:none;color:#936c85;border:1px solid #dfc6d1;padding:8px 12px;border-radius:7px;background:#fff6f7}.sketchbook-section{padding-top:30px;scroll-margin-top:150px}.sketchbook-section>header{display:flex;align-items:center;gap:13px}.sketchbook-number{font:8px/1.8 var(--pixel);color:#bd91a8}.sketchbook-section h2{font:11px/1.9 var(--pixel);margin:0;color:#7c5b70}.sketchbook-section-intro{font:14px/1.8 var(--sans)}.sketchbook-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.sketchbook-empty{grid-column:1/-1;margin:0;padding:22px;border:1px dashed #dec6d2;border-radius:10px;color:#b09aa8;font:13px/1.8 var(--sans)}.sketchbook-note{padding:21px;background:#f8eef2;border:1px solid #e6d0db;border-radius:10px}.sketchbook-note h3{font:700 14px/1.6 var(--sans);margin:0 0 12px}.sketchbook-note p{font:14px/1.85 var(--sans);white-space:pre-wrap;margin:0}.sketchbook-entries figure{margin:0;border:1px solid #e6d0db;border-radius:10px;overflow:hidden;background:#fff}.sketchbook-entries img{display:block;width:100%;height:auto}.sketchbook-entries figcaption{padding:13px;font:12px/1.8 var(--sans);color:#a08597}.letters-page a.envelope-card{text-decoration:none;color:var(--ink)}@media(max-width:620px){.sketchbook{padding:26px 20px}.sketchbook-heading h1{font-size:13px}.sketchbook-entries{grid-template-columns:1fr}.sketchbook-top .eyebrow{font-size:6px}}
+
+.sketchbook-sequence{grid-column:1/-1}.sketchbook-sequence h3{font:700 16px/1.6 var(--sans);padding:18px 20px 0;margin:0 0 16px;color:#775569}
+.sketchbook-frame-stage{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:#f6efeb;overflow:hidden}.sketchbook-frame-stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.sketchbook-frame-stage [hidden]{display:none}.sketchbook-frame-error{padding:24px;font:14px/1.8 var(--sans);color:#805c70}
+.sketchbook-frame-controls{display:flex;align-items:end;gap:12px;padding:12px 16px}.sketchbook-frame-controls label{display:grid;gap:3px;flex:1;min-width:0;margin:0;font:12px/1.6 var(--sans);color:#78566a}.sketchbook-frame-controls input{display:block;width:100%;height:30px;min-height:0;margin:0;padding:0;accent-color:#ae698c;cursor:ew-resize}.sketchbook-frame-count{font:11px/32px var(--sans);white-space:nowrap;color:#78566a}
+.sketchbook-sequence figcaption{padding:12px 20px}.sketchbook-sequence figcaption strong{font-weight:600;color:#78566a}.sketchbook-sequence figcaption p{white-space:pre-wrap;font:14px/1.85 var(--sans);margin:8px 0 0;color:#785f70}
+
+.sketchbook-project{grid-column:1/-1;min-width:0;display:grid;gap:24px;align-items:center;grid-template-areas:"art" "notes"}.sketchbook-project>figure{grid-area:art;min-width:0}.sketchbook-project[data-layout=left]{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"art notes"}.sketchbook-project[data-layout=right]{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"notes art"}.sketchbook-project .sketchbook-sequence{grid-column:auto}
+.sketchbook-project-text{grid-area:notes;min-width:0;padding:4px 0;font:15px/1.9 var(--sans);color:#785f70;overflow-wrap:anywhere}.sketchbook-project-text p{white-space:pre-wrap;margin:0}.sketchbook-project-text h3{font:600 17px/1.6 var(--sans);margin:0 0 12px;color:#775569}
+.sketchbook-frame-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sketchbook-frame-count{font:11px/1.6 var(--sans);color:#9b788c}.sketchbook-frame-controls{gap:12px;align-items:end}.sketchbook-play{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid #dfc6d1;border-radius:50%;background:#fff6f7;color:#93637d;cursor:pointer;margin-bottom:0}.sketchbook-play:hover{background:#f6e6ed}.sketchbook-play svg{width:16px;height:16px}.sketchbook-play:disabled{opacity:.4;cursor:default}.sketchbook-play:focus-visible{outline:2px solid #93637d;outline-offset:3px}
+@media(max-width:700px){.sketchbook-project[data-layout=left],.sketchbook-project[data-layout=right]{grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "notes";gap:16px}}
+
+.sketchbook-hint{grid-column:1/-1;border:1px solid #dfc6d1;border-radius:8px;padding:0 18px;background:#fff7f8}.sketchbook-hint summary{cursor:pointer;min-height:44px;padding:13px 0;font:600 14px/1.7 var(--sans);color:#7d576e}.sketchbook-hint p{font:14px/1.85 var(--sans);white-space:pre-wrap;color:#785f70;margin:0 0 16px}.sketchbook-hint-reveal{border-top:1px dashed #dfc6d1}.sketchbook-hint-reveal summary{font-weight:400}
+
+.sketchbook-project-dropdown{grid-column:1/-1;min-width:0;border:1px solid #dfc6d1;border-radius:10px;background:#fffaf4;overflow:hidden}.sketchbook-project-dropdown>summary{font:600 16px/1.7 var(--sans);color:#78566a;cursor:pointer;padding:16px 20px;min-height:50px}.sketchbook-project-dropdown[open]>summary{border-bottom:1px solid #e8d6df}.sketchbook-project-dropdown>.sketchbook-project{padding:20px}.sketchbook-frame-error{position:relative;z-index:2;background:#fffaf4dd}
+@media(max-width:620px){.sketchbook-project-dropdown>.sketchbook-project{padding:12px}}
+
+/* Always-visible contents list; one shared surface, without individual link boxes. */
+#sketchbook-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:0;padding:5px 0 8px;border-top:1px solid #e6d2db;border-bottom:1px solid #e6d2db}
+#sketchbook-index a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 2px;border:0;border-radius:0;background:transparent;font:14px/1.55 var(--sans);color:#79576d;transition:color .16s,background-color .16s}
+#sketchbook-index a:hover{color:#a0517c;background:#f9eef2;filter:none}
+.sketchbook-index-number{flex:0 0 19px;color:#b08a9f;font:11px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.sketchbook-index-title{flex:1;min-width:0}
+.sketchbook-index-arrow{color:#b18ca0;display:flex;align-items:center;justify-content:center;flex:0 0 14px;margin-left:auto}.sketchbook-index-arrow svg{display:block;width:14px;height:14px}
+@media(max-width:440px){#sketchbook-index{grid-template-columns:minmax(0,1fr);padding-bottom:8px}#sketchbook-index a{min-height:44px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#sketchbook-index a{transition:none}}
+
+/* Secondary dropdowns stay smaller than the section headings. */
+.sketchbook-project-dropdown{border-color:#e7d6df;border-radius:7px;background:transparent}
+.sketchbook-project-dropdown>summary{font:500 13px/1.6 var(--sans);padding:10px 13px;min-height:44px;color:#86677b}
+.sketchbook-project-dropdown>.sketchbook-project{padding:14px}
+.sketchbook-hint{padding:0 13px;border-color:#e7d6df;border-radius:7px;background:transparent}
+.sketchbook-hint>summary,.sketchbook-hint-reveal>summary{font:500 13px/1.6 var(--sans);padding:10px 0;min-height:44px;color:#86677b}
+@media(max-width:620px){.sketchbook-project-dropdown>.sketchbook-project{padding:10px}}
+
+/* Separate each section heading from its artwork and notes. */
+.sketchbook-section>header{padding-bottom:13px;border-bottom:1px solid #e6d2db}
+
+.sketchbook-dropdown-body{padding:14px;min-width:0}.sketchbook-dropdown-body>.sketchbook-entries{margin-top:0}.sketchbook-dropdown-text{white-space:pre-wrap;font:14px/1.85 var(--sans);margin:0 0 14px;color:#785f70}.sketchbook-dropdown-body>.sketchbook-note{border:0;padding:0;background:none}
+
+/* Two aligned drawings, with an opaque reveal layer for transparent PNGs. */
+.sketchbook-comparison{grid-column:1/-1;padding:0;background:#fffaf4!important}
+.sketchbook-comparison h3{font:600 16px/1.6 var(--sans);padding:16px 18px 0;margin:0 0 14px;color:#775569}
+.sketchbook-comparison-stage{--split:50%;position:relative;width:min(100%,520px);margin:auto;aspect-ratio:2/3;overflow:hidden;isolation:isolate;background:#f6efeb;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.sketchbook-comparison-stage>img,.sketchbook-comparison-after img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.sketchbook-comparison-after{position:absolute;inset:0;background:#f6efeb;clip-path:inset(0 0 0 var(--split))}
+.sketchbook-comparison-divider{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#a16b89;transform:translateX(-50%);pointer-events:none}
+.sketchbook-comparison-divider>span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:40px;height:40px;border:1px solid #b186a1;border-radius:50%;background:#fff9f3;color:#91617e;box-shadow:0 2px 8px #59405220}.sketchbook-comparison-divider svg{width:23px;height:23px}
+.sketchbook-comparison-label{position:absolute;top:12px;border:1px solid #ddc6d3;border-radius:7px;padding:5px 9px;font:600 11px/1.5 var(--sans);background:#fff9f3ed;color:#805d73;pointer-events:none}.sketchbook-comparison-label.before{left:12px}.sketchbook-comparison-label.after{right:12px}
+.sketchbook-comparison-control{display:grid;gap:6px;padding:14px 18px;font:12px/1.6 var(--sans);color:#805d73}.sketchbook-comparison-control input{width:100%;height:32px;accent-color:#ae698c;cursor:ew-resize}.sketchbook-comparison-control input:focus-visible{outline:2px solid #93637d;outline-offset:3px}
+.sketchbook-comparison-text{padding:0 18px 16px;white-space:pre-wrap;font:14px/1.85 var(--sans)}
+.sketchbook-frame-controls .sketchbook-play{box-sizing:border-box;width:32px;height:32px;min-width:32px;min-height:32px;max-height:32px;flex:0 0 32px;padding:0;margin:0;align-self:end;border-radius:9px;line-height:1}.sketchbook-frame-controls .sketchbook-play svg{display:block;width:14px;height:14px;margin:0}.sketchbook-sequence figcaption[hidden]{display:none}
+.sketchbook-frame-controls .sketchbook-play{transform:translateY(1px)}
+
+/* Comparison uses the image handle; the native range remains keyboard-accessible. */
+.sketchbook-comparison-stage .sketchbook-comparison-range{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;pointer-events:none}.sketchbook-comparison-stage:has(.sketchbook-comparison-range:focus-visible){outline:2px solid #93637d;outline-offset:3px}
+
+/* Matching drawing cards: white header and note areas. */
+.sketchbook-sequence,.sketchbook-comparison{background:#fff!important}
+.sketchbook-sequence h3,.sketchbook-comparison h3{font:600 16px/1.6 var(--sans);margin:0;padding:16px 18px;background:#fff;color:#775569;border-bottom:1px solid #eadce4}
+.sketchbook-frame-controls{background:#fff}
+.sketchbook-comparison-note{border-top:1px solid #eadce4;background:#fff;padding:14px 18px!important;min-height:46px;font:14px/1.7 var(--sans)!important;white-space:pre-wrap;color:#805d73}
+@media(min-width:900px){.sketchbook-sequence,.sketchbook-comparison{width:min(100%,calc((100svh - 230px)*var(--drawing-ratio,1.333333)));max-width:100%;justify-self:center;margin-inline:auto!important}.sketchbook-comparison-stage{width:100%;max-width:none}}
+
+/* Desktop prose stays within a comfortable measure instead of spanning the page. */
+@media(min-width:1100px){
+ .sketchbook-project[data-layout=full] .sketchbook-project-text{width:min(100%,68ch);margin-inline:auto;padding:0;font:14px/1.75 var(--sans);text-align:justify;text-align-last:left;hyphens:auto}
+ .sketchbook-project[data-layout=full]{gap:18px}
+ .sketchbook-note p,.sketchbook-dropdown-text,.sketchbook-section-intro,.sketchbook-comparison-note,.sketchbook-comparison-text{font-size:14px;line-height:1.75;text-align:justify;text-align-last:left;hyphens:auto}
+ .sketchbook-dropdown-text,.sketchbook-section-intro{max-width:68ch;margin-inline:auto}
+}
+
+/* Consistent prose alignment on every screen size. */
+.sketchbook-project-text p,.sketchbook-note p,.sketchbook-dropdown-text,.sketchbook-section-intro,.sketchbook-comparison-note,.sketchbook-comparison-text{text-align:justify;text-align-last:left;hyphens:auto}
+
+/* Keep section introductions aligned with their headings, and artwork notes with their card. */
+.sketchbook-section-intro,.sketchbook-dropdown-text{max-width:none;margin-left:0;margin-right:0}
+.sketchbook-project[data-layout=full]{grid-template-columns:minmax(0,1fr)}
+.sketchbook-project[data-layout=full] .sketchbook-project-text{box-sizing:border-box;width:100%;max-width:none;margin-inline:auto}
+@media(min-width:900px){.sketchbook-project[data-layout=full] .sketchbook-project-text{width:min(100%,calc((100svh - 230px)*var(--drawing-ratio,1.333333)))}}
+.sketchbook-project-dropdown>.sketchbook-comparison{margin-block:14px}
+
+.sketchbook-comparison-dropdown{box-sizing:border-box;width:100%;justify-self:center;border-color:#d7a6bf;background:#fcf0f5}
+.sketchbook-comparison-dropdown>summary{font-weight:700;color:#86516f;padding:12px 16px;background:#f6e2ec}
+.sketchbook-comparison-dropdown[open]>summary{border-bottom-color:#d7a6bf}
+@media(min-width:900px){.sketchbook-comparison-dropdown{width:min(100%,calc((100svh - 230px)*1.333333))}}
+
+/* Shared expandable-heading treatment, including future editor-created entries. */
+.sketchbook-project-dropdown{border-color:#d7a6bf;background:#fffaf7}
+.sketchbook-project-dropdown>summary{font-weight:700;color:#86516f;background:#f6e2ec;padding:12px 16px}
+.sketchbook-project-dropdown>summary::marker{color:#a5557e}
+.sketchbook-project-dropdown>summary:hover{background:#f0d6e3}
+.sketchbook-project-dropdown>summary:focus-visible{outline:2px solid #a5557e;outline-offset:-3px}
+.sketchbook-project-dropdown[open]>summary{border-bottom-color:#d7a6bf}
+
+.sketchbook-comparison-dropdown>.sketchbook-comparison{margin-block:0;border-top:0;border-bottom:0;border-radius:0}
+
+/* Artwork gallery: three per row, with larger readable tiles on narrow phones. */
+.sketchbook-note.is-full-width{grid-column:1/-1}
+.sketchbook-helper-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sketchbook-helper-gallery figure{display:flex;flex-direction:column;align-items:center;background:#fff;min-width:0}
+.sketchbook-helper-gallery img{width:100%;height:180px;object-fit:contain;padding:12px 8px 0}
+.sketchbook-helper-gallery figcaption{width:100%;text-align:center;font-size:12px;line-height:1.5;padding:10px 7px 13px}
+@media(max-width:520px){.sketchbook-helper-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sketchbook-helper-gallery img{height:155px}}
+
+.sketchbook-note.is-plain{padding:0;border:0;background:transparent;border-radius:0}
+
+.sketchbook-character-gallery img{height:clamp(260px,58svh,480px)}
+
+.sketchbook-play-link{grid-column:1/-1;text-align:center;padding:8px 0 16px}.sketchbook-play-link a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 22px;border:1px solid #b36a91;border-radius:8px;background:#f4e1eb;color:#754968;font-weight:700;text-decoration:none;box-shadow:0 3px #d6bbcc}.sketchbook-play-link a:hover{background:#ecd1e1}.sketchbook-play-link a:focus-visible{outline:3px solid #b36a91;outline-offset:4px}.sketchbook-play-link p{font-size:13px;margin:12px 0 0;text-align:center}
+
+.sketchbook-extra-list{margin:0;padding-left:1.4em;line-height:1.9}.sketchbook-section.is-unnumbered .sketchbook-number{display:none}
+
+/* bold lines pink, italic lines lighter pink (story notes only, not the stats box) */
+.sketchbook-note.is-plain strong{color:#c0407a;font-weight:800}
+.sketchbook-note.is-plain em{color:#c98aa6}
+
+/* helper sliders: same small-card grid as the old pictures (name underneath, small slider) */
+.sketchbook-helper-gallery .sketchbook-project{grid-column:auto;padding:0;gap:0;display:block;min-width:0}
+.sketchbook-helper-gallery .sketchbook-sequence{width:100%!important;display:flex;flex-direction:column;background:#fff!important;margin:0!important}
+.sketchbook-helper-gallery .sketchbook-sequence h3{order:3;border:0;padding:4px 7px 12px;text-align:center;font:500 12px/1.5 var(--sans);color:#785f70;background:transparent}
+.sketchbook-helper-gallery .sketchbook-frame-stage{aspect-ratio:auto!important;height:180px;background:#fff}
+.sketchbook-helper-gallery .sketchbook-frame-stage img{width:100%;height:100%;object-fit:contain;padding:12px 8px 0;box-sizing:border-box}
+.sketchbook-helper-gallery .sketchbook-frame-controls{order:2;gap:6px;padding:6px 8px 0;align-items:center}
+.sketchbook-helper-gallery .sketchbook-frame-controls label{flex:1;min-width:0}
+.sketchbook-helper-gallery .sketchbook-frame-label{display:none}
+.sketchbook-helper-gallery .sketchbook-play{width:26px;height:26px;min-width:26px;min-height:26px;max-height:26px;flex:0 0 26px;border-radius:7px}
+.sketchbook-helper-gallery .sketchbook-play svg{width:12px;height:12px}
+.sketchbook-helper-gallery .sketchbook-sequence figcaption{display:none}
+@media(max-width:740px){.sketchbook-helper-gallery .sketchbook-frame-stage{height:155px}}
+
+/* Dress-Up Vanessa & Ella sliders: side by side, tall like the old pictures */
+.sketchbook-character-gallery .sketchbook-project{grid-column:auto;padding:0;gap:0;display:block;min-width:0}
+.sketchbook-character-gallery .sketchbook-sequence{width:100%!important;margin:0!important;display:flex;flex-direction:column}
+.sketchbook-character-gallery .sketchbook-sequence h3{order:3;border:0;text-align:center;padding:6px 8px 12px;font:600 13px/1.5 var(--sans)}
+.sketchbook-character-gallery .sketchbook-frame-stage{aspect-ratio:auto!important;height:clamp(260px,58svh,480px);background:#fff}
+.sketchbook-character-gallery .sketchbook-frame-stage img{width:100%;height:100%;object-fit:contain}
+.sketchbook-character-gallery .sketchbook-frame-controls{order:2;padding:8px 10px 0;gap:8px;align-items:center}
+.sketchbook-character-gallery .sketchbook-frame-controls label{flex:1;min-width:0}
+.sketchbook-character-gallery .sketchbook-frame-label{display:none}
+.sketchbook-character-gallery .sketchbook-sequence figcaption{display:none}
+.sketchbook-helper-gallery .sketchbook-sequence>*{width:100%;box-sizing:border-box}
+.sketchbook-character-gallery .sketchbook-frame-stage{height:auto!important;aspect-ratio:520/784!important}
+.sketchbook-frame-stage img{transform:translateZ(0);backface-visibility:hidden}
+/* Drawings can't be selected, dragged, long-pressed or right-click saved. Taps go to the frame around them, so sliders and Play still work; captions and notes stay selectable. */
+.sketchbook img{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.sketchbook-frame-stage,.sketchbook-comparison-stage,.sketchbook figure{-webkit-touch-callout:none}
+.sketchbook-frame-stage,.sketchbook-comparison-stage{-webkit-user-select:none;user-select:none}
+.sketchbook img::selection{background:transparent}
+/* Extra info: a gap between points, key words in bold pink */
+.sketchbook-extra-list li+li{margin-top:.75em}
+.sketchbook-extra-list strong{color:#c0407a;font-weight:800}
