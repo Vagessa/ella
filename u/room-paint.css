@@ -94,3 +94,6 @@
 .rpt:not(.is-sticker-mode) .rpt-sticker{pointer-events:none}
 .rpt:not(.is-sticker-mode) .rpt-sticker.is-selected{outline:none}
 .rpt:not(.is-sticker-mode) .rpt-sticker button{display:none}
+
+/* the challenge only shows in the bottom tray (the floating copy on the canvas could not be closed) */
+.rpt-prompt{display:none!important}

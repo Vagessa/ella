@@ -20,3 +20,7 @@
 .time-message .rl-i{font-style:italic;color:#9a6f86}
 .time-message .rl-pink{color:#c4578d}
 .time-message .rl-b.rl-pink{color:#c0407a}
+
+/* the 4/4 ending letter: title centred under the envelope, no "from Vanessa" line */
+.time-message.reward-letter h2{text-align:center}
+.time-message.reward-letter h2::after{content:none;display:none}

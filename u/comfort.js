@@ -43,6 +43,21 @@
     window.dispatchEvent(new CustomEvent('comfort:mute',{detail:{muted}}));
   }
   window.Comfort.audio={get muted(){return muted;},track:trackMedia,registerContext(ctx){contexts.add(ctx);if(muted)ctx.suspend().catch(()=>{});return ctx;},setMuted(value){muted=!!value;write('muted',muted);applyMute();}};
+  // Sound effects play through Web Audio, not <audio> elements: iPhone shows every <audio> in the Dynamic Island /
+  // lock screen as "now playing", which made taps flash Caprielle's cover. Web Audio counts as game sound and stays quiet there.
+  // Each voice mimics the bits of an <audio> element the effect code uses (play, pause, paused, ended, volume, loop, currentTime).
+  const AC=window.AudioContext||window.webkitAudioContext;let effectCtx=null;const effectBuffers=new Map();
+  const getCtx=()=>{if(!effectCtx&&AC){try{effectCtx=Comfort.audio.registerContext(new AC());}catch{effectCtx=null;}}return effectCtx;};
+  const loadBuffer=src=>{if(!effectBuffers.has(src))effectBuffers.set(src,fetch(src).then(r=>{if(!r.ok)throw new Error('sound '+r.status);return r.arrayBuffer();}).then(b=>new Promise((ok,no)=>getCtx().decodeAudioData(b,ok,no))).catch(e=>{effectBuffers.delete(src);throw e;}));return effectBuffers.get(src);};
+  const webVoice=src=>{const v={paused:true,ended:false,loop:false,currentTime:0,onended:null,onerror:null,node:null,gain:null,level:1,
+    get volume(){return v.level;},set volume(x){v.level=x;if(v.gain)v.gain.gain.value=x;},
+    pause(){v.paused=true;v.token=null;const n=v.node;v.node=null;try{n?.stop();}catch{}},
+    play(){const c=getCtx();if(!c)return Promise.reject(new Error('no audio'));if(c.state!=='running'&&!Comfort.audio.muted)c.resume().catch(()=>{});
+      try{v.node?.stop();}catch{}v.node=null;v.paused=false;v.ended=false;const token=v.token={};
+      return loadBuffer(src).then(buf=>{if(v.token!==token||v.paused)return;const n=c.createBufferSource(),g=c.createGain();n.buffer=buf;n.loop=v.loop;g.gain.value=v.level;n.connect(g);g.connect(c.destination);
+        n.onended=()=>{if(v.node!==n)return;v.node=null;v.paused=true;v.ended=true;v.onended?.();};v.node=n;v.gain=g;n.start(0,Math.min(Math.max(0,v.currentTime||0),Math.max(0,buf.duration-.01)));})
+        .catch(e=>{v.paused=true;v.onerror?.();throw e;});}};return v;};
+  const newVoice=src=>AC?webVoice(src):trackMedia(new Audio(src));
   const effects=new Map(),effectMasterVolume=.25; // All effects are 75% quieter than the original trial.
   let activeEffectId=null;
   Comfort.audio.createEffect=id=>{
@@ -64,11 +79,11 @@
         if(spec.polyphonic&&(overlap||spec.replacementFadeMs)){
           if(!overlap)effect.fadeOut(spec.replacementFadeMs);
           if(voices.size>=3)stop(voices.values().next().value);
-          const voice=trackMedia(new Audio(spec.file));voices.add(voice);voice.volume=Math.max(0,Math.min(1,spec.outputVolume??effect.volume*effectMasterVolume));
+          const voice=newVoice(spec.file);voices.add(voice);voice.volume=Math.max(0,Math.min(1,spec.outputVolume??effect.volume*effectMasterVolume));
           voice.onended=()=>release(voice);voice.onerror=()=>release(voice);
           activeEffectId=id;return voice.play().catch(()=>release(voice));
         }
-        if(!audio)audio=trackMedia(new Audio(spec.file));cancelFade(audio);
+        if(!audio)audio=newVoice(spec.file);cancelFade(audio);
         audio.volume=spec.outputVolume!=null?Math.max(0,Math.min(1,spec.outputVolume)):Math.max(0,Math.min(1,effect.volume))*effectMasterVolume*Math.max(0,Math.min(1,spec.volumeMultiplier??1));audio.loop=effect.loop||spec.loop===true;audio.currentTime=effect.currentTime;
         activeEffectId=id;return audio.play().catch(()=>{});
       }
